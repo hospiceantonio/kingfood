@@ -22,12 +22,14 @@ recevoir (trois pizzas de l'ancien menu que le restaurant garde).
 | Fichier | Rôle |
 |---|---|
 | `KING-FOOD-nouveau-menu-v4.pdf` | **Le document à envoyer au restaurant** (5 pages A3). Pages 1 à 4 : le menu avec ses prix. Page 5 : mode d'emploi, ce qui a été fait, et 10 points à confirmer avec cases à cocher et lignes de réponse. Les cases se remplissent à l'écran (champs de saisie) ou à la main après impression. |
+| `KING-FOOD-nouveau-menu-v4.docx` | **Le même contenu en Word** (A4, 19 pages), pour que le restaurant le modifie : le menu dans des tableaux simples, prix déjà inscrits, tout est modifiable. Les cases jaunes attendent une réponse : les 6 prix manquants et les 10 points à confirmer. |
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou un prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`. |
 | `outils/questions.py` | Le texte de la page 5. Les numéros de plats cités sont retrouvés par leur nom. |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF, refuse une colonne qui déborde et relève la position des cases à remplir. |
 | `outils/champs.py` | Pose un champ de saisie sur chaque case : prix manquants, réponses, cases à cocher. |
+| `outils/word.py`, `outils/word.js` | Version Word : `word.py` prépare le contenu (menu et points à confirmer) en JSON, `word.js` fabrique le `.docx` avec la bibliothèque `docx`. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
 
 ## Régénérer le PDF
@@ -38,6 +40,19 @@ python3 outils/composer.py     # --sans-questions : le menu seul (4 pages)
 node outils/rendre.js menu-a-completer.html brouillon.pdf champs.json apercus
 python3 outils/champs.py brouillon.pdf champs.json KING-FOOD-nouveau-menu-v4.pdf
 ```
+
+## Régénérer le document Word
+
+```
+npm install -g docx            # si la bibliothèque n'est pas déjà installée
+(cd outils && python3 word.py ../word-modele.json)
+node outils/word.js word-modele.json KING-FOOD-nouveau-menu-v4.docx
+```
+
+Les cases sont de simples cellules de tableau, sans champ de formulaire : le document se
+remplit dans Word sur ordinateur ou téléphone, ou à la main une fois imprimé. Au retour,
+relire les tableaux par le nom des plats : le restaurant ajoute et retire des lignes, et ne
+tient pas les numéros à jour.
 
 `composer.py` annonce le nombre de prix imprimés et de prix à recevoir. `rendre.js` écrit
 aussi une image de chaque page dans `apercus/`, pour relire.
@@ -103,9 +118,7 @@ feuille annoncée avant les viandes rouges, mise à jour du menu en ligne.
 
 - Version 2 (27 novembre) : le document à remplir. `KING-FOOD-nouveau-menu-v2-a-completer.docx`
   est le document Word envoyé au restaurant, celui qu'il a rempli ;
-  `KING-FOOD-nouveau-menu-v2-prix-a-completer.pdf` est le même contenu en PDF. Les outils qui
-  fabriquaient le document Word (`word.py`, `word.js`) sont dans l'historique du dépôt
-  (commit 4fcd960) : ils ne s'appliquent plus au contenu actuel.
+  `KING-FOOD-nouveau-menu-v2-prix-a-completer.pdf` est le même contenu en PDF.
 - Version 3 (29 novembre) : préparée d'après des photos, puis annulée (commit 12f51b3) quand
   le restaurant a choisi de renvoyer le document Word.
 
