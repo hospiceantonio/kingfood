@@ -30,18 +30,21 @@ version 2 : des petits déjeuners aux gâteaux) et les pages 15 à 22 (réponses
 
 | Fichier | Rôle |
 |---|---|
-| `KING-FOOD-nouveau-menu-v3.pdf` | **Le menu à jour** (4 pages A3). Un prix reçu est imprimé ; un prix manquant laisse une case vide. |
+| `KING-FOOD-nouveau-menu-v3.pdf` | **Le menu à jour** (4 pages A3). Un prix reçu est imprimé ; un prix manquant laisse une case vide, qui se remplit à l'écran (champ de saisie) ou à la main après impression. |
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou qu'on saisit les prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`. |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
-| `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
+| `outils/rendre.js` | Rend la page en PDF, refuse une colonne qui déborde et relève la position des cases vides. |
+| `outils/champs.py` | Pose un champ de saisie sur chaque case vide. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
 
 ## Régénérer le menu
 
 ```
-python3 outils/composer.py     # Playwright (Chromium) doit être installé pour l'étape suivante
-node outils/rendre.js menu-a-completer.html KING-FOOD-nouveau-menu-v3.pdf champs.json apercus
+pip install pymupdf            # Playwright (Chromium) doit aussi être installé
+python3 outils/composer.py
+node outils/rendre.js menu-a-completer.html brouillon.pdf champs.json apercus
+python3 outils/champs.py brouillon.pdf champs.json KING-FOOD-nouveau-menu-v3.pdf
 ```
 
 `composer.py` annonce le nombre de prix imprimés et de prix à recevoir. `rendre.js` écrit
@@ -71,6 +74,9 @@ Chawarma poulet | choux, frites, crème d'ail |
 Dakouin | | @300 g / 500 g | 6000 / 8500       ← deux prix pour ce seul plat
 Poulet kédjénou | poulet, sauce tomate |       ← prix pas encore reçu
 ```
+
+Les champs du PDF portent le nom de la rubrique et du plat (`prix__pizzas__reine__grande`),
+pas son numéro : un PDF rempli reste lisible même si la numérotation change ensuite.
 
 Les plats sont numérotés automatiquement dans l'ordre du fichier : les numéros de la
 version 3 ne sont donc plus ceux de la version 2 (41 plats ajoutés, rubriques déplacées).
@@ -103,8 +109,8 @@ version Word sur papier :
 - `KING-FOOD-nouveau-menu-v2-prix-a-completer.pdf` — A3, 6 pages : le même contenu avec des
   champs de saisie.
 
-Les outils qui les ont fabriqués restent dans `outils/` pour mémoire : `questions.py` et
-`champs.py` (pages de questions et champs du PDF), `word.py` et `word.js` (document Word).
+Les outils qui les ont fabriqués restent dans `outils/` pour mémoire : `questions.py`
+(pages de questions du PDF), `word.py` et `word.js` (document Word).
 Ils décrivent le questionnaire de la version 2 : ne pas les relancer pour remplacer ces deux
 fichiers, car `nouveau-menu.txt` a changé depuis et `composer.py` ne compose plus les pages
 de questions.
