@@ -1,314 +1,363 @@
-// KING FOOD — nouveau menu (version 2).
-// Sources : feuilles manuscrites du 24/11/2026 (7 feuilles) et du 26/11/2026 (10 feuilles) ;
-//           captures d'écran du menu noir et or reçues le 26/11/2026 (chawarmas et burgers).
+// KING FOOD — nouveau menu (version 4).
+// Source principale : le document Word de la version 2, rempli par le restaurant et reçu le 29/11/2026.
+//   Il fait foi pour les rubriques, les plats, les descriptions et les prix. Le restaurant y a aussi ajouté,
+//   renommé et retiré des plats, et répondu à une partie des questions.
+// Autres sources : deux feuilles manuscrites « Nos plats africains » et « Nos accompagnements » (29/11/2026),
+//   et le message « portion tous les accompagnements : 2000 ».
 //
 // Une rubrique :  ## Titre | note éventuelle | @Format 1 / Format 2
 //   - « @… » sur la rubrique → deux colonnes de prix pour tous ses plats (prix écrits « 2000 / 2500 »)
 // Un plat :       Nom | Description | Prix
-//   - prix vide → case à compléter sur le PDF
-//   - « @Complet / Demi » à la place du prix → deux cases pour ce seul plat (prix éventuels en 4e champ)
+//   - prix vide → case vide sur le PDF : le restaurant ne l'a pas encore donné
+//   - « @Complet / Demi » à la place du prix → deux prix pour ce seul plat (prix en 4e champ)
 // Les numéros des plats sont attribués automatiquement, dans l'ordre du fichier.
 
 ## Petit déjeuner
-Toast grillé | 3 pièces, 2 confitures |
-Œuf brouillé | |
-Œufs au plat | 3 œufs |
-Omelette jambon et fromage | |
-Omelette au fromage | |
-Omelette au jambon | |
-Omelette forestière | tomate, oignon, persil, champignon |
-Omelette parmentière | pomme de terre, fromage, omelette nature |
-
-## Petit déjeuner oriental
-Œuf brouillé à la viande | |
-Sandwich samaké | |
-Sandwich malaké végétarien | |
-Fatayer à la viande | 6 pièces |
-Rouleau aux fromages | |
+Toast grillé | 2 pièces, 1 confiture | 3000
+Œuf brouillé | | 3000
+Œufs au plat | 3 œufs | 4000
+Omelette jambon et fromage | | 4000
+Omelette au fromage | | 3500
+Omelette au jambon | | 3500
+Omelette forestière | tomate, oignon, persil, champignon | 4000
+Omelette parmentière | pomme de terre, fromage, omelette nature | 4000
 
 ## Nos entrées froides
-Salade César | laitue, tranches de poulet, parmesan, ail, jambon |
-Salade du chef | laitue, jambon, tomate, fromage, maïs doux, concombre, olive, sauce blanche, blanc de poulet |
-Duo d'avocat aux crevettes | crevettes, avocats, sauce cocktail, oignon, pamplemousse, laitue, olive noire, tomate, persil |
-Fattouche | laitue, tomate, oignon, concombre, feuilles de menthe, poivron, huile d'olive, pain grillé |
-Salade taboulé | persil, tomates, blé concassé, oignon, huile d'olive, sumac, jus de citron |
-Salade crudités de saison | betterave, carottes, choux, laitue, tomates, olive noire |
-Salade océane | feuilles de laitue, tomate, avocat, thon, carottes râpées, cœur de palmier, amandes grillées, crevettes, crabe |
-Salade King Food | laitue, avocats, fromage parmesan, crevettes, blancs de poulet grillés, oignon grillé, pain grillé |
-Salade King Food magnifique | pâte tortilla, avocat, crevettes, laitue, olive noire |
-Salade basket de burritos | tortilla, légumes, viande de bœuf, sauce |
+Salade César | laitue, tranches de poulet, parmesan, ail, jambon | 4500
+Salade du chef | laitue, jambon, tomate, fromage, maïs doux, concombre, olive, sauce blanche, blanc de poulet | 5500
+Duo d'avocat aux crevettes | crevettes, avocats, sauce cocktail, oignon, pamplemousse, laitue, olive noire, tomate, persil | 6000
+Fattouche | laitue, tomate, oignon, concombre, feuilles de menthe, poivron, huile d'olive, pain grillé | 4500
+Salade taboulé | persil, tomates, blé concassé, oignon, huile d'olive, sumac, jus de citron | 4500
+Salade crudités de saison | betterave, carottes, choux, laitue, tomates, olive noire | 5000
+Salade océane | feuilles de laitue, tomate, avocat, thon, carottes râpées, cœur de palmier, amandes grillées, crevettes, crabe | 6000
+Salade King Food | laitue, avocats, fromage parmesan, crevettes, blancs de poulet grillés, oignon grillé, pain grillé | 7000
+Salade King Food magnifique | pâte tortilla, avocat, crevettes, laitue, olive noire | 6000
+Salade basket de burritos | tortilla, légumes, viande de bœuf, sauce | 6000
 
 ## Entrées chaudes
-Potage de légumes | carottes, poireaux, pomme de terre, oignon |
-Soupe de légumes aux saucisses de Francfort | pomme de terre, carotte, haricots verts, saucisse, oignon, fumet de volaille |
-Hors-d'œuvre chaud | carottes, poivron, boulettes, petits pois, choux, crème fraîche |
-Crevettes sautées à l'ail | ail, persil, crevettes, basilic sec, beurre pasteurisé |
-Crevettes panées sauce tartare | crevettes, chapelure, cornichon, mayonnaise, persil, câpres |
-Rouleaux aux fromages | |
-Assiette de frites au cheddar | |
-Salade chawarma viande | laitue, croûtons, chawarma viande, parmesan |
-Salade chawarma poulet | laitue, croûtons, chawarma poulet, parmesan |
-Salade tiède de gambas à l'ananas | laitue, ananas, gambas, sauce vinaigrette |
-Crevettes sautées aux nouilles | crevettes, champignons chinois, nouilles, carottes, haricots verts |
-Salade langue de bœuf | laitue, tomate fraîche, oignon, amandes grillées, langue de bœuf |
+Potage de légumes | carottes, poireaux, pomme de terre, oignon | 5000
+Soupe de légumes aux saucisses de Francfort | pomme de terre, carotte, haricots verts, saucisse, oignon, fumet de volaille | 5000
+Hors-d'œuvre chaud | carottes, poivron, boulettes, petits pois, choux, crème fraîche | 5500
+Crevettes sautées à l'ail | ail, persil, crevettes, basilic sec, beurre pasteurisé | 6000
+Crevettes panées sauce tartare | crevettes, chapelure, cornichon, mayonnaise, persil, câpres | 5000
+Rouleaux aux fromages | 5 pièces | 4000
+Assiette de frites au cheddar | | 3000
+Salade chawarma viande | laitue, croûtons, chawarma viande, parmesan | 5000
+Salade chawarma poulet | laitue, croûtons, chawarma poulet, parmesan | 5500
+Crevettes sautées aux nouilles | crevettes, champignons chinois, nouilles, carottes, haricots verts | 5000
+Salade langue de bœuf | laitue, tomate fraîche, oignon, amandes grillées, langue de bœuf | 6500
 
 ## Sandwichs
-Panini caprese | tomates, mozzarella |
-Panini Vénito | poulet, fromage, tomates |
-Panini rôti de bœuf | rôti de bœuf, légumes, sauce maison |
-Bol de frites | |
-Crispy poulet | crispy, choux, crème d'ail, ketchup |
-Steak sub | émincé de bœuf, oignon, champignon, mayonnaise |
-Chicken sub | poulet, oignon, champignon, crème d'ail |
-Sandwich au thon | |
+Panini chicken avocat | | 4000
+Panini caprese | tomates, mozzarella | 3000
+Panini Vénito | poulet, fromage, tomates | 4000
+Panini rôti de bœuf | rôti de bœuf, légumes, sauce maison | 4500
+Bol de frites | | 5000
+Crispy poulet | crispy, choux, crème d'ail, ketchup | 3500
+Steak sub | émincé de bœuf, oignon, champignon, mayonnaise | 3500
+Chicken sub | poulet, oignon, champignon, crème d'ail | 4000
+Sandwich Philadelphia | | 4000
+Sandwich poulet piquant | | 3500
+Sandwich fajita | | 3500
+Sandwich aux crevettes | | 4000
+Sandwich au thon | | 2500
 
-// Captures d'écran du menu noir et or : noms et compositions repris tels quels.
-// Les prix des captures ne sont pas repris : le restaurant inscrit lui-même ses prix à jour (demande du 26/11).
+// Noms et compositions : captures d'écran du menu noir et or (26/11), revus par le restaurant dans le document Word.
 ## Chawarmas | Cornichon au choix. Chawarmas au poulet : ketchup ou sauce cocktail au choix.
-Chawarma végétarien | laitue, tomate, oignon, champignon, frites, sauce cocktail |
-Chawarma frites | choux, frites, piment, ketchup |
-Chawarma kafta viande | laitue, frites, sauce cocktail, viande kafta, piment |
-Chawarma kafta viande + fromage | laitue, frites, sauce cocktail, piment, viande kafta, mozzarella |
-Chawarma double kafta viande | laitue, frites, sauce cocktail, double viande kafta, piment |
-Chawarma double kafta viande + fromage | laitue, frites, sauce cocktail, double viande kafta, piment, mozzarella |
-Chawarma viande steak | laitue, frites, piment, sauce cocktail, viande steak |
-Chawarma viande steak + fromage | laitue, frites, piment, sauce cocktail, viande steak, mozzarella |
-Chawarma viande libanais | persil haché, viande steak, sauce tarator, oignon |
-Chawarma taouk poisson | laitue, frites, crème d'ail, piment, poisson |
-Chawarma taouk poulet | choux, frites, crème d'ail, piment, taouk poulet |
-Chawarma poulet | choux, frites, crème d'ail, piment, poulet |
-Chawarma poulet + fromage | choux, frites, crème d'ail, piment, poulet, fromage |
-Chawarma kafta poulet | choux, frites, crème d'ail, piment, kafta poulet |
-Chawarma double kafta poulet | choux, frites, crème d'ail, piment, double kafta poulet |
-Chawarma kafta poulet + fromage | choux, frites, crème d'ail, piment, kafta poulet, mozzarella |
-Double kafta poulet + fromage | choux, frites, crème d'ail, piment, double kafta poulet, mozzarella |
-Chawarma suggestion du chef (King Food) | laitue, persil, oignon, tomate, frites, poulet, kafta viande, viande steak, sauce cocktail, vinaigrette, cornichon |
+Chawarma végétarien | laitue, tomate, oignon, frites, sauce cocktail | 2000
+Chawarma frites | choux, frites, piment, ketchup | 2000
+Chawarma kafta viande | laitue, frites, sauce cocktail, viande kafta, piment | 2000
+Chawarma kafta viande + fromage | laitue, frites, sauce cocktail, piment, viande kafta, mozzarella | 2500
+Chawarma double kafta viande | laitue, frites, sauce cocktail, double viande kafta, piment | 3500
+Chawarma double kafta viande + fromage | laitue, frites, sauce cocktail, double viande kafta, piment, mozzarella | 4000
+Chawarma viande steak | laitue, frites, piment, sauce cocktail, viande steak | 2500
+Chawarma viande steak + fromage | laitue, frites, piment, sauce cocktail, viande steak, mozzarella | 3000
+Chawarma viande libanais | persil haché, viande steak, sauce tarator, oignon | 2500
+Chawarma taouk poisson | laitue, frites, crème d'ail, piment, poisson | 4000
+Chawarma taouk poulet | choux, frites, crème d'ail, piment, taouk poulet | 3000
+Chawarma poulet | choux, frites, crème d'ail, piment, poulet | 2500
+Chawarma poulet + fromage | choux, frites, crème d'ail, piment, poulet, fromage | 3500
+Chawarma kafta poulet | choux, frites, crème d'ail, piment, kafta poulet | 2500
+Chawarma double kafta poulet | choux, frites, crème d'ail, piment, double kafta poulet | 3500
+Chawarma kafta poulet + fromage | choux, frites, crème d'ail, piment, kafta poulet, mozzarella | 3000
+Double kafta poulet + fromage | choux, frites, crème d'ail, piment, double kafta poulet, mozzarella | 4000
+Chawarma poulet machine | | 3000
+Chawarma XXL | | 4000
+Arayes kafta | | 2500
+Arayes kafta au fromage | | 3500
+Chawarma suggestion du chef (King Food) | laitue, persil, oignon, tomate, frites, poulet, kafta viande, viande steak, sauce cocktail, vinaigrette, cornichon | 4000
 
-// Burgers 1 à 15 : capture d'écran, coupée à droite (fin de composition illisible pour cinq burgers). Prix non repris, comme les chawarmas.
-// « Zinger burger » : feuille manuscrite du 24/11. Les deux autres burgers de cette feuille existent déjà dans la liste.
+// Six burgers n'ont pas de composition : la capture d'écran reçue était coupée, et le restaurant ne l'a pas complétée.
 ## Burgers | @Sandwich / Assiette
-Burger végétarien | laitue, tomate, choux, frites, sauce cocktail, champignon, oignon |
-Hamburger viande | viande burger, choux, laitue, tomate, frites, sauce cocktail |
-Chicken burger | viande chicken, choux, laitue, tomate, frites, sauce cocktail |
-Cheese burger | viande burger, choux, frites, laitue, tomate, sauce cocktail, fromage cheddar |
-Cheese chicken burger | viande chicken, choux, laitue, tomate, fromage cheddar, sauce cocktail |
-Double burger | laitue, tomate, double viande burger, choux, frites, sauce cocktail |
-Double chicken burger | laitue, tomate, double viande chicken, choux, frites, sauce cocktail |
-Double cheese burger | laitue, tomate, double viande burger, double cheddar, fromage, choux, frites, sauce cocktail |
-Double chicken cheese burger | |
-Crispy burger BBQ | laitue, tomate, poulet crispy, choux, frites, sauce cocktail |
-Fish burger | laitue, tomate, fish, choux, frites, sauce cocktail |
-Chilli cheese burger | |
-Burger King Food | |
-Hawaï burger | |
-American burger BBQ | |
-Zinger burger | |
+Burger végétarien | laitue, tomate, choux, frites, sauce cocktail, champignon, oignon | 2500 / 3500
+Hamburger viande | viande burger, choux, laitue, tomate, frites, sauce cocktail | 3500 / 4500
+Chicken burger | viande chicken, choux, laitue, tomate, frites, sauce cocktail | 4000 / 4500
+Cheese burger | viande burger, choux, frites, laitue, tomate, sauce cocktail, fromage cheddar | 4000 / 5000
+Cheese chicken burger | viande chicken, choux, laitue, tomate, fromage cheddar, sauce cocktail | 4500 / 5000
+Double burger | laitue, tomate, double viande burger, choux, frites, sauce cocktail | 4000 / 4500
+Double chicken burger | laitue, tomate, double viande chicken, choux, frites, sauce cocktail | 4500 / 5500
+Double cheese burger | laitue, tomate, double viande burger, double cheddar, fromage, choux, frites, sauce cocktail | 4500 / 5500
+Double chicken cheese burger | | 4500 / 5500
+Crispy burger BBQ | laitue, tomate, poulet crispy, choux, frites, sauce cocktail | 4000 / 4500
+Fish burger | laitue, tomate, fish, choux, frites, sauce cocktail | 4000 / 5000
+Chilli cheese burger | | 3500 / 4500
+Burger King Food | | 5000 / 6000
+Crispy burger | | 3500 / 4000
+American burger BBQ | | 5000 / 6000
+Zinger burger | | 3500 / 4500
 
-// Feuilles du 26/11. Le mot « Pizza » n'est pas répété devant chaque nom ; « fromage mozzarella » est abrégé en « mozzarella ».
+// « Chef » devient « Milano » et « Fruits de mer » reçoit de la mozzarella (réponses du restaurant).
+// Pêcheur, Italienne et 4 Saisons : pizzas de l'ancien menu que le restaurant garde. Composition de l'ancien menu, prix à recevoir.
 ## Pizzas | @Petite / Grande
-Californienne | crème fraîche, mozzarella, jambon, champignon, olive |
-Crazy Bun's | sauce tomate, jambon, mozzarella, cheddar, jaune d'œuf, champignon |
-Charcutière | crème fraîche, mozzarella, jambon, poulet, tomate fraîche |
-Campione | sauce tomate, mozzarella, champignon, viande hachée, œuf |
-Margherita | sauce tomate, olive noire, origan, mozzarella |
-Mexicaine | viande hachée, sauce tomate, oignon, poivron, maïs doux, mozzarella |
-Country | sauce tomate, mozzarella, cheddar, émincé de poulet, saucisse |
-Classic | sauce tomate, mozzarella, oignon |
-Calzone | sauce tomate, jambon, mozzarella, champignon, œuf, olive |
-Chicken | sauce tomate, poulet, oignon, poivron, mozzarella |
-Angelica | sauce tomate, jambon, poivron, oignon, viande de mouton, mozzarella |
-Capri | sauce tomate, mozzarella, crevette, thon, poisson, ail, persil, citron |
-Chef | sauce tomate, mozzarella, poulet, oignon, œuf |
-Easy Spicy | sauce tomate, piment, poivron, poulet, mozzarella |
-Mixte | deux pizzas mélangées ou demi-saison, au choix |
-Végétarienne | sauce tomate, poivron, oignon, champignon, olive noire, maïs doux, tomate fraîche, artichauts, mozzarella |
-Méditerranée | sauce tomate, crevette, thon, olive noire, champignon, mozzarella |
-Roma | sauce tomate, mozzarella, jambon, champignon, poivron, artichauts |
-4 fromages | sauce tomate, cheddar, mozzarella, gruyère, parmesan |
-Suggestion du chef | crème fraîche, viande de bœuf, olive noire, maïs doux, mozzarella |
-Triskell | sauce tomate, mozzarella, jambon, origan, olive noire, champignon |
-Thonata | sauce tomate, mozzarella, thon, oignon, poivron, olive |
-Miami | boulettes de bœuf, jambon, oignon, sauce tomate, champignon, mozzarella |
-Toscane | sauce tomate, jambon, olive noire, mozzarella |
-Flipper | sauce tomate, artichaut, jambon, champignon, olive noire, mozzarella |
-King Food | crème fraîche, poulet, poivron, oignon, maïs doux, mozzarella |
-Fruits de mer | crème fraîche, poisson, crevette, thon, poivron, olive, oignon |
-Vulcano | sauce tomate, thon, œuf, olive noire, mozzarella |
-DG | crème fraîche, poulet, crevette, thon, poivron, oignon, champignon, olive noire, mozzarella |
-Reine | sauce tomate, mozzarella, jambon, champignon |
-Crevette | sauce tomate, crevette, olive noire, mozzarella |
-Du Roi | sauce tomate, piment, poulet, jambon, mozzarella |
+Californienne | crème fraîche, mozzarella, jambon, champignon, olive | 8000 / 9000
+Crazy Bun's | sauce tomate, jambon, mozzarella, cheddar, jaune d'œuf, champignon | 8000 / 8500
+Charcutière | crème fraîche, mozzarella, jambon, poulet, tomate fraîche | 8000 / 9000
+Campione | sauce tomate, mozzarella, champignon, viande hachée, œuf | 7500 / 8000
+Margherita | sauce tomate, olive noire, origan, mozzarella | 6500 / 7000
+Mexicaine | viande hachée, sauce tomate, oignon, poivron, maïs doux, mozzarella | 7500 / 8500
+Country | sauce tomate, mozzarella, cheddar, émincé de poulet, saucisse | 7500 / 8500
+Classic | sauce tomate, mozzarella, jambon, oignon | 7500 / 8000
+Calzone | sauce tomate, jambon, mozzarella, champignon, œuf, olive | 7500 / 8000
+Chicken | sauce tomate, poulet, oignon, poivron, mozzarella | 7500 / 8000
+Angelica | sauce tomate, jambon, poivron, oignon, viande de mouton, mozzarella | 8000 / 8500
+Capri | sauce tomate, mozzarella, crevette, thon, poisson, ail, persil, citron | 8500 / 9000
+Milano | sauce tomate, mozzarella, poulet, oignon, œuf | 7500 / 8000
+Easy Spicy | sauce tomate, piment, poivron, poulet, mozzarella | 7500 / 8000
+Mixte | deux pizzas mélangées ou demi-saison, au choix | 8000 / 8500
+Végétarienne | sauce tomate, poivron, oignon, champignon, olive noire, maïs doux, tomate fraîche, artichauts, mozzarella | 7000 / 8000
+Méditerranée | sauce tomate, crevette, thon, olive noire, champignon, mozzarella | 7500 / 8000
+Roma | sauce tomate, mozzarella, jambon, champignon, poivron, artichauts | 7500 / 8000
+4 fromages | sauce tomate, cheddar, mozzarella, gruyère, parmesan | 8000 / 8500
+Suggestion du chef | crème fraîche, viande de bœuf, olive noire, maïs doux, mozzarella | 8000 / 8500
+Triskell | sauce tomate, mozzarella, jambon, origan, olive noire, champignon | 7500 / 8000
+Thonata | sauce tomate, mozzarella, thon, oignon, poivron, olive | 7500 / 8000
+Miami | boulettes de bœuf, jambon, oignon, sauce tomate, champignon, mozzarella | 8000 / 8500
+Toscane | sauce tomate, jambon, olive noire, mozzarella | 7500 / 8000
+Flipper | sauce tomate, artichaut, jambon, champignon, olive noire, mozzarella | 7500 / 8000
+King Food | crème fraîche, poulet, poivron, oignon, maïs doux, mozzarella | 8000 / 9000
+Fruits de mer | crème fraîche, poisson, crevette, thon, poivron, olive, oignon, mozzarella | 9000 / 10000
+Vulcano | sauce tomate, thon, œuf, olive noire, mozzarella | 7500 / 8000
+DG | crème fraîche, poulet, crevette, thon, poivron, oignon, champignon, olive noire, mozzarella | 8500 / 9000
+Reine | sauce tomate, mozzarella, jambon, champignon | 7500 / 8000
+Crevette | sauce tomate, crevette, olive noire, mozzarella | 7500 / 8000
+Du Roi | sauce tomate, piment, poulet, jambon, mozzarella | 8000 / 8500
+Pêcheur | fromages, tomate, thon, olive, crevette |
+Italienne | tomates, œuf, oignon, origan, basilic, poivron, fromage, tomates fraîches |
+4 Saisons | tomates, jambon, fromage, champignon, artichaut, olive |
 
 ## Nos pâtes
-Tagliatelles aux fruits de mer | tagliatelles, crevettes, poisson, champignon |
-Spaghetti sautés aux légumes | carottes, poivron, choux, petits pois, oignon |
-Pennes aux fruits de mer | crevettes, calamar, crème fraîche, tomate, champignon, parmesan, poivre blanc |
-Farfalle King Food | brochette de bœuf aux fromages, sauce tomate, farfalle |
+Tagliatelles aux fruits de mer | tagliatelles, crevettes, poisson, champignon | 6000
+Spaghetti sautés aux légumes | carottes, poivron, choux, petits pois, oignon | 5000
+Pennes aux fruits de mer | crevettes, calamar, crème fraîche, tomate, champignon, parmesan, poivre blanc | 6000
+Farfalle King Food | brochette de bœuf aux fromages, sauce tomate, farfalle | 6000
+Spaghetti bolognaise | | 6500
+Spaghetti arrabiata | | 5500
+Spaghetti sautés au bœuf | légumes | 6000
 
 ## Fruits de mer
-Gambas sautées à l'ail | |
-Poisson strogonof à la crème | |
-Filet de poisson grillé | |
-Brochette de poisson grillée | carpe rouge ou dorade |
-Filet de poisson sauce Marcelino | sauce provençale, champignon, ail |
-Crevettes à l'indienne | |
-Gambas à la crème | |
-Brochette de gambas | |
+Poisson strogonof à la crème | | 6000
+Filet de poisson grillé | | 6500
+Brochette de poisson grillée | carpe rouge ou dorade | 6500
+Filet de poisson sauce Marcelino | sauce provençale, champignon, ail | 6500
+Crevettes à l'indienne | | 6500
+Gambas à la crème | | 12000
+Brochette de gambas | | 12000
 
 ## Menu enfants
-Nuggets de poulet | 7 nuggets, sauce cocktail, frites, 1 Coca |
-Quart de poulet grillé + frites | |
+Nuggets de poulet | 7 nuggets, sauce cocktail, frites, 1 Coca | 4000
+Quart de poulet grillé + frites | | 4000
+Chawarma poulet sur planche | coupé en 4 | 3000
 
 ## Viandes rouges
-Filet de bœuf sauce chasseur | |
-Filet de bœuf grillé à l'ancienne | |
-Escalope de bœuf panée | |
-Langue de bœuf grillée sauce champignon | cordon bleu |
+Filet de bœuf sauce chasseur | | 6500
+Filet de bœuf grillé à l'ancienne | | 6500
+Escalope de bœuf panée | | 6500
+Langue de bœuf grillée sauce champignon | cordon bleu | 7000
+Émincé de langue sauce crème | | 7000
 
+// Poulets : le document Word donne une ligne « complet » et une ligne « demi » par poulet, regroupées ici.
 ## Brochettes & grillades
-Brochette de viande | |
-Brochette taouk poisson | |
-Brochette taouk poulet | |
-Pintade braisée | |
-Crevettes sautées à l'ail | |
-Assiette de crispy | |
-Poulet KFC | | @Complet / Demi
-Poulet chair | | @Complet / Demi
-Poulet chair à la machine | télévisé |
-Poulet braisé à l'ail | |
-Demi-poulet chair braisé au charbon | |
-Poulet bicyclette | | @Demi / Complet
+Brochette de viande | | 6000
+Brochette taouk poisson | | 6500
+Brochette taouk poulet | | 6000
+Brochette de langue | | 6500
+Crevettes sautées à l'ail | | 6500
+Assiette de crispy | | 6000
+Poulet KFC | | @Complet / Demi | 8500 / 5500
+Poulet chair | | @Complet / Demi | 8500 / 5500
+Poulet chair à la machine | télévisé | @Complet / Demi | 8500 / 5500
+Poulet braisé à l'ail | | @Complet / Demi | 8500 / 5500
+Poulet chair braisé au charbon | | @Complet / Demi | 8500 / 5500
+Poulet bicyclette | | @Complet / Demi | 8500 / 5500
 
+// « Riz frit au poulet » : le document Word écrit « Riz _ frittes au poulet », à faire confirmer.
 ## Viandes blanches
-Escalope de poulet panée | |
-Escalope de poulet aux fromages à la provençale | |
-Fricassée de poulet aux légumes | poulet strogonof à la sauce tomate |
+Escalope de poulet panée | | 6000
+Escalope de poulet aux fromages à la provençale | | 7000
+Fricassée de poulet aux légumes | poulet strogonof à la sauce tomate | 6000
+Riz frit au poulet | | 6000
 
+// Poulet strogonof : description donnée en réponse à la question 2 du document Word.
 ## Nouveautés du chef
-Filet de poisson forestière | filet de poisson, sauce crème, champignon |
-Émincé de bœuf à l'ancienne | émincé de bœuf, sauce crème, moutarde à l'ancienne |
-Steak aux champignons | filet de bœuf, sauce crème, champignon |
-Steak aux poivres verts | filet de bœuf, sauce aux poivres verts |
-Steak aux poivres concassés | steak, poivre concassé |
-Poulet strogonof | filet de bœuf, sauce aux poivres verts |
-Poulet kédjénou | poulet, sauce tomate, oignons, épices africaines |
-Sauce aux poissons frais | poissons frais, sauce légumes, épices |
-Dakouin du chef | viande de mouton, sauce riche du chef |
-Monyo | poissons frits, sauce monyo, akassa |
-Poissons frits + attiéké | |
-Poulet yassa | poulet mariné au citron, oignons caramélisés |
+Filet de poisson forestière | filet de poisson, sauce crème, champignon | 6500
+Émincé de bœuf à l'ancienne | émincé de bœuf, sauce crème, moutarde à l'ancienne | 6500
+Steak aux champignons | filet de bœuf, sauce crème, champignon | 6500
+Steak aux poivres verts | filet de bœuf, sauce aux poivres verts | 6500
+Steak aux poivres concassés | steak, poivre concassé | 6000
+Poulet strogonof | poulet en cubes, maïs doux, champignon, crème fraîche | 6500
 
-// Feuilles du 26/11 : desserts et boissons.
+// Feuilles manuscrites du 29/11. Orthographe des noms : celle de l'ancien menu imprimé (kédjénou, égoussi, gboma…).
+// « peau » est écrit « peau de bœuf », comme sur l'ancien menu.
+// Poulet yassa, kédjénou pintade et kédjénou poisson : la feuille donne deux prix sans libellé ;
+// « Demi / Entier » reprend les libellés écrits pour le kédjénou poulet (5500 / 8500, les mêmes prix que le yassa). À confirmer.
+## Nos plats africains
+Mouton sauté aux légumes | | 6500
+Bomiwo au poulet | | 6500
+Dakouin | | @300 g / 500 g | 6000 / 8500
+Monyo aux poissons | | @300 g / 500 g | 6000 / 8000
+Gbôta complet | | 8000
+Couscous royal | mouton, légumes | 8000
+Sauce graine | | 6000
+Sauce égoussi | | 6000
+Sauce d'arachide | | 6000
+Sauce mouton aux fromages | | 6000
+Sauce aux poissons frais (500 g) | | 8000
+Friture de mouton | huile rouge | 7000
+Œuf brouillé + igname bouillie | | 5000
+Ragoût d'igname au bœuf | | 6000
+Mangnignan do kamin | | 6000
+Ailerons de dinde braisés BBQ | | 6500
+Choukouya poulet | | 6500
+Choukouya mouton | | 6500
+Choukouya bœuf | | 6000
+Pintade braisée BBQ | | 6500
+Poulet yassa | | @Demi / Entier | 5500 / 8500
+Poisson entier grillé (500 g) | | 8500
+Sauce pomme sauvage (Assrokouin) | poisson fumé, mouton, crabe, fromage, peau de bœuf, crevette | 6000
+Crincrin 5 étoiles | poisson fumé, mouton, crabe, peau de bœuf, crevette, fromage | 6000
+Gombo 5 étoiles | poisson fumé, mouton, crabe, peau de bœuf, crevette, fromage | 6000
+Sauce légumes 5 étoiles | gboma, tchiayo, amanvivé mixte | 6500
+Kédjénou poulet | | @Demi / Entier | 5500 / 8500
+Kédjénou pintade | | @Demi / Entier | 6500 / 9500
+Kédjénou poisson | | @Demi / Entier | 6000 / 9000
+Tchiep djen | | 5500
+
+// Liste de la feuille manuscrite ; prix donné par message : « portion tous les accompagnements : 2000 ».
+## Nos accompagnements | Riz, couscous, spaghetti, pomme sautée, légumes sautés, pomme vapeur, purée de pomme, riz cantonnais, pâte noire, pâte blanche, akassa, aloco, frites, agbéli, attiéké.
+La portion | tous les accompagnements | 2000
+
 ## Crêpes
-Crêpe nature | |
-Crêpe au sucre | |
-Crêpe au chocolat | |
-Crêpe au chocolat et à la banane | |
-Crêpe salée | |
-Crêpe jambon fromage | |
+Crêpe nature | | 2000
+Crêpe au sucre | | 2500
+Crêpe au chocolat | | 3000
+Crêpe au chocolat et à la banane | | 3500
+Crêpe salée | | 2000
+Crêpe jambon fromage | | 4000
+Crêpe au choix | Oreo, Lotus ou KitKat | 5000
 
 ## Gaufres
-Gaufre au sucre | |
-Gaufre au chocolat | |
-Gaufre au chocolat à la banane | |
-Gaufre au miel | |
-Gaufre à la confiture | |
+Gaufre au sucre | | 2500
+Gaufre au chocolat | | 3000
+Gaufre au chocolat à la banane | | 3500
+Gaufre au miel | | 3000
+Gaufre à la confiture | | 3000
+Gaufre à la glace | | 4500
 
 ## Gâteaux
-Part de gâteau (petite) | |
-Part de gâteau (grande) | |
+Part de gâteau (petite) | | 1500
+Part de gâteau (grande) | | 2500
 
 ## Glaces
-Boule de glace (bol) | |
-Boule de glace (cornet) | |
-Milkshake | |
-Dame blanche | |
-Dame noire | |
-Chocolat frappé | |
-Boules de glace (6) | |
-Boules de glace (10) | |
+Boule de glace (bol) | | 1000
+Boule de glace (cornet) | | 1200
+Milkshake | | 4000
+Dame blanche | | 4000
+Dame noire | | 4000
+Chocolat frappé | | 2500
+Boules de glace (6) | | 5000
+Boules de glace (10) | | 8000
 
 ## Cocktails
-Diablo | pêche, grenadine ou menthe |
-Tonino | ananas, mangue, citron, sirop de pêche, fraise |
-Virgin mojito | feuilles de menthe, citron vert, sucre de canne, Perrier |
-Parisette | lait entier, sirop de menthe ou grenadine |
-Mojito pomme | feuilles de menthe, citron vert, sucre de canne, jus de pomme |
-King Food Exotique | goyave, feuilles de menthe, ananas, sirop de gingembre, jus d'orange, sirop de grenadine |
-L'unique virgin | ananas, passion, sirop de grenadine |
-Chantaco passion | orange, ananas, grenadine, passion |
-Arc-en-ciel | ananas, mangue, pastèque, sirop de menthe |
-Bora Bora | ananas, fruit de la passion, jus de citron, sirop de grenadine |
-Virgin mojito passion | menthe, citron, fruit de la passion, sucre de canne, eau gazeuse |
-Monaco | bière sans alcool, sirop de grenadine, Sprite |
-Cendrillon passion | citron, orange, ananas, fruit de la passion |
-Valse | bière sans alcool, sirop de menthe, 7up |
-Cendrillon | jus de citron, jus d'orange, jus d'ananas, trait de grenadine |
-Hey Baby | ananas, passion, citron, vanille |
-Laluna | ananas, orange, citron |
-Malgache | bissap, ananas, citron, sirop de menthe |
-Chantaco | jus d'orange, citron, sirop de fraise, pamplemousse |
-Smooth Bananas | ananas, banane, miel, lait, vanille |
-Passion Aimant | passion, ananas, orange, miel |
-Pina Hoolala | ananas, banane, lait, citron vert |
-Citron vert | citron, gingembre, miel |
-Milkshake banane | vanille, banane |
-Healthy Drink | jus de carotte, jus d'ananas, jus d'orange, jus de gingembre |
-Smoothie Énergie | avocat, banane, datte, miel, lait |
-Watermelon Cream | pastèque, lait entier, boule de vanille, lait concentré, chantilly |
-Bière sans alcool passion | purée de passion, sirop de passion, jus de citron, sirop de grenadine |
-Healthy Apple Cérélac Smoothie | pomme, Cérélac, lait entier, miel ou caramel |
-Red Tropical Kiss | pastèque macérée au citron, sirop de bissap, jus de citron |
-Cocktail de fruits | pastèque, pomme, ananas, mangue, papaye |
+Diablo | Sprite, pêche, grenadine ou menthe | 2500
+Tonino | ananas, mangue, citron, sirop de pêche ou fraise | 3500
+Virgin mojito | feuilles de menthe, citron vert, sucre de canne, Perrier | 4000
+Parisette | lait entier, sirop de menthe ou grenadine | 3000
+Mojito pomme | feuilles de menthe, citron vert, sucre de canne, jus de pomme | 3000
+King Food Exotique | goyave, feuilles de menthe, ananas, sirop de gingembre, jus d'orange, sirop de grenadine | 5000
+L'unique virgin | ananas, passion, sirop de grenadine | 3000
+Chantaco passion | orange, ananas, grenadine, passion | 3000
+Arc-en-ciel | ananas, mangue, pastèque, sirop de menthe | 4000
+Bora Bora | ananas, fruit de la passion, jus de citron, sirop de grenadine | 3000
+Virgin mojito passion | menthe, citron, fruit de la passion, sucre de canne, eau gazeuse | 3000
+Monaco | bière sans alcool, sirop de grenadine, Sprite | 4000
+Cendrillon passion | citron, orange, ananas, fruit de la passion | 3500
+Valse | bière sans alcool, sirop de menthe, 7up | 3000
+Cendrillon | jus de citron, jus d'orange, jus d'ananas, trait de grenadine | 3500
+Hey Baby | ananas, passion, citron, vanille | 3500
+Laluna | ananas, orange, citron | 2000
+Malgache | bissap, ananas, citron, sirop de menthe | 3500
+Chantaco | jus d'orange, citron, sirop de fraise, pamplemousse | 3000
+Smooth Bananas | ananas, banane, miel, lait, vanille | 3000
+Passion Aimant | passion, ananas, orange, miel | 3500
+Pina Hoolala | ananas, banane, lait, citron vert | 3500
+Citron vert | citron, gingembre, miel | 2500
+Milkshake banane | vanille, banane | 3000
+Healthy Drink | jus de carotte, jus d'ananas, jus d'orange, jus de gingembre | 4500
+Smoothie Énergie | avocat, banane, datte, miel, lait | 5000
+Watermelon Cream | pastèque, lait entier, boule de vanille, lait concentré, chantilly | 4500
+Bière sans alcool passion | purée de passion, sirop de passion, jus de citron, sirop de grenadine | 4500
+Healthy Apple Cérélac Smoothie | pomme, Cérélac, lait entier, miel ou caramel | 4500
+Red Tropical Kiss | pastèque macérée au citron, sirop de bissap, jus de citron | 4500
+Cocktail de fruits | pastèque, pomme, ananas, mangue, papaye | 4500
 
 ## Jus nature
-Ananas | |
-Orange | |
-Pastèque | |
-Banane | |
-Gingembre | |
-Pomme | |
-Papaye | |
+Ananas | | 1500
+Orange | | 1500
+Pastèque | | 2000
+Banane | | 2500
+Gingembre | | 2500
+Pomme | | 2500
+Papaye | | 2000
 
 ## Jus mixte
-Assiette de fruits | |
-Assiette de raisin | |
-Jus d'avocat | |
-Jus de bissap | |
-Limonade | |
-Eau gazeuse (petite) | |
-Eau gazeuse (grande) | |
+Assiette de fruits | | 5000
+Assiette de raisin | | 3000
+Jus d'avocat | | 3000
+Jus de bissap | | 2000
+Limonade | | 1500
+Eau gazeuse (petite) | | 1000
+Eau gazeuse (grande) | | 1500
 
 ## Boissons chaudes
-Café libanais | |
-Thé infusion menthe Lipton | |
-Thé mojito | |
-Lait chaud | |
-Chocolat chaud | |
-Citronnelle | |
+Café libanais | | 1000
+Thé infusion menthe Lipton | | 1500
+Thé mojito | | 2500
+Lait chaud | | 1500
+Chocolat chaud | | 2000
+Citronnelle | | 1500
 
 ## Boissons
-Coca-Cola | |
-Coca Light / Zéro | |
-Youki | cocktail, pamplemousse |
-Pepsi | |
-Pepsi Light | |
-Perrier | |
-Bière sans alcool | |
-Fanta | orange, citron |
-Sprite | |
-Malta | |
-XXL | |
-Extra | |
-Eau (0,5 L) | |
-Eau (1,5 L) | |
-Énergie | |
-Yaourt maison (petit) | |
-Yaourt maison (grand) | |
-Yaourt maison (1 L) | |
-Salade de fruits | | @Grande / Petite
+Coca-Cola | | 1000
+Coca Light / Zéro | | 1500
+Youki | cocktail, pamplemousse | 1000
+Pepsi | | 1000
+Pepsi Light | | 1500
+Perrier | | 1500
+Bière sans alcool | | 1500
+Fanta | orange, citron | 1000
+Sprite | | 1000
+Malta | | 1000
+XXL | | 1000
+Extra | | 1000
+Eau (0,5 L) | | 500
+Eau (1,5 L) | | 1000
+Énergie | | 1000
+Yaourt maison (petit) | | 1000
+Yaourt maison (grand) | | 1500
+Yaourt maison (1 L) | | 3500
+Salade de fruits | | @Grande / Petite | 2500 / 2000
 
 ## Chicha
-Chicha | menthe, pomme, menthe-citron, love |
-Chicha spécial | |
-Changement de tête | |
+Chicha | menthe, pomme, menthe-citron, love | 3000
+Chicha spécial | | 4500
+Changement de tête | | 2000
