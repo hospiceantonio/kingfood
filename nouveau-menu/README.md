@@ -30,19 +30,20 @@ version 2 : des petits déjeuners aux gâteaux) et les pages 15 à 22 (réponses
 
 | Fichier | Rôle |
 |---|---|
-| `KING-FOOD-nouveau-menu-v3.pdf` | **Le menu à jour** (4 pages A3). Un prix reçu est imprimé ; un prix manquant laisse une case vide, qui se remplit à l'écran (champ de saisie) ou à la main après impression. |
+| `KING-FOOD-nouveau-menu-v3.pdf` | **Le document à envoyer au restaurant** (5 pages A3). Pages 1 à 4 : le menu à jour ; un prix reçu est imprimé, un prix manquant laisse une case vide. Page 5 : mode d'emploi et 12 points à confirmer, avec cases à cocher et lignes de réponse. Toutes les cases se remplissent à l'écran (champs de saisie) ou à la main après impression. |
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou qu'on saisit les prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`. |
+| `outils/questions.py` | Le texte de la page 5. Les numéros de plats cités sont retrouvés par leur nom. |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF, refuse une colonne qui déborde et relève la position des cases vides. |
-| `outils/champs.py` | Pose un champ de saisie sur chaque case vide. |
+| `outils/champs.py` | Pose un champ de saisie sur chaque case : prix manquants, réponses, cases à cocher. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
 
 ## Régénérer le menu
 
 ```
 pip install pymupdf            # Playwright (Chromium) doit aussi être installé
-python3 outils/composer.py
+python3 outils/composer.py     # --sans-questions : le menu seul (4 pages)
 node outils/rendre.js menu-a-completer.html brouillon.pdf champs.json apercus
 python3 outils/champs.py brouillon.pdf champs.json KING-FOOD-nouveau-menu-v3.pdf
 ```
@@ -82,22 +83,22 @@ Les plats sont numérotés automatiquement dans l'ordre du fichier : les numéro
 version 3 ne sont donc plus ceux de la version 2 (41 plats ajoutés, rubriques déplacées).
 Pour reporter un prix écrit sur le document Word de la version 2, se fier au nom du plat.
 
-## À faire confirmer par le restaurant
+## Points à confirmer par le restaurant
 
-- Trois prix raturés sur les photos : Monaco (lu 4000), Laluna (lu 2000), Chocolat chaud (lu 2000).
-- Poulet yassa : deux prix, 5500 et 8500, sans libellé. « Demi / Complet » est une supposition.
-- Prix manquants parmi les nouveautés : Poulet kédjénou, Poulet à la machine (complet, demi),
-  Poulet braisé (demi, complet).
-- Doublons possibles :
-  - « Nouveautés du chef » et « Nos plats africains » : Dakouin, Monyo, Sauce aux poissons
-    frais, Poulet yassa ;
-  - « Brochettes & grillades » : « Poulet à la machine » et « Poulet chair à la machine
-    (télévisé) » ; « Poulet braisé », « Poulet braisé à l'ail » et « Demi-poulet chair braisé
-    au charbon » ; « Pintade braisée » et « Pintade braisée BBQ » (plats africains).
-- Accompagnements : la liste imprimée est celle de l'ancien menu.
-- « Chawarma poulet tablié » (menu enfants) : orthographe du mot « tablié ».
-- Les 16 questions de la version 2, sauf la description du poulet strogonof (corrigée) et
-  les rubriques absentes de l'ancien menu (plats africains et accompagnements reçus).
+Ils sont posés page 5 du PDF, dans `outils/questions.py` :
+
+- envoi du 29 novembre : trois prix raturés sur les photos (Monaco, Laluna, Chocolat chaud),
+  les deux prix du poulet yassa (« Demi / Complet » est une supposition), trois plats ajoutés
+  sans prix, la liste des accompagnements (reprise de l'ancien menu), quatre noms dont
+  l'orthographe a été retouchée ;
+- plats en double : quatre plats présents dans « Nouveautés du chef » et dans « Nos plats
+  africains », les poulets à la machine et braisés, la pintade braisée, et deux doublons
+  déjà signalés dans la version 2 ;
+- questions du document Word de la version 2 restées sans réponse et utiles à l'impression :
+  neuf noms peu lisibles, la composition de sept burgers, deux pizzas.
+
+Les autres questions de la version 2 (pizzas et cocktails de l'ancien menu, suggestions) ne
+sont pas reposées.
 
 ## Version 2 : le document à remplir (27 novembre 2026)
 
@@ -109,11 +110,10 @@ version Word sur papier :
 - `KING-FOOD-nouveau-menu-v2-prix-a-completer.pdf` — A3, 6 pages : le même contenu avec des
   champs de saisie.
 
-Les outils qui les ont fabriqués restent dans `outils/` pour mémoire : `questions.py`
-(pages de questions du PDF), `word.py` et `word.js` (document Word).
-Ils décrivent le questionnaire de la version 2 : ne pas les relancer pour remplacer ces deux
-fichiers, car `nouveau-menu.txt` a changé depuis et `composer.py` ne compose plus les pages
-de questions.
+Les outils du document Word, `word.py` et `word.js`, restent dans `outils/` pour mémoire.
+Ils décrivent le questionnaire de la version 2 : ne pas les relancer pour remplacer ce
+fichier, car `nouveau-menu.txt` a changé depuis. Les pages de questions du PDF de la
+version 2 ont été remplacées par la page 5 de la version 3.
 
 Ce dossier est un document de travail : il n'est pas publié sur le site du menu. Une fois
 les prix validés, le contenu sera repris dans `menu.json` (le menu en ligne ouvert par le

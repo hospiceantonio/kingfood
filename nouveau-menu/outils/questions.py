@@ -1,16 +1,20 @@
-"""Pages « mode d'emploi, déjà fait, à confirmer, nos suggestions », ajoutées à la suite du menu
-dans le PDF envoyé au restaurant.
+"""Page « Points à confirmer », ajoutée à la suite du menu dans le PDF envoyé au restaurant.
+
+Elle reprend les points nés du retour du 29 novembre (prix raturés, plats en double, noms ajoutés…)
+et les questions du document Word de la version 2 qui comptent pour l'impression et sont restées
+sans réponse.
 
 Les numéros de plats cités sont retrouvés par (rubrique, nom) dans nouveau-menu.txt : ils restent
 justes si la numérotation change. Chaque case à cocher et chaque ligne de réponse porte un attribut
 data-champ : rendre.js relève sa position et champs.py en fait un champ de saisie du PDF.
 
-`pages()` renvoie, pour chaque page, le HTML de ses quatre colonnes ; composer.py y ajoute le cadre."""
+`pages()` renvoie, pour chaque page, le HTML de ses quatre colonnes ; composer.py y ajoute le cadre.
+Les constantes en tête de fichier servent aussi à word.py (document Word de la version 2)."""
 import html
 
 e = html.escape
 
-# Rubriques de l'ancien menu imprimé dont aucune feuille reçue ne parle
+# Rubriques de l'ancien menu imprimé dont aucune feuille reçue ne parlait au 27 novembre (document Word de la version 2)
 RUBRIQUES_ABSENTES = [
     "Grillades : choukouya, ailerons de dinde, mouton braisé",
     "Sauces gluantes et liquides",
@@ -31,6 +35,28 @@ RUBRIQUES_CUISINE = ["Petit déjeuner", "Petit déjeuner oriental", "Nos entrée
                      "Nos pâtes", "Fruits de mer", "Menu enfants", "Viandes rouges", "Brochettes & grillades", "Viandes blanches",
                      "Nouveautés du chef"]
 
+# Retour du 29 novembre : prix écrits par-dessus un autre sur les photos (clé, rubrique, plat)
+PRIX_RATURES = [("monaco", "Cocktails", "Monaco"), ("laluna", "Cocktails", "Laluna"), ("chocolat", "Boissons chaudes", "Chocolat chaud")]
+# Plats ajoutés le 29 novembre sans leur prix (rubrique, plat, précision)
+PRIX_MANQUANTS = [("Nos plats africains", "Poulet kédjénou", ""), ("Brochettes & grillades", "Poulet à la machine", "complet et demi"),
+                  ("Brochettes & grillades", "Poulet braisé", "demi et complet")]
+# Noms ajoutés par message dont nous avons retouché l'orthographe (clé, rubrique, nom retenu, ce qui était écrit)
+NOMS_AJOUTES = [("tablie", "Menu enfants", "Chawarma poulet tablié", "(«\u00a0tablie\u00a0»)"),
+                ("arayes", "Chawarmas", "Arayes kafta", "(«\u00a0Arayesse\u00a0»)"),
+                ("bolognaise", "Nos pâtes", "Spaghetti bolognaise", "(«\u00a0bolo\u00a0»)"),
+                ("arrabiata", "Nos pâtes", "Spaghetti arrabiata", "(«\u00a0arabiata\u00a0»)")]
+# Plats présents à la fois dans « Nouveautés du chef » (sans prix) et dans « Nos plats africains » (avec prix)
+DOUBLONS_AFRICAINS = [("Dakouin", "Dakouin du chef", "Dakouin"), ("Monyo", "Monyo", "Monyo aux poissons"),
+                      ("Sauce aux poissons frais", "Sauce aux poissons frais", "Sauce aux poissons frais (500 g)"),
+                      ("Poulet yassa", "Poulet yassa", "Poulet yassa")]
+# Poulets proches dans « Brochettes & grillades » : (clé, plat, précision, ajouté le 29 novembre ?)
+POULETS_PROCHES = [("chair_machine", "Poulet chair à la machine", "télévisé", False), ("machine", "Poulet à la machine", "complet, demi", True),
+                   ("braise_ail", "Poulet braisé à l'ail", "", False), ("demi_charbon", "Demi-poulet chair braisé au charbon", "", False),
+                   ("braise", "Poulet braisé", "demi, complet", True)]
+# Noms peu lisibles sur les feuilles du 24 novembre (clé, rubrique, nom retenu, ce qui est écrit)
+NOMS_FEUILLES = [("malake", "Petit déjeuner oriental", "Sandwich malaké végétarien", ""), ("venito", "Sandwichs", "Panini Vénito", ""),
+                 ("farfalle", "Nos pâtes", "Farfalle King Food", "(«\u00a0Fafal\u00a0»)")]
+
 
 # ------------------------------------------------------------------ briques
 def coche(nom, libelle):
@@ -38,7 +64,7 @@ def coche(nom, libelle):
 
 
 def choix(prefixe, question, *options):
-    """Une rangée de cases à cocher : choix('q3', 'Feuille manquante', ('non', 'Non…'), ('oui', 'Oui…'))."""
+    """Une rangée de cases à cocher : choix('c8', 'Pintade braisée', ('meme', 'Oui…'), ('deux', 'Non…'))."""
     return '<div class="choix">' + "".join(
         f'<span class="option">{coche(f"{prefixe}_{cle}", f"{question} : {texte}")}{e(texte)}</span>' for cle, texte in options) + '</div>'
 
@@ -69,197 +95,163 @@ def colonnes(*cols):
     return "".join(f'<div class="col">{c}</div>' for c in cols)
 
 
+def enumeration(elements):
+    elements = [str(x) for x in elements]
+    return ", ".join(elements[:-1]) + f" et {elements[-1]}"
+
+
 # ------------------------------------------------------------------ contenu
 def pages(rubriques, tete, deco):
     plats = [p for r in rubriques for p in r["plats"]]
     nb = len(plats)
     par_titre = {r["titre"]: r for r in rubriques}
-    numeros = {(r["titre"], p["nom"]): p["num"] for r in rubriques for p in r["plats"]}
+    par_nom = {(r["titre"], p["nom"]): p for r in rubriques for p in r["plats"]}
+    # une case de prix par format (ceux de la rubrique, sinon ceux du plat, sinon une seule)
+    cases = [x.strip() for r in rubriques for p in r["plats"]
+             for x in (p["prix"].split("/") + [""] * 2)[:len(r["formats"] or p["formats"] or [None])]]
+    vides, imprimes = cases.count(""), len(cases) - cases.count("")
+    nb_menu = 4
+
+    def plat(rubrique, nom):
+        if (rubrique, nom) not in par_nom:
+            raise SystemExit(f"questions.py : plat introuvable dans nouveau-menu.txt → {rubrique} / {nom}")
+        return par_nom[(rubrique, nom)]
 
     def num(rubrique, nom):
-        if (rubrique, nom) not in numeros:
-            raise SystemExit(f"questions.py : plat introuvable dans nouveau-menu.txt → {rubrique} / {nom}")
-        return numeros[(rubrique, nom)]
+        return plat(rubrique, nom)["num"]
 
     def no(rubrique, nom):
         return f'n°&nbsp;{num(rubrique, nom)}'
 
-    def nom_lu(cle, rubrique, nom, note=""):
-        return (f'<div class="nom-lu">{no(rubrique, nom)} — {e(nom)}{f" <em>{e(note)}</em>" if note else ""}</div>'
-                f'<div class="choix"><span class="option">{coche(f"{cle}_ok", f"{nom} : bien lu")}Bien lu</span>'
-                f'<span class="option large">Sinon&nbsp;:{ligne(f"{cle}_nom", f"Bon nom à la place de {nom}")}</span></div>')
+    def rang(cle, numero, texte, note, libelle_ok, libelle_sinon):
+        """Une ligne de grille : « 12 — Nom (note) », une case « c'est bon », une ligne « sinon »."""
+        return (f'<span class="rang-nom">{numero} — {texte}{f" <em>{e(note)}</em>" if note else ""}</span>'
+                + coche(f"{cle}_ok", libelle_ok) + ligne(f"{cle}_sinon", libelle_sinon))
 
-    deux_cases = [p for p in plats if p["formats"]]
-    avec_prix = sum(1 for p in plats if p["prix"])
-    coupes = [num("Burgers", nom) for nom in BURGERS_COUPES]
-    liste_coupes = ", ".join(map(str, coupes[:-1])) + f" et {coupes[-1]}"
-    cuisine = [p for t in RUBRIQUES_CUISINE for p in par_titre[t]["plats"]]
-    sans_desc = sum(1 for p in cuisine if not p["desc"])
-    viandes_rouges = par_titre["Viandes rouges"]["plats"][0]
-    crevettes = "Crevettes sautées à l'ail"
+    def rang_nom(cle, numero, texte, note, libelle_ok, libelle_sinon):
+        """« ☐ 12 — Nom (note) ________ » : la ligne de réponse prend la place restante, ou passe dessous si le nom est long."""
+        return (f'<div class="rang"><span class="option">{coche(f"{cle}_ok", libelle_ok)}<span>{numero} — {texte}'
+                f'{f" <em>{e(note)}</em>" if note else ""}</span></span>{ligne(f"{cle}_sinon", libelle_sinon)}</div>')
 
-    # ================================================================ page 1 des questions
-    etape_prix_inscrits = (f'  <li><b>Prix déjà inscrits.</b> {avec_prix} plats portent déjà un prix&nbsp;: vérifiez-les.</li>\n'
-                           if avec_prix else "")
-    liste_deux = ", ".join(str(p["num"]) for p in deux_cases[:-1]) + f' et {deux_cases[-1]["num"]}'
-    col_mode = tete + '<div class="etiquette">Version 2 · à compléter et à renvoyer</div>' + titre("Mode d'emploi") + f'''
-<p class="note">Voici la version 2 du projet&nbsp;: vos nouvelles feuilles et vos captures d'écran y sont ajoutées. Le menu compte
-maintenant {nb} plats, numérotés de 1 à {nb}, pages 1 à 4.</p>
+    def grille_noms(entete_ok, rangs):
+        return (f'<div class="grille-noms"><span></span><span class="tete-col">{entete_ok}</span><span class="tete-col gauche">Sinon</span>'
+                + "".join(rangs) + '</div>')
+
+    # ================================================================ colonne 1 : mode d'emploi
+    col_mode = tete + '<div class="etiquette">Version 3 · à compléter et à renvoyer</div>' + titre("Mode d'emploi") + f'''
+<p class="note">Voici la version 3 du projet&nbsp;: vos prix et vos ajouts du 29&nbsp;novembre y sont reportés. Le menu compte
+maintenant {nb} plats, pages 1 à {nb_menu}.</p>
 <ol class="etapes">
-  <li><b>Les prix.</b> Écrivez le prix de chaque plat dans la case placée avant le «&nbsp;F&nbsp;»&nbsp;: à l'écran en cliquant dans la case, ou à la main.</li>
-{etape_prix_inscrits}  <li><b>Deux prix.</b> Burgers&nbsp;: sandwich et assiette. Pizzas&nbsp;: petite et grande. N°&nbsp;{liste_deux}&nbsp;: deux cases sous le nom.</li>
-  <li><b>Les questions.</b> Répondez aux points des pages 5 et 6&nbsp;: une case à cocher ou quelques mots suffisent.</li>
-  <li><b>Le retour.</b> Renvoyez ce document rempli, ou une photo nette de chaque page.</li>
+  <li><b>Les prix manquants.</b> Il reste {vides} cases vides, pages 1 à {nb_menu}. Écrivez le prix dans la case placée avant le «&nbsp;F&nbsp;»&nbsp;:
+  à l'écran en cliquant dans la case, ou à la main.</li>
+  <li><b>Les prix imprimés.</b> {imprimes} prix sont déjà inscrits, d'après vos feuilles&nbsp;: vérifiez-les.</li>
+  <li><b>Cette page.</b> Pour chaque point, cochez une case ou écrivez quelques mots.</li>
+  <li><b>Le retour.</b> Renvoyez ce fichier rempli, ou une photo nette de chaque page.</li>
 </ol>
-<div class="encadre"><b>Vous avez déjà noté des prix sur la version 1&nbsp;?</b> Ne recopiez rien&nbsp;: renvoyez-la aussi, nous reporterons vos prix.
-Attention, les numéros des plats ont changé.</div>'''
+<div class="encadre"><b>Des prix déjà écrits sur le document Word imprimé&nbsp;?</b> Ne recopiez rien&nbsp;: envoyez une photo de ces pages,
+nous les reporterons. Attention, les numéros des plats ont changé avec vos ajouts.</div>
+<p class="note remarques"><b>Autre chose à corriger&nbsp;?</b> Écrivez-le ici, avec le numéro du plat&nbsp;:</p>''' + reponse("remarques", "Autres corrections", 3)
 
-    col_fait = titre("Déjà fait") + f'''
-<ul class="fait">
-  <li>L'orthographe est corrigée, sans changer les plats&nbsp;: champignon, maïs doux, émincé, Calzone, Margherita, Méditerranée, Toscane, Malgache…</li>
-  <li>Chawarmas et burgers&nbsp;: noms et compositions sont repris de vos captures d'écran. Leurs prix sont laissés vides&nbsp;: vous inscrivez vos prix à jour.</li>
-  <li>Pizzas&nbsp;: le mot «&nbsp;pizza&nbsp;» n'est plus répété devant chaque nom, et «&nbsp;fromage mozzarella&nbsp;» devient «&nbsp;mozzarella&nbsp;».</li>
-  <li>Pizza Chicken&nbsp;: «&nbsp;poivron&nbsp;», écrit deux fois, n'apparaît qu'une fois.</li>
-  <li>Les lignes barrées ne sont pas reprises&nbsp;: «&nbsp;Coca-Cola bouteille en verre&nbsp;» (deux lignes) et «&nbsp;Lapin à la moutarde&nbsp;».</li>
-  <li>«&nbsp;Sandwich libanais&nbsp;» devient «&nbsp;Sandwichs&nbsp;» et «&nbsp;Suite viande rouge brochette&nbsp;» devient «&nbsp;Brochettes &amp; grillades&nbsp;».</li>
-  <li>Les rubriques sont rangées dans l'ordre d'un repas, et les plats numérotés de 1 à {nb}.</li>
-  <li>Des dessins remplacent pour l'instant les photos de l'ancien menu.</li>
-</ul>
-<p class="note">Un de ces choix ne vous convient pas&nbsp;? Dites-le ici&nbsp;:</p>''' + reponse("fait_remarques", "Remarques sur ce qui a déjà été fait", 3)
+    # ================================================================ colonne 2 : votre envoi du 29 novembre
+    c1 = bloc(1, "Trois prix raturés",
+              '<p>Sur vos photos, ces trois prix sont écrits par-dessus un autre. Avons-nous bien lu&nbsp;?</p>'
+              + grille_noms("Exact", [rang(f"c1_{cle}", num(r, n), f'{e(n)}&nbsp;: {e(plat(r, n)["prix"])}&nbsp;F', "",
+                                           f"Prix de {n} : exact", f"Bon prix de {n}") for cle, r, n in PRIX_RATURES]))
+    yassa = plat("Nos plats africains", "Poulet yassa")
+    prix_yassa = [x.strip() for x in yassa["prix"].split("/")]
+    c2 = bloc(2, f'Poulet yassa (n°\u00a0{yassa["num"]})',
+              f'<p>Votre feuille donne deux prix, {e(prix_yassa[0])} et {e(prix_yassa[1])}, sans dire à quoi ils correspondent. '
+              'Nous avons écrit «&nbsp;demi&nbsp;» et «&nbsp;complet&nbsp;».</p>'
+              '<div class="choix"><span class="option">' + coche("c2_oui", "Poulet yassa : demi et complet") + 'Oui, demi et complet</span>'
+              '<span class="option large">Sinon&nbsp;:' + ligne("c2_sinon", "Poulet yassa : à quoi correspondent les deux prix") + '</span></div>')
+    manquants = "".join(f'<li>{no(r, n)} — {e(n)}{f" ({e(d)})" if d else ""}</li>' for r, n, d in PRIX_MANQUANTS)
+    c3 = bloc(3, "Trois plats ajoutés sans prix",
+              f'<p>Écrivez leur prix dans le menu, page 3&nbsp;:</p><ul class="rappel">{manquants}</ul>')
+    portion = plat("Accompagnements", "La portion")
+    c4 = bloc(4, f'Accompagnements (n°\u00a0{portion["num"]})',
+              f'<p>Vous indiquez {e(portion["prix"])}&nbsp;F la portion. La liste imprimée page 3 est celle de l\'ancien menu.</p>'
+              + choix("c4", "Liste des accompagnements", ("bonne", "La liste est bonne"), ("corriger", "Elle est à corriger"))
+              + '<p class="serre">La liste à jour&nbsp;:</p>' + reponse("c4_liste", "Liste des accompagnements à jour", 2))
+    c5 = bloc(5, "Quatre noms ajoutés",
+              '<p>Nous avons écrit ces noms ainsi. Cochez la case si le nom est bon. Sinon, écrivez le bon nom sur la ligne.</p>'
+              + "".join(rang_nom(f"c5_{cle}", num(r, n), e(n), note, f"{n} : nom bien écrit", f"Bon nom à la place de {n}")
+                        for cle, r, n, note in NOMS_AJOUTES))
+    col_envoi = titre("À confirmer") + sous_titre("Votre envoi du 29 novembre") + c1 + c2 + c3 + c4 + c5
 
-    q1 = bloc(1, "Trois noms difficiles à lire",
-              '<p>Avons-nous bien lu&nbsp;? Cochez, ou écrivez le bon nom.</p>'
-              + nom_lu("q1_farfalle", "Nos pâtes", "Farfalle King Food", "(écrit «\u00a0Fafal\u00a0»)")
-              + nom_lu("q1_malake", "Petit déjeuner oriental", "Sandwich malaké végétarien")
-              + nom_lu("q1_venito", "Sandwichs", "Panini Vénito"))
-    q2 = bloc(2, f'Poulet strogonof (n°\u00a0{num("Nouveautés du chef", "Poulet strogonof")})',
-              '<p>Votre feuille lui donne la description «&nbsp;filet de bœuf, sauce aux poivres verts&nbsp;», la même que le steak '
-              + no("Nouveautés du chef", "Steak aux poivres verts") + '. Quelle est la bonne&nbsp;?</p>'
-              + reponse("q2_description", "Bonne description du poulet strogonof", 2))
-    q3 = bloc(3, "Viandes rouges",
-              f'<p>La rubrique commence en haut d\'une feuille, sans titre, par «&nbsp;{e(viandes_rouges["nom"])}&nbsp;» '
-              f'(n°&nbsp;{viandes_rouges["num"]}). Manque-t-il une feuille avant&nbsp;?</p>'
-              + choix("q3", "Feuille manquante avant les viandes rouges", ("non", "Non, la liste est complète"), ("oui", "Oui, nous vous l'envoyons")))
-    q4 = bloc(4, "Plats en double",
-              '<p>«&nbsp;Crevettes sautées à l\'ail&nbsp;» figure aux ' + no("Entrées chaudes", crevettes)
+    # ================================================================ colonne 3 : plats en double
+    doubles = enumeration([f'{e(court)} (n°&nbsp;{num("Nouveautés du chef", a)} et {num("Nos plats africains", b)})'
+                           for court, a, b in DOUBLONS_AFRICAINS])
+    c6 = bloc(6, "Nouveautés du chef et plats africains",
+              '<p>Quatre plats figurent deux fois&nbsp;: dans «&nbsp;Nouveautés du chef&nbsp;», sans prix, et dans «&nbsp;Nos plats africains&nbsp;», '
+              f'avec leur prix&nbsp;: {doubles}. Où les garder&nbsp;?</p>'
+              + choix("c6", "Plats présents dans Nouveautés du chef et dans Nos plats africains",
+                      ("africains", "Seulement dans les plats africains"), ("deux", "Aux deux endroits")))
+    grille_poulets = '<div class="grille"><span></span><span class="tete-col">Garder</span><span class="tete-col">Supprimer</span>' + "".join(
+        f'<span>{num("Brochettes & grillades", n)} — {e(n)}{f" <em>({e(d)})</em>" if d else ""}{" <em>· ajouté</em>" if ajoute else ""}</span>'
+        + coche(f"c7_{cle}_garder", f"{n} : garder") + coche(f"c7_{cle}_supprimer", f"{n} : supprimer")
+        for cle, n, d, ajoute in POULETS_PROCHES) + '</div>'
+    c7 = bloc(7, "Poulets à la machine et braisés",
+              '<p>Vous ajoutez «&nbsp;Poulet à la machine&nbsp;» et «&nbsp;Poulet braisé&nbsp;». La liste contenait déjà trois plats proches. '
+              'Lesquels garder&nbsp;?</p>' + grille_poulets)
+    pintade, pintade_bbq = plat("Brochettes & grillades", "Pintade braisée"), plat("Nos plats africains", "Pintade braisée BBQ")
+    c8 = bloc(8, "Pintade braisée",
+              f'<p>«&nbsp;Pintade braisée&nbsp;» (n°&nbsp;{pintade["num"]}, sans prix) et «&nbsp;Pintade braisée BBQ&nbsp;» '
+              f'(n°&nbsp;{pintade_bbq["num"]}, {e(pintade_bbq["prix"])}&nbsp;F)&nbsp;: est-ce le même plat&nbsp;?</p>'
+              + choix("c8", "Pintade braisée et Pintade braisée BBQ",
+                      ("meme", f'Oui : garder seulement le n°\u00a0{pintade_bbq["num"]}'), ("deux", "Non : garder les deux")))
+    crevettes = "Crevettes sautées à l'ail"
+    c9 = bloc(9, "Deux autres plats en double",
+              f'<p>«&nbsp;{e(crevettes)}&nbsp;» figure aux ' + no("Entrées chaudes", crevettes)
               + f' et {num("Brochettes & grillades", crevettes)}&nbsp;; «&nbsp;Rouleaux aux fromages&nbsp;» aux '
               + no("Petit déjeuner oriental", "Rouleau aux fromages") + f' et {num("Entrées chaudes", "Rouleaux aux fromages")}.</p>'
-              + choix("q4", "Plats en double", ("deux", "Garder les deux fois"), ("un", "Garder une seule fois"))
-              + '<p class="serre">Dans quelle rubrique les garder&nbsp;?</p>' + reponse("q4_rubrique", "Rubrique où garder les plats en double", 1))
-    col_24 = titre("À confirmer") + sous_titre("Vos feuilles du 24 novembre") + q1 + q2 + q3 + q4
+              + choix("c9", "Crevettes sautées à l'ail et Rouleaux aux fromages", ("deux", "Garder les deux fois"), ("un", "Garder une seule fois"))
+              + '<p class="serre">Dans quelle rubrique les garder&nbsp;?</p>' + reponse("c9_rubrique", "Rubrique où garder les plats en double", 1))
+    col_doubles = titre("Plats en double ?") + c6 + c7 + c8 + c9
 
-    q5 = bloc(5, "Capture des burgers coupée",
-              f'<p>La capture est coupée à droite&nbsp;: la composition des burgers n°&nbsp;{liste_coupes} est illisible. Elle porte aussi la mention '
-              '«&nbsp;3 sur 4&nbsp;»&nbsp;: nous n\'avons reçu que deux pages sur quatre.</p>'
-              + choix("q5", "Capture des burgers", ("pages", "Nous renvoyons les quatre pages"), ("sans", "Laisser ces burgers sans composition")))
-    q6 = bloc(6, f'Burger végétarien (n°\u00a0{num("Burgers", "Burger végétarien")})',
-              '<p>Deux compositions. Feuille du 24 novembre&nbsp;: «&nbsp;aubergine, tomate, oignon, frites, cornichon&nbsp;». '
-              'Capture&nbsp;: «&nbsp;laitue, tomate, choux, frites, sauce cocktail, champignon, oignon&nbsp;», retenue ici.</p>'
-              + choix("q6", "Composition du burger végétarien", ("capture", "Celle de la capture"), ("feuille", "Celle de la feuille")))
-    q7 = bloc(7, f'Zinger burger (n°\u00a0{num("Burgers", "Zinger burger")})',
-              '<p>Il figure sur votre feuille du 24 novembre, pas sur la capture. Faut-il le garder&nbsp;?</p>'
-              + choix("q7", "Zinger burger", ("garder", "Le garder"), ("retirer", "Le retirer"))
-              + '<p class="serre">Sa composition&nbsp;:</p>' + reponse("q7_composition", "Composition du Zinger burger", 1))
-    col_captures = titre("À confirmer (suite)") + sous_titre("Vos captures : chawarmas et burgers") + q5 + q6 + q7
-
-    page_a = colonnes(col_mode, col_fait + deco("toque", "c"), col_24 + deco("salade", "b"), col_captures + deco("burger", "a"))
-
-    # ================================================================ page 2 des questions
-    def rang_nom(cle, nom, note=""):
-        return (f'<span class="rang-nom">{num("Pizzas", nom)} — {e(nom)}{f" <em>{e(note)}</em>" if note else ""}</span>'
-                + coche(f"q9_{cle}_ok", f"Pizza {nom} : bien lu") + ligne(f"q9_{cle}_nom", f"Bon nom à la place de {nom}"))
-
-    q8 = bloc(8, "Deux tailles",
-              '<p>L\'ancien menu donnait deux prix par pizza, petite et grande. Nous avons prévu deux cases par pizza.</p>'
-              + choix("q8", "Tailles des pizzas", ("deux", "Oui, petite et grande"), ("une", "Non, une seule taille")))
-    q9 = bloc(9, "Six noms à confirmer",
-               '<p>Cochez si le nom est bien lu, sinon écrivez le bon.</p>'
-               '<div class="grille-noms"><span></span><span class="tete-col">Bien lu</span><span class="tete-col gauche">Sinon</span>'
-               + "".join(rang_nom(*n) for n in sorted(NOMS_PIZZAS, key=lambda n: num("Pizzas", n[1]))) + '</div>')
-    q10 = bloc(10, "Deux compositions à vérifier",
+    # ================================================================ colonne 4 : questions du document Word restées sans réponse
+    rangs_noms = [rang_nom(f"c10_{cle}", num(r, n), e(n), note, f"{n} : bien lu", f"Bon nom à la place de {n}")
+                  for cle, r, n, note in NOMS_FEUILLES]
+    rangs_noms += [rang_nom(f"c10_pizza_{n[0]}", num("Pizzas", n[1]), f'Pizza {e(n[1])}', n[2] if len(n) > 2 else "",
+                            f"Pizza {n[1]} : bien lu", f"Bon nom à la place de la pizza {n[1]}")
+                   for n in sorted(NOMS_PIZZAS, key=lambda n: num("Pizzas", n[1]))]
+    c10 = bloc(10, "Neuf noms difficiles à lire",
+               '<p>Avons-nous bien lu vos feuilles&nbsp;? Cochez la case si le nom est bon. Sinon, écrivez le bon nom sur la ligne.</p>'
+               + "".join(rangs_noms))
+    coupes = enumeration(num("Burgers", n) for n in BURGERS_COUPES)
+    c11 = bloc(11, "Burgers",
+               f'<p>La capture d\'écran était coupée&nbsp;: la composition des burgers n°&nbsp;{coupes} est illisible.</p>'
+               + choix("c11_coupes", "Burgers sans composition", ("sans", "Les laisser sans composition"), ("envoi", "Nous envoyons les compositions"))
+               + '<p class="serre"><b>Burger végétarien</b> (' + no("Burgers", "Burger végétarien") + ')&nbsp;: deux compositions reçues. Laquelle garder&nbsp;?</p>'
+               + choix("c11_vege", "Composition du burger végétarien",
+                       ("capture", "Laitue, tomate, choux, frites, sauce cocktail, champignon, oignon"),
+                       ("feuille", "Aubergine, tomate, oignon, frites, cornichon"))
+               + '<p class="serre"><b>Zinger burger</b> (' + no("Burgers", "Zinger burger") + ')&nbsp;: quelle est sa composition&nbsp;?</p>'
+               + reponse("c11_zinger", "Composition du Zinger burger", 1))
+    c12 = bloc(12, "Deux pizzas",
                '<p><b>Fruits de mer</b> (' + no("Pizzas", "Fruits de mer") + ')&nbsp;: aucun fromage n\'est écrit, alors que les autres pizzas ont de la mozzarella.</p>'
-               + choix("q10_fromage", "Pizza Fruits de mer", ("ajouter", "Ajouter « mozzarella »"), ("sans", "Sans fromage"))
+               + choix("c12_fromage", "Pizza Fruits de mer", ("ajouter", "Ajouter « mozzarella »"), ("sans", "Sans fromage"))
                + '<p class="serre"><b>Country</b> (' + no("Pizzas", "Country") + ')&nbsp;: nous lisons «&nbsp;émincé de poulet saucisse&nbsp;». Poulet et saucisse&nbsp;?</p>'
-               + '<div class="choix"><span class="option">' + coche("q10_country_oui", "Pizza Country : poulet et saucisse") + 'Oui</span>'
-               + '<span class="option large">Non&nbsp;:' + ligne("q10_country_non", "Pizza Country : bonne composition") + '</span></div>')
-    col_pizzas = titre("À confirmer : pizzas") + q8 + q9 + q10
+               + '<div class="choix"><span class="option">' + coche("c12_country_oui", "Pizza Country : poulet et saucisse") + 'Oui</span>'
+               + '<span class="option large">Non&nbsp;:' + ligne("c12_country_non", "Pizza Country : bonne composition") + '</span></div>')
+    col_attente = titre("Questions en attente") + sous_titre("Déjà posées dans le document Word") + c10 + c11 + c12
 
-    q11 = bloc(11, "Deux noms presque identiques",
-               '<p>«&nbsp;Chef&nbsp;» (' + no("Pizzas", "Chef") + ', au poulet) et «&nbsp;Suggestion du chef&nbsp;» (' + no("Pizzas", "Suggestion du chef")
-               + ', au bœuf) risquent d\'être confondues à la commande.</p>'
-               + '<div class="choix"><span class="option">' + coche("q11_garder", "Pizzas Chef et Suggestion du chef : garder les deux noms") + 'Garder les deux noms</span></div>'
-               + '<div class="choix"><span class="option large">' + coche("q11_renommer", "Renommer une des deux pizzas") + 'Renommer&nbsp;:'
-               + ligne("q11_nom", "Nouveau nom d'une des deux pizzas") + '</span></div>')
-    q12 = bloc(12, "Pizzas de l'ancien menu",
-               f'<p>Cinq pizzas de l\'ancien menu ne sont plus sur vos feuilles&nbsp;: {e(PIZZAS_DISPARUES)}.</p>'
-               + choix("q12", "Pizzas absentes des nouvelles feuilles", ("supprimees", "Elles sont supprimées"), ("garder", "Les garder")))
-    q13 = bloc(13, "Cocktails de l'ancien menu",
-               f'<p>Six cocktails ne sont plus sur vos feuilles&nbsp;: {e(COCKTAILS_DISPARUS)}.</p>'
-               + choix("q13", "Cocktails absents des nouvelles feuilles", ("supprimes", "Ils sont supprimés"), ("garder", "Les garder")))
-    q14 = bloc(14, "Boissons : trois noms",
-               '<p>Vos feuilles disent «&nbsp;Extra&nbsp;» (' + no("Boissons", "Extra") + ') et «&nbsp;Énergie&nbsp;» (' + no("Boissons", "Énergie")
-               + ')&nbsp;; l\'ancien menu disait «&nbsp;Jus Extra&nbsp;» et «&nbsp;Flash Énergie&nbsp;». Quels noms imprimer&nbsp;?</p>'
-               + reponse("q14_noms", "Noms à imprimer pour Extra et Énergie", 1)
-               + '<p class="serre">«&nbsp;Frisco&nbsp;» n\'est plus sur la liste&nbsp;:</p>'
-               + choix("q14_frisco", "Frisco", ("supprime", "Supprimé"), ("garder", "À garder")))
-    col_suite = titre("Pizzas, boissons") + q11 + q12 + q13 + q14
-
-    grille = '<div class="grille"><span></span><span class="tete-col">Garder</span><span class="tete-col">Supprimer</span>' + "".join(
-        f'<span>{e(r)}</span>' + coche(f"q16_{i + 1}_garder", f"{r} : garder") + coche(f"q16_{i + 1}_supprimer", f"{r} : supprimer")
-        for i, r in enumerate(RUBRIQUES_ABSENTES)) + '</div>'
-    q15 = bloc(15, "Prix des desserts et des boissons",
-               '<p>Crêpes, gaufres, gâteaux, glaces, jus, boissons chaudes et chicha sont les mêmes que sur l\'ancien menu imprimé. '
-               'Faut-il reprendre ses prix&nbsp;?</p>'
-               + choix("q15", "Prix des desserts et boissons", ("anciens", "Oui, reprendre les anciens prix"), ("nouveaux", "Non, nous écrivons les nouveaux")))
-    q16 = bloc(16, "Rubriques encore absentes",
-               '<p>Aucune feuille ne parle de ces rubriques de l\'ancien menu. Faut-il les garder comme avant, ou les supprimer&nbsp;?</p>' + grille
-               + '<p class="serre">Sur vos photos, on aperçoit d\'autres feuilles sous les piles&nbsp;: «&nbsp;choukouya&nbsp;», «&nbsp;ailerons de dinde&nbsp;», '
-               '«&nbsp;Africains&nbsp;», des ventes au kilo. Font-elles partie du menu&nbsp;?</p>'
-               + choix("q16_feuilles", "Feuilles aperçues sur les photos", ("envoi", "Oui, nous les envoyons"), ("non", "Non")))
-    col_ancien = titre("Ancien menu") + q15 + q16
-
-    sa = bloc("A", "Accompagnements",
-              '<p>L\'ancien menu les listait&nbsp;: riz, frites, aloco, attiéké, pâte… Nous suggérons de les rappeler, en disant s\'ils sont compris dans le prix.</p>'
-              + '<div class="choix"><span class="option">' + coche("sA_compris", "Accompagnements : compris dans le prix") + 'Compris</span>'
-              + '<span class="option large">' + coche("sA_supplement", "Accompagnements : en supplément") + 'En supplément&nbsp;:'
-              + ligne("sA_prix", "Prix de l'accompagnement en supplément") + 'F</span></div>'
-              + '<p class="serre">Liste à jour&nbsp;:</p>' + reponse("sA_liste", "Liste des accompagnements", 1))
-    sb = bloc("B", "Descriptions",
-              f'<p>{sans_desc} plats cuisinés n\'ont pas de description, par exemple «&nbsp;Sandwich samaké&nbsp;» ou «&nbsp;Crevettes à l\'indienne&nbsp;». '
-              'Une ligne courte aide le client à choisir.</p>'
-              + choix("sB", "Descriptions manquantes", ("ainsi", "Laisser ainsi"), ("envoi", "Nous vous les envoyons")))
-    sc = bloc("C", "Fruits et eaux",
-              '<p>«&nbsp;Assiette de fruits&nbsp;», «&nbsp;Assiette de raisin&nbsp;» et «&nbsp;Eau gazeuse&nbsp;» sont rangées dans «&nbsp;Jus mixte&nbsp;», '
-              '«&nbsp;Salade de fruits&nbsp;» dans «&nbsp;Boissons&nbsp;». Nous suggérons une rubrique «&nbsp;Fruits&nbsp;» avec les desserts, et les eaux avec les boissons.</p>'
-              + choix("sC", "Ranger les fruits et les eaux", ("oui", "Oui, les ranger ainsi"), ("non", "Laisser comme sur la feuille")))
-    sd = bloc("D", "Photos des plats",
-              '<p>Avec six à huit photos nettes de vos plats, nous pouvons remplacer les dessins par des photos, comme sur l\'ancien menu.</p>'
-              + choix("sD", "Photos des plats", ("dessins", "Garder les dessins"), ("photos", "Nous envoyons des photos")))
-    se = bloc("E", "Menu en ligne (code QR)",
-              '<p>Le code QR ouvre encore l\'ancien menu. Une fois les prix validés, il peut afficher le nouveau&nbsp;: le code déjà imprimé ne change pas.</p>'
-              + choix("sE", "Menu en ligne", ("oui", "Oui, le mettre à jour"), ("non", "Pas pour l'instant")))
-    col_suggestions = titre("Nos suggestions") + sa + sb + sc + sd + se
-
-    page_b = colonnes(col_pizzas + deco("pizza", "a"), col_suite + deco("verre", "c"), col_ancien + deco("gateau", "b"), col_suggestions)
-    return [page_a, page_b]
+    return [colonnes(col_mode, col_envoi, col_doubles, col_attente)]
 
 
 CSS = """
-/* ---------- Pages « mode d'emploi, points à confirmer, suggestions » ---------- */
+/* ---------- Page « mode d'emploi, points à confirmer » ---------- */
 .page-notes .col{padding-bottom:3mm}
 .page-notes .deco{min-height:0}
 .etiquette{align-self:center;margin:-3mm 0 5.5mm;padding:1.6mm 4.5mm;white-space:nowrap;border-radius:99mm;background:var(--rouge);color:#fff;
   font-weight:700;font-size:10.2pt;letter-spacing:.03em;text-transform:uppercase;text-align:center}
 .note{margin:1mm 0 3mm;font-size:12pt;line-height:1.36}
+.note.remarques{margin:4.5mm 0 0}
 .etapes{margin:0;padding:0;list-style:none;counter-reset:etape}
 .etapes li{position:relative;padding:0 0 2.6mm 10.5mm;font-size:11.8pt;line-height:1.34}
 .etapes li::before{counter-increment:etape;content:counter(etape);position:absolute;left:0;top:.3mm;width:7.4mm;height:7.4mm;border-radius:50%;
   background:var(--noir);color:var(--jaune);font-weight:700;font-size:11.5pt;display:grid;place-items:center}
 .encadre{margin:1.5mm 0 0;padding:3mm 3.5mm;border:.5mm solid var(--rouge);border-radius:2.5mm;font-size:11.4pt;line-height:1.34}
 .encadre b{color:var(--rouge)}
-.fait{margin:1mm 0 2.5mm;padding:0 0 0 5mm;font-size:11.6pt;line-height:1.34}
-.fait li{margin-bottom:1.5mm;padding-left:.5mm}
-.fait li::marker{color:var(--rouge)}
 .sous-titre{margin:-.6mm 0 1mm;text-align:center;font-size:10.4pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--rouge)}
 .q{padding:1.3mm 0 3mm;border-bottom:.3mm dotted #999}
 .q:last-of-type{border-bottom:0}
@@ -267,21 +259,24 @@ CSS = """
 .q-num{flex:0 0 auto;min-width:7.2mm;height:7.2mm;padding:0 1.6mm;border-radius:2mm;background:var(--noir);color:var(--jaune);font-weight:700;
   font-size:11.8pt;display:inline-grid;place-items:center}
 .q-titre{font-weight:700;font-size:13.6pt;line-height:1.2}
-.q p{margin:0 0 1.6mm;font-size:11.5pt;line-height:1.35}
+.q p{margin:0 0 1.6mm;font-size:11.2pt;line-height:1.34}
 .q p.serre{margin:2.2mm 0 0}
 .q em{font-style:normal;color:var(--rouge);font-weight:400}
-.nom-lu{font-weight:700;font-size:12pt;margin:2.4mm 0 0}
-.choix{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.6mm 6mm;font-size:11.5pt;font-weight:600;margin:1.5mm 0 0}
-.option{display:inline-flex;align-items:flex-end;gap:1.9mm;line-height:1.2}
-.option.large{flex:1 1 30mm}
+.rappel{margin:0;padding:0 0 0 5mm;font-size:11.2pt;font-weight:700;line-height:1.4}
+.rappel li::marker{color:var(--rouge)}
+.choix{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.6mm 6mm;font-size:11.2pt;font-weight:600;margin:1.5mm 0 0}
+.option{display:inline-flex;align-items:flex-start;gap:1.9mm;line-height:1.2;max-width:100%}
+.option.large{flex:1 1 30mm;align-items:flex-end}
+.rang{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5mm 3mm;font-size:11.2pt;font-weight:700;margin:1.9mm 0 0}
+.rang .champ-ligne{flex:1 1 26mm;min-width:26mm;height:5.4mm}
 .coche{flex:0 0 auto;display:inline-block;width:4.6mm;height:4.6mm;border:.4mm solid var(--noir);border-radius:.7mm;background:#fff}
 .champ-ligne{flex:1 1 16mm;min-width:16mm;height:6mm;border-bottom:.25mm solid #9a9a9a}
 .reponse{margin:.6mm 0 0}
 .reponse i{display:block;height:7.4mm;border-bottom:.25mm solid #9a9a9a}
-.grille{display:grid;grid-template-columns:1fr auto auto;gap:1.9mm 5mm;align-items:center;font-size:11.4pt;font-weight:600;margin:1.6mm 0 0;line-height:1.22}
+.grille{display:grid;grid-template-columns:1fr auto auto;gap:1.9mm 5mm;align-items:center;font-size:11.2pt;font-weight:600;margin:1.6mm 0 0;line-height:1.22}
 .tete-col{font-size:8.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#666;text-align:center}
 .tete-col.gauche{text-align:left}
 .grille .coche,.grille-noms .coche{justify-self:center}
-.grille-noms{display:grid;grid-template-columns:auto auto 1fr;gap:1.5mm 4mm;align-items:end;font-size:11.5pt;font-weight:700;margin:1.4mm 0 0}
+.grille-noms{display:grid;grid-template-columns:auto auto 1fr;gap:1.5mm 4mm;align-items:end;font-size:11.2pt;font-weight:700;margin:1.4mm 0 0}
 .grille-noms .champ-ligne{min-width:0}
 """

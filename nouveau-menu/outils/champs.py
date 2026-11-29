@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Ajoute au PDF un champ de saisie sur chaque case vide (positions relevées par rendre.js) :
-les prix encore à recevoir. Le document se remplit ainsi à l'écran ; imprimé, il garde des cases
-vides à remplir à la main. (Les types « texte » et « case » servaient aux pages de questions de la version 2.)
+"""Ajoute au PDF un champ de saisie sur chaque case à remplir (positions relevées par rendre.js) :
+les prix encore à recevoir, puis les lignes de réponse et les cases à cocher de la page « Points à
+confirmer ». Le document se remplit ainsi à l'écran ; imprimé, il garde des cases vides à remplir à la main.
 
     python3 outils/champs.py <entrée.pdf> <champs.json> <sortie.pdf>
 """
@@ -48,7 +48,7 @@ def ajouter(entree, champs_json, sortie):
             doc.xref_set_key(w.xref, "Q", "2")
             w.update()
     doc.set_metadata({"title": "KING FOOD — nouveau menu, version 3 (prix manquants à compléter)", "author": "KING FOOD",
-                      "subject": "Projet de nouveau menu : prix manquants à saisir dans les cases vides, ou à écrire à la main."})
+                      "subject": "Projet de nouveau menu : prix manquants et points à confirmer, à saisir dans les cases ou à écrire à la main."})
     doc.save(sortie, garbage=3, deflate=True)
     compte = {t: sum(1 for c in champs if c["type"] == t) for t in ("prix", "texte", "case")}
     print(f"{sortie} : {len(doc)} pages · {compte['prix']} prix, {compte['texte']} réponses, {compte['case']} cases à cocher")

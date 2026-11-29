@@ -3,16 +3,20 @@
 dans la présentation de l'ancien menu imprimé : cartouches jaunes, plats numérotés,
 descriptions en rouge, points de conduite jusqu'au prix.
 
-    python3 outils/composer.py            → menu-a-completer.html (le menu, 4 pages)
-    python3 outils/composer.py --mesure   → une rubrique par colonne, pour mesurer.js
+    python3 outils/composer.py                    → menu-a-completer.html (le menu + la page « Points à confirmer »)
+    python3 outils/composer.py --sans-questions   → le menu seul (4 pages)
+    python3 outils/composer.py --mesure           → une rubrique par colonne, pour mesurer.js
 
 Le contenu vient de nouveau-menu.txt ; la répartition en colonnes est dans PLAN.
-Un prix connu est imprimé ; un prix que le restaurant n'a pas encore donné laisse une case vide."""
+Un prix connu est imprimé ; un prix que le restaurant n'a pas encore donné laisse une case vide.
+La page des points à confirmer, destinée au restaurant, est décrite dans questions.py."""
 import html
 import pathlib
 import re
 import sys
 import unicodedata
+
+import questions
 
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -342,17 +346,18 @@ def verifier_plan(plan, rubriques):
         raise SystemExit(f"PLAN : la numérotation recule (n° {lus[k - 1]} puis n° {lus[k]}) — remettre nouveau-menu.txt dans l'ordre du PLAN")
 
 
-def composer(mesure=False):
+def composer(avec_questions=True, mesure=False):
     liste = lire(SOURCE)
     rubriques = {r["titre"]: r for r in liste}
     plan = [[("section", t)] for t in rubriques] if mesure else PLAN
     plan = plan + [[] for _ in range(-len(plan) % 4)]            # pages complètes de 4 colonnes
     verifier_plan(plan, rubriques)
     nb_menu = len(plan) // 4
-    total = nb_menu
+    pages_q = [] if mesure or not avec_questions else questions.pages(liste, TETE, rendu_deco)
+    total = nb_menu + len(pages_q)
 
-    def enveloppe(colonnes, numero):
-        return (f'<div class="page"><div class="filet-jaune"></div><div class="cadre">{colonnes}</div>'
+    def enveloppe(colonnes, numero, classe=""):
+        return (f'<div class="page{classe}"><div class="filet-jaune"></div><div class="cadre">{colonnes}</div>'
                 f'<div class="mention">{html.escape(MENTION)}</div><div class="folio">Page {numero} / {total}</div></div>')
 
     pages = []
@@ -370,15 +375,17 @@ def composer(mesure=False):
                     blocs.append(rendu_section(r, *tranche(b, r)))
             cols.append(f'<div class="col">{"".join(blocs)}</div>')
         pages.append(enveloppe("".join(cols), p + 1))
+    for i, colonnes in enumerate(pages_q):
+        pages.append(enveloppe(colonnes, nb_menu + i + 1, " page-notes"))
     doc = ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<title>KING FOOD — nouveau menu (version 3)</title>\n'
-           '<link rel="stylesheet" href="polices-menu.css">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
+           '<link rel="stylesheet" href="polices-menu.css">\n<style>' + CSS + questions.CSS + '</style>\n</head>\n<body>\n'
            + "\n".join(pages) + '\n<script>' + SCRIPT + '</script>\n</body>\n</html>\n')
     SORTIE.write_text(doc, encoding="utf-8")
     nb = sum(len(r["plats"]) for r in liste)
     cases = [x for r in liste for p in r["plats"] for x in prix_par_format(p, r["formats"] or p["formats"] or [None])]
-    print(f"{SORTIE.name} : {len(liste)} rubriques, {nb} plats, {nb_menu} pages · "
+    print(f"{SORTIE.name} : {len(liste)} rubriques, {nb} plats, {nb_menu} pages de menu + {len(pages_q)} de points à confirmer · "
           f"{sum(1 for x in cases if x)} prix imprimés, {sum(1 for x in cases if not x)} à recevoir")
 
 
 if __name__ == "__main__":
-    composer(mesure="--mesure" in sys.argv[1:])
+    composer(avec_questions="--sans-questions" not in sys.argv[1:], mesure="--mesure" in sys.argv[1:])
