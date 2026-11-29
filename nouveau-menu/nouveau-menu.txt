@@ -1,18 +1,13 @@
-// KING FOOD — nouveau menu (version 3).
+// KING FOOD — nouveau menu (version 2).
 // Sources : feuilles manuscrites du 24/11/2026 (7 feuilles) et du 26/11/2026 (10 feuilles) ;
-//           captures d'écran du menu noir et or reçues le 26/11/2026 (chawarmas et burgers) ;
-//           retour du restaurant du 29/11/2026 : pages 11 à 14 du document Word remplies à la main
-//           (prix des glaces, cocktails, jus, boissons et chicha), feuille « Nos plats africains »
-//           et liste d'ajouts envoyée par message.
+//           captures d'écran du menu noir et or reçues le 26/11/2026 (chawarmas et burgers).
 //
 // Une rubrique :  ## Titre | note éventuelle | @Format 1 / Format 2
 //   - « @… » sur la rubrique → deux colonnes de prix pour tous ses plats (prix écrits « 2000 / 2500 »)
 // Un plat :       Nom | Description | Prix
-//   - prix vide → case vide sur le PDF : le restaurant ne l'a pas encore donné
-//   - « @Complet / Demi » à la place du prix → deux prix pour ce seul plat (prix éventuels en 4e champ)
+//   - prix vide → case à compléter sur le PDF
+//   - « @Complet / Demi » à la place du prix → deux cases pour ce seul plat (prix éventuels en 4e champ)
 // Les numéros des plats sont attribués automatiquement, dans l'ordre du fichier.
-//
-// Prix raturés sur les photos, à faire confirmer : Monaco (4000), Laluna (2000), Chocolat chaud (2000).
 
 ## Petit déjeuner
 Toast grillé | 3 pièces, 2 confitures |
@@ -66,10 +61,6 @@ Crispy poulet | crispy, choux, crème d'ail, ketchup |
 Steak sub | émincé de bœuf, oignon, champignon, mayonnaise |
 Chicken sub | poulet, oignon, champignon, crème d'ail |
 Sandwich au thon | |
-Sandwich crevette | | 4000
-Sandwich fajita | | 3500
-Sandwich Philadelphia | | 4000
-Sandwich poulet piquant | | 3500
 
 // Captures d'écran du menu noir et or : noms et compositions repris tels quels.
 // Les prix des captures ne sont pas repris : le restaurant inscrit lui-même ses prix à jour (demande du 26/11).
@@ -92,10 +83,6 @@ Chawarma double kafta poulet | choux, frites, crème d'ail, piment, double kafta
 Chawarma kafta poulet + fromage | choux, frites, crème d'ail, piment, kafta poulet, mozzarella |
 Double kafta poulet + fromage | choux, frites, crème d'ail, piment, double kafta poulet, mozzarella |
 Chawarma suggestion du chef (King Food) | laitue, persil, oignon, tomate, frites, poulet, kafta viande, viande steak, sauce cocktail, vinaigrette, cornichon |
-Chawarma poulet machine | | 3000
-Chawarma XXL | | 4000
-Arayes kafta | | 2500
-Arayes kafta fromage | | 3500
 
 // Burgers 1 à 15 : capture d'écran, coupée à droite (fin de composition illisible pour cinq burgers). Prix non repris, comme les chawarmas.
 // « Zinger burger » : feuille manuscrite du 24/11. Les deux autres burgers de cette feuille existent déjà dans la liste.
@@ -157,9 +144,6 @@ Tagliatelles aux fruits de mer | tagliatelles, crevettes, poisson, champignon |
 Spaghetti sautés aux légumes | carottes, poivron, choux, petits pois, oignon |
 Pennes aux fruits de mer | crevettes, calamar, crème fraîche, tomate, champignon, parmesan, poivre blanc |
 Farfalle King Food | brochette de bœuf aux fromages, sauce tomate, farfalle |
-Spaghetti bolognaise | | 6500
-Spaghetti arrabiata | | 5500
-Spaghetti sautés au bœuf et aux légumes | | 6000
 
 ## Fruits de mer
 Gambas sautées à l'ail | |
@@ -174,64 +158,31 @@ Brochette de gambas | |
 ## Menu enfants
 Nuggets de poulet | 7 nuggets, sauce cocktail, frites, 1 Coca |
 Quart de poulet grillé + frites | |
-Chawarma poulet tablié | coupé en 4 | 3000
 
 ## Viandes rouges
 Filet de bœuf sauce chasseur | |
 Filet de bœuf grillé à l'ancienne | |
 Escalope de bœuf panée | |
 Langue de bœuf grillée sauce champignon | cordon bleu |
-Émincé de langue sauce crème | | 7000
 
 ## Brochettes & grillades
 Brochette de viande | |
 Brochette taouk poisson | |
 Brochette taouk poulet | |
-Brochette de langue | | 6500
 Pintade braisée | |
 Crevettes sautées à l'ail | |
 Assiette de crispy | |
 Poulet KFC | | @Complet / Demi
 Poulet chair | | @Complet / Demi
 Poulet chair à la machine | télévisé |
-Poulet à la machine | | @Complet / Demi
 Poulet braisé à l'ail | |
 Demi-poulet chair braisé au charbon | |
-Poulet braisé | | @Demi / Complet
 Poulet bicyclette | | @Demi / Complet
 
 ## Viandes blanches
 Escalope de poulet panée | |
 Escalope de poulet aux fromages à la provençale | |
 Fricassée de poulet aux légumes | poulet strogonof à la sauce tomate |
-Riz frit au poulet | | 6000
-
-// Feuille manuscrite « Nos plats africains » reçue le 29/11, avec ses prix. Orthographe des noms : celle de l'ancien menu imprimé.
-// « Poulet kédjénou » vient des « Nouveautés du chef », à la demande du restaurant ; son prix n'est pas donné.
-// « Poulet yassa » : la feuille donne deux prix sans dire à quoi ils correspondent (demi / complet supposé, à confirmer).
-## Nos plats africains
-Mouton sauté aux légumes | | 6500
-Bomiwo au poulet | | 6500
-Dakouin | | @300 g / 500 g | 6000 / 8500
-Monyo aux poissons | | @300 g / 500 g | 6000 / 8000
-Gbôta complet | | 8000
-Couscous royal | mouton, légumes | 8000
-Sauce graine | | 6000
-Sauce égoussi | | 6000
-Sauce d'arachide | | 6000
-Sauce mouton aux fromages | | 6000
-Sauce aux poissons frais (500 g) | | 8000
-Friture de mouton | huile rouge | 7000
-Œuf brouillé + igname bouillie | | 5000
-Ragoût d'igname au bœuf | | 6000
-Mangnignan do kamin | | 6000
-Ailerons de dinde braisés BBQ | | 6500
-Choukouya poulet | | 6500
-Choukouya mouton | | 6500
-Choukouya bœuf | | 6000
-Pintade braisée BBQ | | 6500
-Poulet kédjénou | poulet, sauce tomate, oignons, épices africaines |
-Poulet yassa | | @Demi / Complet | 5500 / 8500
 
 ## Nouveautés du chef
 Filet de poisson forestière | filet de poisson, sauce crème, champignon |
@@ -239,16 +190,13 @@ Filet de poisson forestière | filet de poisson, sauce crème, champignon |
 Steak aux champignons | filet de bœuf, sauce crème, champignon |
 Steak aux poivres verts | filet de bœuf, sauce aux poivres verts |
 Steak aux poivres concassés | steak, poivre concassé |
-Poulet strogonof | poulet, champignons, crème fraîche |
+Poulet strogonof | filet de bœuf, sauce aux poivres verts |
+Poulet kédjénou | poulet, sauce tomate, oignons, épices africaines |
 Sauce aux poissons frais | poissons frais, sauce légumes, épices |
 Dakouin du chef | viande de mouton, sauce riche du chef |
 Monyo | poissons frits, sauce monyo, akassa |
 Poissons frits + attiéké | |
 Poulet yassa | poulet mariné au citron, oignons caramélisés |
-
-// « Portion tous les accompagnements : 2000 » (message du 29/11). La liste est celle de l'ancien menu imprimé, à confirmer.
-## Accompagnements | Riz, pâte blanche, pâte noire, couscous, spaghetti, frites, aloco, akassa, agbéli, attiéké, pomme sautée, pomme vapeur, légumes sautés, purée de pomme.
-La portion | tous les accompagnements | 2000
 
 // Feuilles du 26/11 : desserts et boissons.
 ## Crêpes
@@ -258,7 +206,6 @@ Crêpe au chocolat | |
 Crêpe au chocolat et à la banane | |
 Crêpe salée | |
 Crêpe jambon fromage | |
-Crêpe Oreo, Lotus ou KitKat | au choix | 5000
 
 ## Gaufres
 Gaufre au sucre | |
@@ -266,103 +213,102 @@ Gaufre au chocolat | |
 Gaufre au chocolat à la banane | |
 Gaufre au miel | |
 Gaufre à la confiture | |
-Gaufre à la glace | | 4500
 
 ## Gâteaux
 Part de gâteau (petite) | |
 Part de gâteau (grande) | |
 
 ## Glaces
-Boule de glace (bol) | | 1000
-Boule de glace (cornet) | | 1200
-Milkshake | | 4000
-Dame blanche | | 4000
-Dame noire | | 4000
-Chocolat frappé | | 2500
-Boules de glace (6) | | 5000
-Boules de glace (10) | | 8000
-
-## Boissons chaudes
-Café libanais | | 1000
-Thé infusion menthe Lipton | | 1500
-Thé mojito | | 2500
-Lait chaud | | 1500
-Chocolat chaud | | 2000
-Citronnelle | | 1500
+Boule de glace (bol) | |
+Boule de glace (cornet) | |
+Milkshake | |
+Dame blanche | |
+Dame noire | |
+Chocolat frappé | |
+Boules de glace (6) | |
+Boules de glace (10) | |
 
 ## Cocktails
-Diablo | pêche, grenadine ou menthe, Sprite | 2500
-Tonino | ananas, mangue, citron, sirop de pêche ou fraise | 3500
-Virgin mojito | feuilles de menthe, citron vert, sucre de canne, Perrier | 4000
-Parisette | lait entier, sirop de menthe ou grenadine | 3000
-Mojito pomme | feuilles de menthe, citron vert, sucre de canne, jus de pomme | 3000
-King Food Exotique | goyave, feuilles de menthe, ananas, sirop de gingembre, jus d'orange, sirop de grenadine | 5000
-L'unique virgin | ananas, passion, sirop de grenadine | 3000
-Chantaco passion | orange, ananas, grenadine, passion | 3000
-Arc-en-ciel | ananas, mangue, pastèque, sirop de menthe | 4000
-Bora Bora | ananas, fruit de la passion, jus de citron, sirop de grenadine | 3000
-Virgin mojito passion | menthe, citron, fruit de la passion, sucre de canne, eau gazeuse | 3000
-Monaco | bière sans alcool, sirop de grenadine, Sprite | 4000
-Cendrillon passion | citron, orange, ananas, fruit de la passion | 3500
-Valse | bière sans alcool, sirop de menthe, 7up | 3000
-Cendrillon | jus de citron, jus d'orange, jus d'ananas, trait de grenadine | 3500
-Hey Baby | ananas, passion, citron, vanille | 3500
-Laluna | ananas, orange, citron | 2000
-Malgache | bissap, ananas, citron, sirop de menthe | 3500
-Chantaco | jus d'orange, citron, sirop de fraise, pamplemousse | 3000
-Smooth Bananas | ananas, banane, miel, lait, vanille | 3000
-Passion Aimant | passion, ananas, orange, miel | 3500
-Pina Hoolala | ananas, banane, lait, citron vert | 3500
-Citron vert | citron, gingembre, miel | 2500
-Milkshake banane | vanille, banane | 3000
-Healthy Drink | jus de carotte, jus d'ananas, jus d'orange, jus de gingembre | 4500
-Smoothie Énergie | avocat, banane, datte, miel, lait | 5000
-Watermelon Cream | pastèque, lait entier, boule de vanille, lait concentré, chantilly | 4500
-Bière sans alcool passion | purée de passion, sirop de passion, jus de citron, sirop de grenadine | 4500
-Healthy Apple Cérélac Smoothie | pomme, Cérélac, lait entier, miel ou caramel | 4500
-Red Tropical Kiss | pastèque macérée au citron, sirop de bissap, jus de citron | 4500
-Cocktail de fruits | pastèque, pomme, ananas, mangue, papaye | 4500
+Diablo | pêche, grenadine ou menthe |
+Tonino | ananas, mangue, citron, sirop de pêche, fraise |
+Virgin mojito | feuilles de menthe, citron vert, sucre de canne, Perrier |
+Parisette | lait entier, sirop de menthe ou grenadine |
+Mojito pomme | feuilles de menthe, citron vert, sucre de canne, jus de pomme |
+King Food Exotique | goyave, feuilles de menthe, ananas, sirop de gingembre, jus d'orange, sirop de grenadine |
+L'unique virgin | ananas, passion, sirop de grenadine |
+Chantaco passion | orange, ananas, grenadine, passion |
+Arc-en-ciel | ananas, mangue, pastèque, sirop de menthe |
+Bora Bora | ananas, fruit de la passion, jus de citron, sirop de grenadine |
+Virgin mojito passion | menthe, citron, fruit de la passion, sucre de canne, eau gazeuse |
+Monaco | bière sans alcool, sirop de grenadine, Sprite |
+Cendrillon passion | citron, orange, ananas, fruit de la passion |
+Valse | bière sans alcool, sirop de menthe, 7up |
+Cendrillon | jus de citron, jus d'orange, jus d'ananas, trait de grenadine |
+Hey Baby | ananas, passion, citron, vanille |
+Laluna | ananas, orange, citron |
+Malgache | bissap, ananas, citron, sirop de menthe |
+Chantaco | jus d'orange, citron, sirop de fraise, pamplemousse |
+Smooth Bananas | ananas, banane, miel, lait, vanille |
+Passion Aimant | passion, ananas, orange, miel |
+Pina Hoolala | ananas, banane, lait, citron vert |
+Citron vert | citron, gingembre, miel |
+Milkshake banane | vanille, banane |
+Healthy Drink | jus de carotte, jus d'ananas, jus d'orange, jus de gingembre |
+Smoothie Énergie | avocat, banane, datte, miel, lait |
+Watermelon Cream | pastèque, lait entier, boule de vanille, lait concentré, chantilly |
+Bière sans alcool passion | purée de passion, sirop de passion, jus de citron, sirop de grenadine |
+Healthy Apple Cérélac Smoothie | pomme, Cérélac, lait entier, miel ou caramel |
+Red Tropical Kiss | pastèque macérée au citron, sirop de bissap, jus de citron |
+Cocktail de fruits | pastèque, pomme, ananas, mangue, papaye |
 
 ## Jus nature
-Ananas | | 1500
-Orange | | 1500
-Pastèque | | 2000
-Banane | | 2500
-Gingembre | | 2500
-Pomme | | 2500
-Papaye | | 2000
+Ananas | |
+Orange | |
+Pastèque | |
+Banane | |
+Gingembre | |
+Pomme | |
+Papaye | |
 
 ## Jus mixte
-Assiette de fruits | | 5000
-Assiette de raisin | | 3000
-Jus d'avocat | | 3000
-Jus de bissap | | 2000
-Limonade | | 1500
-Eau gazeuse (petite) | | 1000
-Eau gazeuse (grande) | | 1500
+Assiette de fruits | |
+Assiette de raisin | |
+Jus d'avocat | |
+Jus de bissap | |
+Limonade | |
+Eau gazeuse (petite) | |
+Eau gazeuse (grande) | |
+
+## Boissons chaudes
+Café libanais | |
+Thé infusion menthe Lipton | |
+Thé mojito | |
+Lait chaud | |
+Chocolat chaud | |
+Citronnelle | |
 
 ## Boissons
-Coca-Cola | | 1000
-Coca Light / Zéro | | 1500
-Youki | cocktail, pamplemousse | 1000
-Pepsi | | 1000
-Pepsi Light | | 1500
-Perrier | | 1500
-Bière sans alcool | | 1500
-Fanta | orange, citron | 1000
-Sprite | | 1000
-Malta | | 1000
-XXL | | 1000
-Extra | | 1000
-Eau (0,5 L) | | 500
-Eau (1,5 L) | | 1000
-Énergie | | 1000
-Yaourt maison (petit) | | 1000
-Yaourt maison (grand) | | 1500
-Yaourt maison (1 L) | | 3500
-Salade de fruits | | @Grande / Petite | 2500 / 2000
+Coca-Cola | |
+Coca Light / Zéro | |
+Youki | cocktail, pamplemousse |
+Pepsi | |
+Pepsi Light | |
+Perrier | |
+Bière sans alcool | |
+Fanta | orange, citron |
+Sprite | |
+Malta | |
+XXL | |
+Extra | |
+Eau (0,5 L) | |
+Eau (1,5 L) | |
+Énergie | |
+Yaourt maison (petit) | |
+Yaourt maison (grand) | |
+Yaourt maison (1 L) | |
+Salade de fruits | | @Grande / Petite
 
 ## Chicha
-Chicha | menthe, pomme, menthe-citron, love | 3000
-Chicha spécial | | 4500
-Changement de tête | | 2000
+Chicha | menthe, pomme, menthe-citron, love |
+Chicha spécial | |
+Changement de tête | |
