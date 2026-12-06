@@ -1,7 +1,7 @@
 {
   "$schema": "./menu.schema.json",
   "version": 1,
-  "miseAJour": "2026-09-03",
+  "miseAJour": "2026-12-06",
   "restaurant": {
     "nom": "KING FOOD",
     "sousTitre": "Vous êtes entre de bonnes mains",
@@ -20,101 +20,189 @@
       "label": "La carte",
       "categories": [
         {
-          "id": "entree-froide",
-          "label": "Entrée froide",
+          "id": "petit-dejeuner",
+          "label": "Petit déjeuner",
           "items": [
             {
               "numero": "1",
-              "nom": "Salade verte simple",
-              "description": "laitue, concombre, tomate, oignon, œuf dur",
-              "prix": "3500"
+              "nom": "Toast grillé",
+              "description": "2 pièces, 1 confiture",
+              "prix": "3000"
             },
             {
               "numero": "2",
-              "nom": "Fatouche",
-              "description": "laitue, concombre, tomate, oignon, carotte, menthe, citron, huile d'olive, pain grillé",
-              "prix": "4500"
+              "nom": "Œuf brouillé",
+              "prix": "3000"
             },
             {
               "numero": "3",
-              "nom": "Salade Niçoise",
-              "description": "laitue, tomate, pomme de terre, anchois, thon, petits pois, concombre, olive noire, œuf dur",
-              "prix": "6000"
+              "nom": "Œufs au plat",
+              "description": "3 œufs",
+              "prix": "4000"
             },
             {
               "numero": "4",
-              "nom": "Salade d'avocat aux crevettes",
-              "description": "laitue, avocat, crevettes, oignon, tomate, persil",
-              "prix": "6000"
+              "nom": "Omelette jambon et fromage",
+              "prix": "4000"
             },
             {
               "numero": "5",
-              "nom": "Salade Océane",
-              "description": "laitue, carotte, tomate, cœur de palmier, amande grillée, thon, crevette, avocat, oignon",
-              "prix": "6500"
+              "nom": "Omelette au fromage",
+              "prix": "3500"
             },
             {
               "numero": "6",
-              "nom": "Salade King Food magnifique",
-              "description": "laitue, tomate, avocat, poulet grillé, maïs doux, poivron, oignon, pomme de terre, œuf dur, boulette de viande",
-              "prix": "7000"
+              "nom": "Omelette au jambon",
+              "prix": "3500"
             },
             {
               "numero": "7",
-              "nom": "Suggestion du chef",
-              "description": "laitue, concombre, tomate, saucisson, œuf dur, poulet grillé, carotte, olive noire, oignon",
-              "prix": "6000"
+              "nom": "Omelette forestière",
+              "description": "tomate, oignon, persil, champignon",
+              "prix": "4000"
             },
             {
               "numero": "8",
-              "nom": "Salade Russe",
-              "description": "laitue, pomme de terre, betteraves, petits pois, oignon, concombre, spaghettis, mayonnaise, œufs, thon",
-              "prix": "6000"
-            },
-            {
-              "numero": "9",
-              "nom": "Salade Maison",
-              "description": "laitue, maïs doux, carotte, betterave, pomme de terre, œuf dur, poulet, tomate, oignon, vinaigrette à l'ail",
-              "prix": "5500"
+              "nom": "Omelette parmentière",
+              "description": "pomme de terre, fromage, omelette nature",
+              "prix": "4000"
             }
           ]
         },
         {
-          "id": "entree-chaude",
-          "label": "Entrée chaude",
+          "id": "nos-entrees-froides",
+          "label": "Nos entrées froides",
           "items": [
             {
+              "numero": "9",
+              "nom": "Salade César",
+              "description": "laitue, tranches de poulet, parmesan, ail, jambon",
+              "prix": "4500"
+            },
+            {
               "numero": "10",
-              "nom": "Hors d'œuvre à chaud",
-              "description": "carotte, pomme de terre, petits pois, boulette de viande, poivron, crème d'oignon, choux",
+              "nom": "Salade du chef",
+              "description": "laitue, jambon, tomate, fromage, maïs doux, concombre, olive, sauce blanche, blanc de poulet",
               "prix": "5500"
             },
             {
               "numero": "11",
-              "nom": "Soupe de poisson",
-              "prix": "4000"
+              "nom": "Duo d'avocat aux crevettes",
+              "description": "crevettes, avocats, sauce cocktail, oignon, pamplemousse, laitue, olive noire, tomate, persil",
+              "prix": "6000"
             },
             {
               "numero": "12",
-              "nom": "Assiette de frites",
-              "description": "frites, salade de choux, moutarde, ketchup",
-              "prix": "3500"
+              "nom": "Fattouche",
+              "description": "laitue, tomate, oignon, concombre, feuilles de menthe, poivron, huile d'olive, pain grillé",
+              "prix": "4500"
             },
             {
               "numero": "13",
-              "nom": "Assiette d'aloco",
-              "prix": "3000"
+              "nom": "Salade taboulé",
+              "description": "persil, tomates, blé concassé, oignon, huile d'olive, sumac, jus de citron",
+              "prix": "4500"
             },
             {
               "numero": "14",
-              "nom": "Soupe de poulet aux vermicelles",
-              "prix": "4000"
+              "nom": "Salade crudités de saison",
+              "description": "betterave, carottes, choux, laitue, tomates, olive noire",
+              "prix": "5000"
             },
             {
               "numero": "15",
-              "nom": "Méli-mélo au foie de volaille",
-              "description": "haricot vert, pomme de terre, foie de volaille, grenadine, oignon, céleri, poivron, coriandre fraîche",
+              "nom": "Salade océane",
+              "description": "feuilles de laitue, tomate, avocat, thon, carottes râpées, cœur de palmier, amandes grillées, crevettes, crabe",
+              "prix": "6000"
+            },
+            {
+              "numero": "16",
+              "nom": "Salade King Food",
+              "description": "laitue, avocats, fromage parmesan, crevettes, blancs de poulet grillés, oignon grillé, pain grillé",
+              "prix": "7000"
+            },
+            {
+              "numero": "17",
+              "nom": "Salade King Food magnifique",
+              "description": "pâte tortilla, avocat, crevettes, laitue, olive noire",
+              "prix": "6000"
+            },
+            {
+              "numero": "18",
+              "nom": "Salade basket de burritos",
+              "description": "tortilla, légumes, viande de bœuf, sauce",
+              "prix": "6000"
+            }
+          ]
+        },
+        {
+          "id": "entrees-chaudes",
+          "label": "Entrées chaudes",
+          "items": [
+            {
+              "numero": "19",
+              "nom": "Potage de légumes",
+              "description": "carottes, poireaux, pomme de terre, oignon",
               "prix": "5000"
+            },
+            {
+              "numero": "20",
+              "nom": "Soupe de légumes aux saucisses de Francfort",
+              "description": "pomme de terre, carotte, haricots verts, saucisse, oignon, fumet de volaille",
+              "prix": "5000"
+            },
+            {
+              "numero": "21",
+              "nom": "Hors-d'œuvre chaud",
+              "description": "carottes, poivron, boulettes, petits pois, choux, crème fraîche",
+              "prix": "5500"
+            },
+            {
+              "numero": "22",
+              "nom": "Crevettes sautées à l'ail",
+              "description": "ail, persil, crevettes, basilic sec, beurre pasteurisé",
+              "prix": "6000"
+            },
+            {
+              "numero": "23",
+              "nom": "Crevettes panées sauce tartare",
+              "description": "crevettes, chapelure, cornichon, mayonnaise, persil, câpres",
+              "prix": "5000"
+            },
+            {
+              "numero": "24",
+              "nom": "Rouleaux aux fromages",
+              "description": "5 pièces",
+              "prix": "4000"
+            },
+            {
+              "numero": "25",
+              "nom": "Assiette de frites au cheddar",
+              "prix": "3000"
+            },
+            {
+              "numero": "26",
+              "nom": "Salade chawarma viande",
+              "description": "laitue, croûtons, chawarma viande, parmesan",
+              "prix": "5000"
+            },
+            {
+              "numero": "27",
+              "nom": "Salade chawarma poulet",
+              "description": "laitue, croûtons, chawarma poulet, parmesan",
+              "prix": "5500"
+            },
+            {
+              "numero": "28",
+              "nom": "Crevettes sautées aux nouilles",
+              "description": "crevettes, champignons chinois, nouilles, carottes, haricots verts",
+              "prix": "5000"
+            },
+            {
+              "numero": "29",
+              "nom": "Salade langue de bœuf",
+              "description": "laitue, tomate fraîche, oignon, amandes grillées, langue de bœuf",
+              "prix": "6500"
             }
           ]
         },
@@ -123,37 +211,75 @@
           "label": "Sandwichs",
           "items": [
             {
-              "numero": "16",
-              "nom": "Fahita",
-              "description": "poulet, champignon, maïs doux, poivron, avocat, fromage, mayonnaise",
-              "prix": "3500"
-            },
-            {
-              "numero": "17",
-              "nom": "Panini Parisien",
-              "description": "avocat, poulet, maïs doux, laitue, tomate, fromage",
+              "numero": "30",
+              "nom": "Panini chicken avocat",
+              "description": "poulet, avocat",
               "prix": "4000"
             },
             {
-              "numero": "18",
-              "nom": "Crispy Poulet",
+              "numero": "31",
+              "nom": "Panini caprese",
+              "description": "tomates, mozzarella",
+              "prix": "3000"
+            },
+            {
+              "numero": "32",
+              "nom": "Panini Vénito",
+              "description": "poulet, fromage, tomates",
+              "prix": "4000"
+            },
+            {
+              "numero": "33",
+              "nom": "Panini rôti de bœuf",
+              "description": "rôti de bœuf, légumes, sauce maison",
+              "prix": "4500"
+            },
+            {
+              "numero": "34",
+              "nom": "Bol de frites",
+              "description": "sauce, viande hachée, saucisse, mozzarella, frites",
+              "prix": "5000"
+            },
+            {
+              "numero": "35",
+              "nom": "Crispy poulet",
               "description": "crispy, choux, crème d'ail, ketchup",
               "prix": "3500"
             },
             {
-              "numero": "19",
-              "nom": "Steak Sub",
-              "description": "émincé de bœuf, oignon, champignon, poivron, mayonnaise",
+              "numero": "36",
+              "nom": "Steak sub",
+              "description": "émincé de bœuf, oignon, champignon, mayonnaise",
               "prix": "3500"
             },
             {
-              "numero": "20",
-              "nom": "Chicken Sub",
-              "description": "poulet, oignon, champignon, poivron, crème d'ail",
+              "numero": "37",
+              "nom": "Chicken sub",
+              "description": "poulet, oignon, champignon, crème d'ail",
               "prix": "4000"
             },
             {
-              "numero": "21",
+              "numero": "38",
+              "nom": "Sandwich Philadelphia",
+              "prix": "4000"
+            },
+            {
+              "numero": "39",
+              "nom": "Sandwich poulet piquant",
+              "prix": "3500"
+            },
+            {
+              "numero": "40",
+              "nom": "Sandwich fajita",
+              "prix": "3500"
+            },
+            {
+              "numero": "41",
+              "nom": "Sandwich aux crevettes",
+              "prix": "4000"
+            },
+            {
+              "numero": "42",
               "nom": "Sandwich au thon",
               "prix": "2500"
             }
@@ -162,106 +288,135 @@
         {
           "id": "chawarmas",
           "label": "Chawarmas",
+          "note": "Cornichon au choix. Chawarmas au poulet : ketchup ou sauce cocktail au choix.",
           "items": [
             {
-              "numero": "22",
+              "numero": "43",
               "nom": "Chawarma végétarien",
-              "description": "légumes, champignons, sauce, frites",
+              "description": "laitue, tomate, oignon, frites, sauce cocktail",
               "prix": "2000"
             },
             {
-              "numero": "23",
+              "numero": "44",
               "nom": "Chawarma frites",
-              "description": "choux, crème d'ail, frites, ketchup",
+              "description": "choux, frites, piment, ketchup",
               "prix": "2000"
             },
             {
-              "numero": "24",
+              "numero": "45",
               "nom": "Chawarma kafta viande",
-              "description": "kafta viande, légumes, frites, sauce",
+              "description": "laitue, frites, sauce cocktail, viande kafta, piment",
               "prix": "2000"
             },
             {
-              "numero": "25",
+              "numero": "46",
               "nom": "Chawarma kafta viande + fromage",
+              "description": "laitue, frites, sauce cocktail, piment, viande kafta, mozzarella",
               "prix": "2500"
             },
             {
-              "numero": "26",
+              "numero": "47",
               "nom": "Chawarma double kafta viande",
+              "description": "laitue, frites, sauce cocktail, double viande kafta, piment",
               "prix": "3500"
             },
             {
-              "numero": "27",
-              "nom": "Double kafta viande + fromage",
+              "numero": "48",
+              "nom": "Chawarma double kafta viande + fromage",
+              "description": "laitue, frites, sauce cocktail, double viande kafta, piment, mozzarella",
               "prix": "4000"
             },
             {
-              "numero": "28",
+              "numero": "49",
               "nom": "Chawarma viande steak",
-              "description": "viande steak, légumes, frites, sauce",
+              "description": "laitue, frites, piment, sauce cocktail, viande steak",
               "prix": "2500"
             },
             {
-              "numero": "29",
-              "nom": "Chawarma viande libanais",
-              "description": "viande, persil, oignon, tomate, sauce tartare",
-              "prix": "2500"
-            },
-            {
-              "numero": "30",
+              "numero": "50",
               "nom": "Chawarma viande steak + fromage",
+              "description": "laitue, frites, piment, sauce cocktail, viande steak, mozzarella",
               "prix": "3000"
             },
             {
-              "numero": "31",
-              "nom": "Chawarma taouk poisson",
-              "description": "taouk, frites, crème d'ail, cornichon",
-              "prix": "3500"
-            },
-            {
-              "numero": "32",
-              "nom": "Chawarma taouk poulet",
-              "description": "taouk, frites, choux, crème d'ail, cornichon",
-              "prix": "3500"
-            },
-            {
-              "numero": "33",
-              "nom": "Chawarma poulet",
-              "prix": "3000"
-            },
-            {
-              "numero": "34",
-              "nom": "Chawarma poulet + fromage",
-              "description": "poulet grillé, crème d'ail, choux, oignon, tomate, frites, sauce",
-              "prix": "3500"
-            },
-            {
-              "numero": "35",
-              "nom": "Chawarma kafta poulet",
-              "description": "kafta poulet, crème d'ail, choux, oignon, tomate, frites, sauce",
+              "numero": "51",
+              "nom": "Chawarma viande libanais",
+              "description": "persil haché, viande steak, sauce tarator, oignon",
               "prix": "2500"
             },
             {
-              "numero": "36",
-              "nom": "Chawarma double kafta poulet",
-              "prix": "3500"
-            },
-            {
-              "numero": "37",
-              "nom": "Chawarma kafta poulet + fromage",
-              "prix": "3000"
-            },
-            {
-              "numero": "38",
-              "nom": "Double kafta poulet + fromage",
+              "numero": "52",
+              "nom": "Chawarma taouk poisson",
+              "description": "laitue, frites, crème d'ail, piment, poisson",
               "prix": "4000"
             },
             {
-              "numero": "39",
-              "nom": "Chawarma suggestion du chef",
-              "description": "poulet grillé, viande steak, frites, fromage",
-              "prix": "5000"
+              "numero": "53",
+              "nom": "Chawarma taouk poulet",
+              "description": "choux, frites, crème d'ail, piment, taouk poulet",
+              "prix": "3000"
+            },
+            {
+              "numero": "54",
+              "nom": "Chawarma poulet",
+              "description": "choux, frites, crème d'ail, piment, poulet",
+              "prix": "2500"
+            },
+            {
+              "numero": "55",
+              "nom": "Chawarma poulet + fromage",
+              "description": "choux, frites, crème d'ail, piment, poulet, fromage",
+              "prix": "3500"
+            },
+            {
+              "numero": "56",
+              "nom": "Chawarma kafta poulet",
+              "description": "choux, frites, crème d'ail, piment, kafta poulet",
+              "prix": "2500"
+            },
+            {
+              "numero": "57",
+              "nom": "Chawarma double kafta poulet",
+              "description": "choux, frites, crème d'ail, piment, double kafta poulet",
+              "prix": "3500"
+            },
+            {
+              "numero": "58",
+              "nom": "Chawarma kafta poulet + fromage",
+              "description": "choux, frites, crème d'ail, piment, kafta poulet, mozzarella",
+              "prix": "3000"
+            },
+            {
+              "numero": "59",
+              "nom": "Double kafta poulet + fromage",
+              "description": "choux, frites, crème d'ail, piment, double kafta poulet, mozzarella",
+              "prix": "4000"
+            },
+            {
+              "numero": "60",
+              "nom": "Chawarma poulet machine",
+              "prix": "3000"
+            },
+            {
+              "numero": "61",
+              "nom": "Chawarma XXL (King Food)",
+              "prix": "4000"
+            },
+            {
+              "numero": "62",
+              "nom": "Arayes kafta viande",
+              "prix": "2500"
+            },
+            {
+              "numero": "63",
+              "nom": "Arayes kafta au fromage",
+              "prix": "3500"
+            },
+            {
+              "numero": "64",
+              "nom": "Chawarma suggestion du chef (King Food)",
+              "description": "laitue, persil, oignon, tomate, frites, poulet, kafta viande, viande steak, sauce cocktail, vinaigrette, cornichon",
+              "prix": "4000"
             }
           ]
         },
@@ -271,423 +426,430 @@
           "note": "Prix : sandwich / assiette",
           "items": [
             {
-              "numero": "40-41",
+              "numero": "65",
               "nom": "Burger végétarien",
+              "description": "laitue, tomate, choux, frites, sauce cocktail, champignon, oignon",
               "prix": "2500 / 3500"
             },
             {
-              "numero": "42-43",
+              "numero": "66",
               "nom": "Hamburger viande",
+              "description": "viande burger, choux, laitue, tomate, frites, sauce cocktail",
               "prix": "3500 / 4500"
             },
             {
-              "numero": "44-45",
-              "nom": "Chicken Burger",
-              "prix": "4000 / 5000"
-            },
-            {
-              "numero": "46-47",
-              "nom": "Cheese Burger",
-              "prix": "4000 / 5000"
-            },
-            {
-              "numero": "48-49",
-              "nom": "Cheese chicken Burger",
-              "prix": "4500 / 4500"
-            },
-            {
-              "numero": "50-51",
-              "nom": "Double Burger",
+              "numero": "67",
+              "nom": "Chicken burger",
+              "description": "viande chicken, choux, laitue, tomate, frites, sauce cocktail",
               "prix": "4000 / 4500"
             },
             {
-              "numero": "52-53",
-              "nom": "Double chicken Burger",
-              "prix": "4500 / 5500"
-            },
-            {
-              "numero": "54-55",
-              "nom": "Double cheese Burger",
-              "prix": "4500 / 5500"
-            },
-            {
-              "numero": "56-57",
-              "nom": "Double chicken cheese Burger",
-              "prix": "4500 / 5500"
-            },
-            {
-              "numero": "58-59",
-              "nom": "Crispy Burger BBQ",
+              "numero": "68",
+              "nom": "Cheese burger",
+              "description": "viande burger, choux, frites, laitue, tomate, sauce cocktail, fromage cheddar",
               "prix": "4000 / 5000"
             },
             {
-              "numero": "60-61",
-              "nom": "Fish Burger",
-              "prix": "4000 / 5000"
-            },
-            {
-              "numero": "62-63",
-              "nom": "Chilli cheese Burger",
-              "prix": "3500 / 4500"
-            },
-            {
-              "numero": "64-65",
-              "nom": "Burger King Food",
-              "description": "jambon, viande, fromage, oignon, frites, sauce burger",
-              "prix": "5000 / 6000"
-            },
-            {
-              "numero": "66-67",
-              "nom": "Hawaï Burger",
-              "description": "ananas, tomate, oignon, aubergine, basilic, frites, ketchup",
-              "prix": "3000 / 4000"
-            },
-            {
-              "numero": "68-69",
-              "nom": "American Burger BBQ",
-              "description": "mouton, champignon, fromage, cornichon, moutarde, sauce soja",
-              "prix": "5000 / 6000"
+              "numero": "69",
+              "nom": "Cheese chicken burger",
+              "description": "viande chicken, choux, laitue, tomate, fromage cheddar, sauce cocktail",
+              "prix": "4500 / 5000"
             },
             {
               "numero": "70",
-              "nom": "Club Sandwich",
+              "nom": "Double burger",
+              "description": "laitue, tomate, double viande burger, choux, frites, sauce cocktail",
+              "prix": "4000 / 4500"
+            },
+            {
+              "numero": "71",
+              "nom": "Double chicken burger",
+              "description": "laitue, tomate, double viande chicken, choux, frites, sauce cocktail",
+              "prix": "4500 / 5500"
+            },
+            {
+              "numero": "72",
+              "nom": "Double cheese burger",
+              "description": "laitue, tomate, double viande burger, double cheddar, fromage, choux, frites, sauce cocktail",
+              "prix": "4500 / 5500"
+            },
+            {
+              "numero": "73",
+              "nom": "Double chicken cheese burger",
+              "prix": "4500 / 5500"
+            },
+            {
+              "numero": "74",
+              "nom": "Crispy burger BBQ",
+              "description": "laitue, tomate, poulet crispy, choux, frites, sauce cocktail",
+              "prix": "4000 / 4500"
+            },
+            {
+              "numero": "75",
+              "nom": "Fish burger",
+              "description": "laitue, tomate, fish, choux, frites, sauce cocktail",
+              "prix": "4000 / 5000"
+            },
+            {
+              "numero": "76",
+              "nom": "Chilli cheese burger",
+              "prix": "3500 / 4500"
+            },
+            {
+              "numero": "77",
+              "nom": "Burger King Food",
+              "prix": "5000 / 6000"
+            },
+            {
+              "numero": "78",
+              "nom": "Crispy burger",
+              "prix": "3500 / 4000"
+            },
+            {
+              "numero": "79",
+              "nom": "American burger BBQ",
+              "prix": "5000 / 6000"
+            },
+            {
+              "numero": "80",
+              "nom": "Zinger burger",
+              "prix": "3500 / 4500"
+            }
+          ]
+        },
+        {
+          "id": "pizzas",
+          "label": "Pizzas",
+          "note": "Prix : petite / grande",
+          "items": [
+            {
+              "numero": "81",
+              "nom": "Californienne",
+              "description": "crème fraîche, mozzarella, jambon, champignon, olive",
+              "prix": "8000 / 9000"
+            },
+            {
+              "numero": "82",
+              "nom": "Crazy Bun's",
+              "description": "sauce tomate, jambon, mozzarella, cheddar, jaune d'œuf, champignon",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "83",
+              "nom": "Charcutière",
+              "description": "crème fraîche, mozzarella, jambon, poulet, tomate fraîche",
+              "prix": "8000 / 9000"
+            },
+            {
+              "numero": "84",
+              "nom": "Campione",
+              "description": "sauce tomate, mozzarella, champignon, viande hachée, œuf",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "85",
+              "nom": "Margherita",
+              "description": "sauce tomate, olive noire, origan, mozzarella",
+              "prix": "6500 / 7000"
+            },
+            {
+              "numero": "86",
+              "nom": "Mexicaine",
+              "description": "viande hachée, sauce tomate, oignon, poivron, maïs doux, mozzarella",
+              "prix": "7500 / 8500"
+            },
+            {
+              "numero": "87",
+              "nom": "Country",
+              "description": "sauce tomate, mozzarella, cheddar, émincé de poulet, saucisse",
+              "prix": "7500 / 8500"
+            },
+            {
+              "numero": "88",
+              "nom": "Classic",
+              "description": "sauce tomate, mozzarella, jambon, oignon",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "89",
+              "nom": "Calzone",
+              "description": "sauce tomate, jambon, mozzarella, champignon, œuf, olive",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "90",
+              "nom": "Chicken",
+              "description": "sauce tomate, poulet, oignon, poivron, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "91",
+              "nom": "Angelica",
+              "description": "sauce tomate, jambon, poivron, oignon, viande de mouton, mozzarella",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "92",
+              "nom": "Capri",
+              "description": "sauce tomate, mozzarella, crevette, thon, poisson, ail, persil, citron",
+              "prix": "8500 / 9000"
+            },
+            {
+              "numero": "93",
+              "nom": "Milano",
+              "description": "sauce tomate, mozzarella, poulet, oignon, œuf",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "94",
+              "nom": "Easy Spicy",
+              "description": "sauce tomate, piment, poivron, poulet, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "95",
+              "nom": "Mixte",
+              "description": "deux pizzas mélangées ou demi-saison, au choix",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "96",
+              "nom": "Végétarienne",
+              "description": "sauce tomate, poivron, oignon, champignon, olive noire, maïs doux, tomate fraîche, artichauts, mozzarella",
+              "prix": "7000 / 8000"
+            },
+            {
+              "numero": "97",
+              "nom": "Méditerranée",
+              "description": "sauce tomate, crevette, thon, olive noire, champignon, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "98",
+              "nom": "Roma",
+              "description": "sauce tomate, mozzarella, jambon, champignon, poivron, artichauts",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "99",
+              "nom": "4 fromages",
+              "description": "sauce tomate, cheddar, mozzarella, gruyère, parmesan",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "100",
+              "nom": "Suggestion du chef",
+              "description": "crème fraîche, viande de bœuf, olive noire, maïs doux, mozzarella",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "101",
+              "nom": "Triskell",
+              "description": "sauce tomate, mozzarella, jambon, origan, olive noire, champignon",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "102",
+              "nom": "Thonata",
+              "description": "sauce tomate, mozzarella, thon, oignon, poivron, olive",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "103",
+              "nom": "Miami",
+              "description": "boulettes de bœuf, jambon, oignon, sauce tomate, champignon, mozzarella",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "104",
+              "nom": "Toscane",
+              "description": "sauce tomate, jambon, olive noire, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "105",
+              "nom": "Flipper",
+              "description": "sauce tomate, artichaut, jambon, champignon, olive noire, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "106",
+              "nom": "King Food",
+              "description": "crème fraîche, poulet, poivron, oignon, maïs doux, mozzarella",
+              "prix": "8000 / 9000"
+            },
+            {
+              "numero": "107",
+              "nom": "Fruits de mer",
+              "description": "crème fraîche, poisson, crevette, thon, poivron, olive, oignon, mozzarella",
+              "prix": "9000 / 10000"
+            },
+            {
+              "numero": "108",
+              "nom": "Vulcano",
+              "description": "sauce tomate, thon, œuf, olive noire, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "109",
+              "nom": "DG",
+              "description": "crème fraîche, poulet, crevette, thon, poivron, oignon, champignon, olive noire, mozzarella",
+              "prix": "8500 / 9000"
+            },
+            {
+              "numero": "110",
+              "nom": "Reine",
+              "description": "sauce tomate, mozzarella, jambon, champignon",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "111",
+              "nom": "Crevette",
+              "description": "sauce tomate, crevette, olive noire, mozzarella",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "112",
+              "nom": "Du Roi",
+              "description": "sauce tomate, piment, poulet, jambon, mozzarella",
+              "prix": "8000 / 8500"
+            },
+            {
+              "numero": "113",
+              "nom": "Pêcheur",
+              "description": "fromage, tomate, thon, olive, crevette",
+              "prix": "7500 / 8000"
+            },
+            {
+              "numero": "114",
+              "nom": "Italienne",
+              "description": "tomate, œuf, oignon, origan, basilic, poivron, fromage, tomates fraîches",
+              "prix": "7000 / 7500"
+            },
+            {
+              "numero": "115",
+              "nom": "4 Saisons",
+              "description": "tomates, jambon, fromage, champignon, artichaut, olives",
+              "prix": "7500 / 8000"
+            }
+          ]
+        },
+        {
+          "id": "nos-pates",
+          "label": "Nos pâtes",
+          "items": [
+            {
+              "numero": "116",
+              "nom": "Tagliatelles aux fruits de mer",
+              "description": "tagliatelles, crevettes, poisson, champignon",
+              "prix": "6000"
+            },
+            {
+              "numero": "117",
+              "nom": "Spaghetti sautés aux légumes",
+              "description": "carottes, poivron, choux, petits pois, oignon",
+              "prix": "5000"
+            },
+            {
+              "numero": "118",
+              "nom": "Pennes aux fruits de mer",
+              "description": "crevettes, calamar, crème fraîche, tomate, champignon, parmesan, poivre blanc",
+              "prix": "6000"
+            },
+            {
+              "numero": "119",
+              "nom": "Farfalle King Food",
+              "description": "brochette de bœuf aux fromages, sauce tomate, farfalle",
+              "prix": "6000"
+            },
+            {
+              "numero": "120",
+              "nom": "Spaghetti bolognaise",
+              "prix": "6500"
+            },
+            {
+              "numero": "121",
+              "nom": "Spaghetti arrabiata",
+              "prix": "5500"
+            },
+            {
+              "numero": "122",
+              "nom": "Spaghetti sautés au bœuf",
+              "description": "légumes, viande, pâtes",
               "prix": "6000"
             }
           ]
         },
         {
-          "id": "omelettes",
-          "label": "Omelettes",
+          "id": "fruits-de-mer",
+          "label": "Fruits de mer",
           "items": [
-            {
-              "numero": "71",
-              "nom": "Œufs au plat",
-              "prix": "1000"
-            },
-            {
-              "numero": "72",
-              "nom": "Omelette nature",
-              "prix": "1500"
-            },
-            {
-              "numero": "73",
-              "nom": "Omelette italienne",
-              "description": "légumes, champignons",
-              "prix": "2500"
-            },
-            {
-              "numero": "74",
-              "nom": "Omelette jambon-fromage",
-              "prix": "3000"
-            },
-            {
-              "numero": "75",
-              "nom": "Suggestion du chef omelette",
-              "description": "fromage, jambon, poulet, oignon, tomate, poivron",
-              "prix": "4000"
-            }
-          ]
-        },
-        {
-          "id": "pizza",
-          "label": "Pizza",
-          "note": "Prix : petite / grande",
-          "items": [
-            {
-              "numero": "80-81",
-              "nom": "Pizza Marguerita",
-              "description": "tomates, fromages, origan, olive",
-              "prix": "5000 / 6500"
-            },
-            {
-              "numero": "82-83",
-              "nom": "Pizza Toscane",
-              "description": "tomates, fromages, jambon, olive noire",
-              "prix": "5500 / 7000"
-            },
-            {
-              "numero": "84-85",
-              "nom": "Pizza Reine",
-              "description": "tomates, fromages, champignon, jambon",
-              "prix": "6000 / 7500"
-            },
-            {
-              "numero": "86-87",
-              "nom": "Pizza Chicken",
-              "description": "tomates, poulet, oignon, poivron, olive",
-              "prix": "6500 / 8000"
-            },
-            {
-              "numero": "88-89",
-              "nom": "Pizza fruits de mer",
-              "description": "crème, crevette, poisson, poivron, olive",
-              "prix": "8000 / 10000"
-            },
-            {
-              "numero": "90-91",
-              "nom": "Flipper",
-              "description": "jambon, fromages, anchois, champignons, tomate, olive",
-              "prix": "5500 / 7000"
-            },
-            {
-              "numero": "92-93",
-              "nom": "Pizza Pêcheur",
-              "description": "fromages, tomate, thon, olive, crevette",
-              "prix": "6500 / 8000"
-            },
-            {
-              "numero": "94-95",
-              "nom": "Pizza Mexicaine",
-              "description": "fromages, tomate, viande hachée, poivron, maïs doux",
-              "prix": "6000 / 7500"
-            },
-            {
-              "numero": "96-97",
-              "nom": "Pizza Végétarienne",
-              "description": "tomates, fromage, champignon, maïs doux, oignon, aubergine",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "98-99",
-              "nom": "Pizza Italienne",
-              "description": "tomates, œuf, oignon, origan, basilic, poivron, fromage, tomates fraîches",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "100-101",
-              "nom": "Pizza 4 Saisons",
-              "description": "tomates, jambon, fromage, champignon, artichaut, olive",
-              "prix": "6500 / 8000"
-            },
-            {
-              "numero": "102-103",
-              "nom": "4 Fromages",
-              "description": "tomate, gruyère, mozzarella, cheddar, roquefort",
-              "prix": "6000 / 6500"
-            },
-            {
-              "numero": "104-105",
-              "nom": "Pizza Calzone",
-              "description": "tomates, fromage, œuf, champignon, olive, jambon",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "106-107",
-              "nom": "Suggestion du chef",
-              "description": "crème, mouton haché, maïs doux, olive, fromage",
-              "prix": "6500 / 8000"
-            },
-            {
-              "numero": "108-109",
-              "nom": "Pizza Mixte",
-              "description": "au choix du client",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "110-111",
-              "nom": "Pizza Love",
-              "description": "crème, saucisse, maïs doux, champignons, oignon, poivron, fromages",
-              "prix": "6500 / 8000"
-            },
-            {
-              "numero": "112-113",
-              "nom": "Pizza Crevette",
-              "description": "tomate, fromage, crevette, olive noire",
-              "prix": "6500 / 7500"
-            },
-            {
-              "numero": "114-115",
-              "nom": "Pizza Demi-Saison",
-              "description": "deux moitiés au choix",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "116-117",
-              "nom": "Pizza Surprise",
-              "prix": "6000 / 7000"
-            },
-            {
-              "numero": "118-119",
-              "nom": "Pizza King Food",
-              "description": "crème, poulet, champignon, maïs doux, oignon, poivron",
-              "prix": "7500 / 8500"
-            },
-            {
-              "numero": "120-121",
-              "nom": "Pizza du Roi",
-              "description": "tomate, piment, poulet, jambon, mozzarella",
-              "prix": "7500 / 8500"
-            }
-          ]
-        },
-        {
-          "id": "menu-enfant",
-          "label": "Menu enfant",
-          "items": [
-            {
-              "numero": "76",
-              "nom": "Spaghetti bolo + 1 Coca",
-              "prix": "4500"
-            },
-            {
-              "numero": "77",
-              "nom": "Quart de poulet chair + frites + 1 Coca",
-              "prix": "4500"
-            },
-            {
-              "numero": "78",
-              "nom": "Mini pizza (x2) + 1 boule de glace",
-              "prix": "2500"
-            },
-            {
-              "numero": "79",
-              "nom": "Mini chawarma viande + 1 Coca",
-              "prix": "2500"
-            }
-          ]
-        },
-        {
-          "id": "nos-grillades",
-          "label": "Nos grillades",
-          "items": [
-            {
-              "numero": "122",
-              "nom": "Poulet bicyclette grillé BBQ",
-              "prix": "6500"
-            },
             {
               "numero": "123",
-              "nom": "Ailerons de dinde braisés BBQ",
-              "prix": "6500"
+              "nom": "Poisson strogonof à la crème",
+              "prix": "6000"
             },
             {
               "numero": "124",
-              "nom": "Choukouya poulet",
+              "nom": "Filet de poisson grillé",
               "prix": "6500"
             },
             {
               "numero": "125",
-              "nom": "Choukouya bœuf",
-              "prix": "6000"
+              "nom": "Brochette de poisson grillée",
+              "description": "carpe rouge ou dorade",
+              "prix": "6500"
             },
             {
               "numero": "126",
-              "nom": "Choukouya mouton",
+              "nom": "Filet de poisson sauce Marcelino",
+              "description": "sauce provençale, champignon, ail",
               "prix": "6500"
             },
             {
               "numero": "127",
-              "nom": "Pintade braisée BBQ",
+              "nom": "Crevettes à l'indienne",
+              "description": "crème, légumes, curry, crevettes",
               "prix": "6500"
             },
             {
               "numero": "128",
-              "nom": "Poisson entier grillé (500 g)",
-              "description": "bar, carpe rouge, carpe grise, dorade, tilapia, sole",
-              "prix": "8500"
+              "nom": "Gambas à la crème",
+              "prix": "12000"
             },
             {
               "numero": "129",
-              "nom": "Mouton braisé BBQ",
-              "prix": "6000"
-            },
-            {
-              "numero": "130",
-              "nom": "Langue de bœuf grillée BBQ",
-              "prix": "6000"
+              "nom": "Brochette de gambas",
+              "prix": "12000"
             }
           ]
         },
         {
-          "id": "poisson-d-eaux-douces-et-fruits-de-mer",
-          "label": "Poisson d'eaux douces et fruits de mer",
+          "id": "menu-enfants",
+          "label": "Menu enfants",
           "items": [
             {
+              "numero": "130",
+              "nom": "Nuggets de poulet",
+              "description": "7 nuggets, sauce cocktail, frites, 1 Coca",
+              "prix": "4000"
+            },
+            {
               "numero": "131",
-              "nom": "Filet de poisson pané",
-              "prix": "6500"
+              "nom": "Quart de poulet grillé + frites",
+              "prix": "4000"
             },
             {
               "numero": "132",
-              "nom": "Crevette sauce provinciale",
-              "prix": "6500"
+              "nom": "Chawarma poulet sur planche",
+              "description": "coupé en 4",
+              "prix": "3000"
             },
             {
               "numero": "133",
-              "nom": "Capitaine grillé nature",
-              "prix": "6500"
-            },
-            {
-              "numero": "134",
-              "nom": "Mérou sauce forestière",
-              "prix": "6500"
-            },
-            {
-              "numero": "135",
-              "nom": "Crevette sautée à l'ail",
-              "prix": "6500"
-            }
-          ]
-        },
-        {
-          "id": "viandes-blanches",
-          "label": "Viandes blanches",
-          "items": [
-            {
-              "numero": "136",
-              "nom": "Strogonof poulet",
-              "description": "crème fraîche, piment, paprika, poulet, poivron",
-              "prix": "6500"
-            },
-            {
-              "numero": "137",
-              "nom": "Demi-poulet chair braisé BBQ",
-              "prix": "6500"
-            },
-            {
-              "numero": "138",
-              "nom": "Demi-poulet KFC",
-              "prix": "6500"
-            },
-            {
-              "numero": "139",
-              "nom": "Poulet entier chair grillé au four",
-              "prix": "11000"
-            },
-            {
-              "numero": "140",
-              "nom": "Bomiwo au poulet",
-              "prix": "6500"
-            },
-            {
-              "numero": "141",
-              "nom": "Poulet à l'ail",
-              "prix": "6500"
-            },
-            {
-              "numero": "142",
-              "nom": "Escalope de poulet pané",
-              "prix": "6000"
-            },
-            {
-              "numero": "143",
-              "nom": "Assiette crispy",
-              "prix": "6000"
-            },
-            {
-              "numero": "144",
-              "nom": "Poulet piquant",
-              "prix": "6500"
-            },
-            {
-              "numero": "145",
-              "nom": "Escalope de poulet sauce forestière",
-              "prix": "6000"
-            },
-            {
-              "numero": "146",
-              "nom": "Assiette chawarma poulet",
-              "prix": "6500"
+              "nom": "Aria bulles",
+              "description": "lait, maïzena, œuf, chapelure",
+              "prix": "3000"
             }
           ]
         },
@@ -696,351 +858,400 @@
           "label": "Viandes rouges",
           "items": [
             {
-              "numero": "147",
-              "nom": "Assiette chawarma viande",
+              "numero": "134",
+              "nom": "Filet de bœuf sauce chasseur",
+              "prix": "6500"
+            },
+            {
+              "numero": "135",
+              "nom": "Filet de bœuf grillé à l'ancienne",
+              "prix": "6500"
+            },
+            {
+              "numero": "136",
+              "nom": "Escalope de bœuf panée",
+              "prix": "6500"
+            },
+            {
+              "numero": "137",
+              "nom": "Langue de bœuf grillée sauce champignon",
+              "prix": "7000"
+            },
+            {
+              "numero": "138",
+              "nom": "Émincé de langue sauce crème",
+              "prix": "7000"
+            },
+            {
+              "numero": "139",
+              "nom": "Cordon bleu",
+              "description": "viande, fromage, jambon, persil",
+              "prix": "7000"
+            }
+          ]
+        },
+        {
+          "id": "brochettes-grillades",
+          "label": "Brochettes & grillades",
+          "items": [
+            {
+              "numero": "140",
+              "nom": "Brochette de viande",
               "prix": "6000"
+            },
+            {
+              "numero": "141",
+              "nom": "Brochette taouk poisson",
+              "prix": "6500"
+            },
+            {
+              "numero": "142",
+              "nom": "Brochette taouk poulet",
+              "prix": "6000"
+            },
+            {
+              "numero": "143",
+              "nom": "Brochette de langue",
+              "prix": "6500"
+            },
+            {
+              "numero": "144",
+              "nom": "Crevettes sautées à l'ail",
+              "prix": "6500"
+            },
+            {
+              "numero": "145",
+              "nom": "Assiette de crispy",
+              "prix": "6000"
+            },
+            {
+              "numero": "146",
+              "nom": "Poulet KFC",
+              "description": "complet / demi",
+              "prix": "8500 / 5500"
+            },
+            {
+              "numero": "147",
+              "nom": "Poulet chair",
+              "description": "complet / demi",
+              "prix": "8500 / 5500"
             },
             {
               "numero": "148",
-              "nom": "Bœuf strogonof",
-              "prix": "6000"
+              "nom": "Poulet chair à la machine",
+              "description": "télévisé · complet / demi",
+              "prix": "8500 / 5500"
             },
             {
               "numero": "149",
-              "nom": "Filet de bœuf sauce Roquefort",
-              "prix": "6500"
+              "nom": "Poulet braisé à l'ail",
+              "description": "complet / demi",
+              "prix": "8500 / 5500"
             },
             {
               "numero": "150",
-              "nom": "Steak grillé BMH",
-              "prix": "6500"
+              "nom": "Poulet chair braisé au charbon",
+              "description": "complet / demi",
+              "prix": "8500 / 5500"
             },
             {
               "numero": "151",
-              "nom": "Steak grillé nature",
-              "prix": "6000"
-            },
+              "nom": "Poulet bicyclette",
+              "description": "complet / demi",
+              "prix": "8500 / 5500"
+            }
+          ]
+        },
+        {
+          "id": "viandes-blanches",
+          "label": "Viandes blanches",
+          "items": [
             {
               "numero": "152",
-              "nom": "Mouton sauté aux légumes",
-              "prix": "6500"
+              "nom": "Escalope de poulet panée",
+              "prix": "6000"
             },
             {
               "numero": "153",
-              "nom": "Langue de bœuf sautée à l'ail",
-              "prix": "6000"
+              "nom": "Escalope de poulet aux fromages à la provençale",
+              "prix": "7000"
             },
             {
               "numero": "154",
-              "nom": "Langue de bœuf sauce crème champignon",
+              "nom": "Fricassée de poulet aux légumes",
+              "description": "poulet à la sauce tomate, champignon",
+              "prix": "6000"
+            },
+            {
+              "numero": "155",
+              "nom": "Riz frit au poulet",
+              "description": "cubes de poulet, légumes, riz",
               "prix": "6000"
             }
           ]
         },
         {
-          "id": "nos-brochettes",
-          "label": "Nos brochettes",
+          "id": "nouveautes-du-chef",
+          "label": "Nouveautés du chef",
           "items": [
             {
-              "numero": "155",
-              "nom": "Brochette de bœuf",
-              "prix": "6000"
-            },
-            {
               "numero": "156",
-              "nom": "Brochette de gésier de dinde",
-              "prix": "5500"
+              "nom": "Filet de poisson forestière",
+              "description": "filet de poisson, sauce crème, champignon",
+              "prix": "6500"
             },
             {
               "numero": "157",
-              "nom": "Brochette taouk poisson",
-              "prix": "7000"
+              "nom": "Émincé de bœuf à l'ancienne",
+              "description": "émincé de bœuf, sauce crème, moutarde à l'ancienne",
+              "prix": "6500"
             },
             {
               "numero": "158",
-              "nom": "Brochette taouk poulet",
-              "prix": "7000"
+              "nom": "Steak aux champignons",
+              "description": "filet de bœuf, sauce crème, champignon",
+              "prix": "6500"
             },
             {
               "numero": "159",
-              "nom": "Mixed Grill",
-              "description": "viande, poulet, poisson, légumes",
-              "prix": "8000"
-            }
-          ]
-        },
-        {
-          "id": "sauces-gluantes",
-          "label": "Sauces gluantes",
-          "items": [
+              "nom": "Steak aux poivres verts",
+              "description": "filet de bœuf, sauce aux poivres verts",
+              "prix": "6500"
+            },
             {
               "numero": "160",
-              "nom": "Pomme sauvage (Assrokouin)",
-              "description": "poisson fumé, mouton, crabe, fromage, peau de bœuf",
+              "nom": "Steak aux poivres concassés",
+              "description": "steak, poivre concassé",
               "prix": "6000"
             },
             {
               "numero": "161",
-              "nom": "Crincrin (Nin nou wi)",
-              "description": "poisson fumé, mouton, crabe, fromage, crevette, peau de bœuf",
-              "prix": "6000"
-            },
-            {
-              "numero": "162",
-              "nom": "Gombo royal (Févi n'ssounou Tchigan)",
-              "description": "poisson fumé, mouton, crabe, fromage, crevette, peau de bœuf",
-              "prix": "6000"
+              "nom": "Poulet strogonof",
+              "description": "poulet en cubes, maïs doux, champignon, crème fraîche",
+              "prix": "6500"
             }
           ]
         },
         {
-          "id": "sauces-liquides",
-          "label": "Sauces liquides",
+          "id": "nos-plats-africains",
+          "label": "Nos plats africains",
           "items": [
             {
+              "numero": "162",
+              "nom": "Mouton sauté aux légumes",
+              "prix": "6500"
+            },
+            {
               "numero": "163",
-              "nom": "Sauce aux poissons frais (500 g)",
-              "prix": "8000"
+              "nom": "Bomiwo au poulet",
+              "prix": "6500"
             },
             {
               "numero": "164",
-              "nom": "Sauce boyaux (mouton)",
-              "prix": "6000"
+              "nom": "Dakouin",
+              "description": "300 g / 500 g",
+              "prix": "6000 / 8500"
             },
             {
               "numero": "165",
-              "nom": "Sauce mouton aux fromages",
-              "prix": "6000"
+              "nom": "Monyo aux poissons",
+              "description": "300 g / 500 g",
+              "prix": "6000 / 8000"
             },
             {
               "numero": "166",
-              "nom": "Sauce d'arachide (Azin n'ssounou)",
-              "description": "mouton, fromage",
-              "prix": "6000"
-            },
-            {
-              "numero": "167",
-              "nom": "Sauce graine (De n'ssounou)",
-              "description": "mouton, fromage",
-              "prix": "6000"
-            },
-            {
-              "numero": "168",
-              "nom": "Sauce égoussi",
-              "description": "mouton, fromage",
-              "prix": "6000"
-            },
-            {
-              "numero": "169",
-              "nom": "Dakouin (poisson 300 g)",
-              "prix": "6000"
-            },
-            {
-              "numero": "170",
-              "nom": "Dakouin (poisson 500 g)",
-              "prix": "8500"
-            },
-            {
-              "numero": "171",
-              "nom": "Monyo aux poissons (300 g)",
-              "prix": "6000"
-            },
-            {
-              "numero": "172",
-              "nom": "Monyo aux poissons (500 g)",
-              "prix": "8000"
-            },
-            {
-              "numero": "173",
-              "nom": "Blôcotô",
-              "prix": "8000"
-            },
-            {
-              "numero": "174",
               "nom": "Gbôta complet",
               "prix": "8000"
             },
             {
-              "numero": "175",
+              "numero": "167",
               "nom": "Couscous royal",
               "description": "mouton, légumes",
               "prix": "8000"
-            }
-          ]
-        },
-        {
-          "id": "plats-africains",
-          "label": "Plats africains",
-          "note": "Kédjénou : à l'origine un plat typique et mythique du centre de la Côte d'Ivoire, un vrai régal à base de petits légumes.",
-          "items": [
+            },
+            {
+              "numero": "168",
+              "nom": "Sauce graine",
+              "prix": "6000"
+            },
+            {
+              "numero": "169",
+              "nom": "Sauce égoussi",
+              "prix": "6000"
+            },
+            {
+              "numero": "170",
+              "nom": "Sauce d'arachide",
+              "prix": "6000"
+            },
+            {
+              "numero": "171",
+              "nom": "Sauce mouton aux fromages",
+              "prix": "6000"
+            },
+            {
+              "numero": "172",
+              "nom": "Sauce aux poissons frais (500 g)",
+              "prix": "8000"
+            },
+            {
+              "numero": "173",
+              "nom": "Friture de mouton",
+              "description": "huile rouge, crincrin à côté",
+              "prix": "7000"
+            },
+            {
+              "numero": "174",
+              "nom": "Œuf brouillé + igname bouillie",
+              "prix": "5000"
+            },
+            {
+              "numero": "175",
+              "nom": "Ragoût d'igname au bœuf",
+              "prix": "6000"
+            },
             {
               "numero": "176",
-              "nom": "Sauce légume",
-              "description": "gboma, tchiayo, amanvivé mixte",
-              "prix": "6500"
+              "nom": "Mangnignan do kamin",
+              "prix": "6000"
             },
             {
               "numero": "177",
-              "nom": "Kédjénou poulet",
+              "nom": "Ailerons de dinde braisés BBQ",
               "prix": "6500"
             },
             {
               "numero": "178",
-              "nom": "Kédjénou pintade",
+              "nom": "Choukouya poulet",
               "prix": "6500"
             },
             {
               "numero": "179",
-              "nom": "Kédjénou poisson",
-              "prix": "8500"
+              "nom": "Choukouya mouton",
+              "prix": "6500"
             },
             {
               "numero": "180",
-              "nom": "Tchiep djen",
-              "description": "poisson, sauce tomate et légumes — le célèbre plat sénégalais, cuisiné pour la première fois en 1830 à Saint-Louis",
-              "prix": "5500"
+              "nom": "Choukouya bœuf",
+              "prix": "6000"
             },
             {
               "numero": "181",
-              "nom": "N'Dolé",
-              "description": "poisson fumé, mouton, fromage, crabe, peau de bœuf — plat d'origine camerounaise, région de Douala",
-              "prix": "5500"
-            }
-          ]
-        },
-        {
-          "id": "suggestion-du-chef",
-          "label": "Suggestion du chef",
-          "items": [
+              "nom": "Pintade braisée BBQ",
+              "prix": "6500"
+            },
             {
               "numero": "182",
-              "nom": "Ragoût d'igname ou patate au bœuf",
-              "prix": "6000"
+              "nom": "Poulet yassa",
+              "description": "demi / entier",
+              "prix": "5500 / 8500"
             },
             {
               "numero": "183",
-              "nom": "Mangnignan do kamin",
-              "description": "afintin, poisson fumé, fromage",
-              "prix": "6000"
+              "nom": "Poisson entier grillé (500 g)",
+              "prix": "8500"
             },
             {
               "numero": "184",
-              "nom": "Œufs brouillés + igname bouillie",
-              "prix": "5000"
+              "nom": "Sauce pomme sauvage (Assrokouin)",
+              "description": "poisson fumé, mouton, crabe, fromage, peau de bœuf, crevette",
+              "prix": "6000"
             },
             {
               "numero": "185",
-              "nom": "Friture de mouton (huile rouge) + crincrin + pâte noire",
-              "prix": "7000"
+              "nom": "Crincrin 5 étoiles",
+              "description": "poisson fumé, mouton, crabe, peau de bœuf, crevette, fromage",
+              "prix": "6000"
             },
             {
               "numero": "186",
-              "nom": "Foie de volaille sauté à l'ancienne",
+              "nom": "Gombo 5 étoiles",
+              "description": "poisson fumé, mouton, crabe, peau de bœuf, crevette, fromage",
               "prix": "6000"
-            }
-          ]
-        },
-        {
-          "id": "pates",
-          "label": "Pâtes",
-          "items": [
+            },
             {
               "numero": "187",
-              "nom": "Spaghetti bolognaise",
-              "description": "sauce tomate, viande hachée",
+              "nom": "Sauce légumes 5 étoiles",
+              "description": "gboma, tchiayo, amanvivé mixte",
               "prix": "6500"
             },
             {
               "numero": "188",
-              "nom": "Spaghetti arrabiata",
-              "prix": "5500"
+              "nom": "Kédjénou poulet",
+              "description": "demi / entier",
+              "prix": "5500 / 8500"
             },
             {
               "numero": "189",
-              "nom": "Spaghetti carbonara",
-              "description": "spaghetti, jambon, crème fraîche, œuf",
-              "prix": "6000"
+              "nom": "Kédjénou pintade",
+              "description": "demi / entier",
+              "prix": "6500 / 9500"
             },
             {
               "numero": "190",
-              "nom": "Spaghetti aux boulettes de viande",
-              "description": "boulettes de viande, sauce tomate à la crème",
-              "prix": "6000"
+              "nom": "Kédjénou poisson",
+              "description": "demi / entier",
+              "prix": "6000 / 9000"
             },
             {
               "numero": "191",
-              "nom": "Spaghetti sauté au bœuf et légumes",
+              "nom": "Tchiep djen",
               "prix": "5500"
-            },
-            {
-              "numero": "192",
-              "nom": "Spaghetti Napetala + omelette",
-              "description": "sauce tomate + œuf",
-              "prix": "6000"
-            },
-            {
-              "numero": "193",
-              "nom": "Spaghetti Napetala avec sardine",
-              "description": "sauce tomate, sardine",
-              "prix": "6500"
             }
           ]
         },
         {
           "id": "nos-accompagnements",
           "label": "Nos accompagnements",
-          "note": "Riz, pâte blanche, pâte noire, couscous, spaghetti, frites, aloco, akassa, agbéli, attiéké, pomme sautée, pomme vapeur, légumes sautés, purée de pomme.",
-          "items": []
+          "note": "Riz, couscous, spaghetti, pomme sautée, légumes sautés, pomme vapeur, purée de pomme, riz cantonnais, pâte noire, pâte blanche, akassa, aloco, frites, agbéli, attiéké.",
+          "items": [
+            {
+              "numero": "192",
+              "nom": "La portion",
+              "description": "tous les accompagnements",
+              "prix": "2000"
+            }
+          ]
         },
         {
           "id": "crepes",
           "label": "Crêpes",
           "items": [
             {
-              "numero": "194",
+              "numero": "193",
               "nom": "Crêpe nature",
               "prix": "2000"
             },
             {
-              "numero": "195",
+              "numero": "194",
               "nom": "Crêpe au sucre",
-              "prix": "2000"
-            },
-            {
-              "numero": "196",
-              "nom": "Crêpe au chocolat",
               "prix": "2500"
             },
             {
-              "numero": "197",
-              "nom": "Crêpe au chocolat et à la banane",
+              "numero": "195",
+              "nom": "Crêpe au chocolat",
               "prix": "3000"
             },
             {
-              "numero": "198",
+              "numero": "196",
+              "nom": "Crêpe au chocolat et à la banane",
+              "prix": "3500"
+            },
+            {
+              "numero": "197",
               "nom": "Crêpe salée",
               "prix": "2000"
             },
             {
-              "numero": "199",
+              "numero": "198",
               "nom": "Crêpe jambon fromage",
-              "prix": "3500"
-            }
-          ]
-        },
-        {
-          "id": "gateaux",
-          "label": "Gâteaux",
-          "items": [
-            {
-              "numero": "200",
-              "nom": "Part de gâteau (petite)",
-              "prix": "1000"
+              "prix": "4000"
             },
             {
-              "numero": "201",
-              "nom": "Part de gâteau (grande)",
-              "prix": "2000"
+              "numero": "199",
+              "nom": "Crêpe au choix",
+              "description": "Oreo, Lotus ou KitKat",
+              "prix": "5000"
             }
           ]
         },
@@ -1049,29 +1260,96 @@
           "label": "Gaufres",
           "items": [
             {
-              "numero": "202",
+              "numero": "200",
               "nom": "Gaufre au sucre",
               "prix": "2500"
             },
             {
-              "numero": "203",
+              "numero": "201",
               "nom": "Gaufre au chocolat",
               "prix": "3000"
             },
             {
-              "numero": "204",
+              "numero": "202",
               "nom": "Gaufre au chocolat à la banane",
               "prix": "3500"
             },
             {
-              "numero": "205",
+              "numero": "203",
               "nom": "Gaufre au miel",
               "prix": "3000"
             },
             {
-              "numero": "206",
+              "numero": "204",
               "nom": "Gaufre à la confiture",
               "prix": "3000"
+            },
+            {
+              "numero": "205",
+              "nom": "Gaufre à la glace",
+              "prix": "4500"
+            }
+          ]
+        },
+        {
+          "id": "gateaux",
+          "label": "Gâteaux",
+          "items": [
+            {
+              "numero": "206",
+              "nom": "Part de gâteau (petite)",
+              "prix": "1500"
+            },
+            {
+              "numero": "207",
+              "nom": "Part de gâteau (grande)",
+              "prix": "2500"
+            }
+          ]
+        },
+        {
+          "id": "glaces",
+          "label": "Glaces",
+          "items": [
+            {
+              "numero": "208",
+              "nom": "Boule de glace (bol)",
+              "prix": "1000"
+            },
+            {
+              "numero": "209",
+              "nom": "Boule de glace (cornet)",
+              "prix": "1200"
+            },
+            {
+              "numero": "210",
+              "nom": "Milkshake",
+              "prix": "4000"
+            },
+            {
+              "numero": "211",
+              "nom": "Dame blanche",
+              "prix": "4000"
+            },
+            {
+              "numero": "212",
+              "nom": "Dame noire",
+              "prix": "4000"
+            },
+            {
+              "numero": "213",
+              "nom": "Chocolat frappé",
+              "prix": "2500"
+            },
+            {
+              "numero": "214",
+              "nom": "Boules de glace (6)",
+              "prix": "5000"
+            },
+            {
+              "numero": "215",
+              "nom": "Boules de glace (10)",
+              "prix": "8000"
             }
           ]
         },
@@ -1080,184 +1358,190 @@
           "label": "Cocktails",
           "items": [
             {
-              "numero": "207",
-              "nom": "Diablo",
-              "description": "pêche, grenadine ou menthe",
-              "prix": "2000"
-            },
-            {
-              "numero": "208",
-              "nom": "Tonino",
-              "description": "ananas, mangue, citron, sirop de pêche, fraise",
-              "prix": "3000"
-            },
-            {
-              "numero": "209",
-              "nom": "Virgin Mojito",
-              "description": "feuilles de menthe, citron vert, sucre de canne, Perrier",
-              "prix": "3500"
-            },
-            {
-              "numero": "210",
-              "nom": "Parisette",
-              "description": "lait entier, sirop de menthe ou grenadine",
-              "prix": "2500"
-            },
-            {
-              "numero": "211",
-              "nom": "Mojito Pomme",
-              "description": "feuilles de menthe, citron vert, sucre de canne, jus de pomme",
-              "prix": "2500"
-            },
-            {
-              "numero": "212",
-              "nom": "King Food Exotique",
-              "description": "goyave, ananas, sirop de gingembre, jus d'orange, feuilles de menthe, sirop de grenadine",
-              "prix": "5000"
-            },
-            {
-              "numero": "213",
-              "nom": "L'unique Virgin",
-              "description": "ananas, passion, sirop de grenadine",
-              "prix": "2500"
-            },
-            {
-              "numero": "214",
-              "nom": "Chantaco Passion",
-              "description": "orange, ananas, passion, grenadine",
-              "prix": "2500"
-            },
-            {
-              "numero": "215",
-              "nom": "Arc-en-ciel",
-              "description": "ananas, mangue, pastèque, sirop de menthe",
-              "prix": "3500"
-            },
-            {
               "numero": "216",
-              "nom": "Bora Bora",
-              "description": "jus d'ananas, fruit de la passion, jus de citron, sirop de grenadine",
+              "nom": "Diablo",
+              "description": "Sprite, pêche, grenadine ou menthe",
               "prix": "2500"
             },
             {
               "numero": "217",
-              "nom": "Virgin Mojito Passion",
-              "description": "menthe, citron, fruit de la passion, sucre de canne, eau gazeuse",
-              "prix": "2500"
+              "nom": "Tonino",
+              "description": "ananas, mangue, citron, sirop de pêche ou fraise",
+              "prix": "3500"
             },
             {
               "numero": "218",
-              "nom": "Monaco",
-              "description": "bière sans alcool, sirop de grenadine, Sprite",
-              "prix": "3000"
+              "nom": "Virgin mojito",
+              "description": "feuilles de menthe, citron vert, sucre de canne, Perrier",
+              "prix": "4000"
             },
             {
               "numero": "219",
-              "nom": "Cendrillon Passion",
-              "description": "citron, orange, ananas, fruit de la passion",
+              "nom": "Parisette",
+              "description": "lait entier, sirop de menthe ou grenadine",
               "prix": "3000"
             },
             {
               "numero": "220",
-              "nom": "Pink Banana",
-              "description": "sauce de banane, orange, sirop de grenadine, banane",
-              "prix": "3500"
+              "nom": "Mojito pomme",
+              "description": "feuilles de menthe, citron vert, sucre de canne, jus de pomme",
+              "prix": "3000"
             },
             {
               "numero": "221",
-              "nom": "Valse",
-              "description": "bière sans alcool, sirop de menthe, 7up",
-              "prix": "2500"
+              "nom": "King Food Exotique",
+              "description": "goyave, feuilles de menthe, ananas, sirop de gingembre, jus d'orange, sirop de grenadine",
+              "prix": "5000"
             },
             {
               "numero": "222",
-              "nom": "Cendrillon",
-              "description": "jus de citron, jus d'orange, jus d'ananas, trait de grenadine",
+              "nom": "L'unique virgin",
+              "description": "ananas, passion, sirop de grenadine",
               "prix": "3000"
             },
             {
               "numero": "223",
-              "nom": "Milky Mango",
-              "description": "sauce de mangue, lait entier, framboise",
-              "prix": "2500"
+              "nom": "Chantaco passion",
+              "description": "orange, ananas, grenadine, passion",
+              "prix": "3000"
             },
             {
               "numero": "224",
-              "nom": "Hey Baby",
-              "description": "ananas, passion, citron, vanille",
-              "prix": "3000"
+              "nom": "Arc-en-ciel",
+              "description": "ananas, mangue, pastèque, sirop de menthe",
+              "prix": "4000"
             },
             {
               "numero": "225",
-              "nom": "Laluna",
-              "description": "ananas, orange, citron",
-              "prix": "1500"
+              "nom": "Bora Bora",
+              "description": "ananas, fruit de la passion, jus de citron, sirop de grenadine",
+              "prix": "3000"
             },
             {
               "numero": "226",
-              "nom": "Green or Red Moon",
-              "description": "ananas, orange, lait de coco",
-              "prix": "2500"
+              "nom": "Virgin mojito passion",
+              "description": "menthe, citron, fruit de la passion, sucre de canne, eau gazeuse",
+              "prix": "3000"
             },
             {
               "numero": "227",
-              "nom": "Malgache",
-              "description": "bissap, ananas, citron, sirop de menthe",
-              "prix": "3000"
+              "nom": "Monaco",
+              "description": "bière sans alcool, sirop de grenadine, Sprite",
+              "prix": "4000"
             },
             {
               "numero": "228",
-              "nom": "Chantaco",
-              "description": "jus d'orange, citron, sirop de fraise, jus de pamplemousse",
-              "prix": "2500"
+              "nom": "Cendrillon passion",
+              "description": "citron, orange, ananas, fruit de la passion",
+              "prix": "3500"
             },
             {
               "numero": "229",
-              "nom": "Smooth Bananas",
-              "description": "ananas, miel, lait, vanille",
-              "prix": "2500"
-            },
-            {
-              "numero": "230",
-              "nom": "Papaye ou t'es",
-              "description": "papaye, fruits rouges, mangue",
+              "nom": "Valse",
+              "description": "bière sans alcool, sirop de menthe, 7up",
               "prix": "3000"
             },
             {
+              "numero": "230",
+              "nom": "Cendrillon",
+              "description": "jus de citron, jus d'orange, jus d'ananas, trait de grenadine",
+              "prix": "3500"
+            },
+            {
               "numero": "231",
-              "nom": "Kid dit wi",
-              "description": "kiwi, ananas, miel, citron",
+              "nom": "Hey Baby",
+              "description": "ananas, passion, citron, vanille",
               "prix": "3500"
             },
             {
               "numero": "232",
-              "nom": "Passion Aimant",
-              "description": "passion, ananas, orange, miel",
-              "prix": "3000"
+              "nom": "Laluna",
+              "description": "ananas, orange, citron",
+              "prix": "2000"
             },
             {
               "numero": "233",
-              "nom": "Pina Hoolala",
-              "description": "ananas, bananes, lait, citron vert",
-              "prix": "3000"
+              "nom": "Malgache",
+              "description": "bissap, ananas, citron, sirop de menthe",
+              "prix": "3500"
             },
             {
               "numero": "234",
-              "nom": "Mangua Gogo",
-              "description": "mangue, lait, citron vert",
-              "prix": "2500"
+              "nom": "Chantaco",
+              "description": "jus d'orange, citron, sirop de fraise, pamplemousse",
+              "prix": "3000"
             },
             {
               "numero": "235",
-              "nom": "Citron vert",
-              "description": "citron, gingembre, miel",
-              "prix": "2000"
+              "nom": "Smooth Bananas",
+              "description": "ananas, banane, miel, lait, vanille",
+              "prix": "3000"
             },
             {
               "numero": "236",
+              "nom": "Passion Aimant",
+              "description": "passion, ananas, orange, miel",
+              "prix": "3500"
+            },
+            {
+              "numero": "237",
+              "nom": "Pina colada",
+              "description": "ananas, banane, lait, citron vert",
+              "prix": "3500"
+            },
+            {
+              "numero": "238",
+              "nom": "Citron vert",
+              "description": "citron, gingembre, miel",
+              "prix": "2500"
+            },
+            {
+              "numero": "239",
               "nom": "Milkshake banane",
               "description": "vanille, banane",
-              "prix": "2000"
+              "prix": "3000"
+            },
+            {
+              "numero": "240",
+              "nom": "Healthy Drink",
+              "description": "jus de carotte, jus d'ananas, jus d'orange, jus de gingembre",
+              "prix": "4500"
+            },
+            {
+              "numero": "241",
+              "nom": "Smoothie Énergie",
+              "description": "avocat, banane, datte, miel, lait",
+              "prix": "5000"
+            },
+            {
+              "numero": "242",
+              "nom": "Watermelon Cream",
+              "description": "pastèque, lait entier, boule de vanille, lait concentré, chantilly",
+              "prix": "4500"
+            },
+            {
+              "numero": "243",
+              "nom": "Bière sans alcool passion",
+              "description": "purée de passion, sirop de passion, jus de citron, sirop de grenadine",
+              "prix": "4500"
+            },
+            {
+              "numero": "244",
+              "nom": "Healthy Apple Cérélac Smoothie",
+              "description": "pomme, Cérélac, lait entier, miel ou caramel",
+              "prix": "4500"
+            },
+            {
+              "numero": "245",
+              "nom": "Red Tropical Kiss",
+              "description": "pastèque macérée au citron, sirop de bissap, jus de citron",
+              "prix": "4500"
+            },
+            {
+              "numero": "246",
+              "nom": "Cocktail de fruits",
+              "description": "pastèque, pomme, ananas, mangue, papaye",
+              "prix": "4500"
             }
           ]
         },
@@ -1266,37 +1550,37 @@
           "label": "Jus nature",
           "items": [
             {
-              "numero": "237",
-              "nom": "Ananas",
+              "numero": "247",
+              "nom": "Ananas ou orange",
               "prix": "1500"
             },
             {
-              "numero": "238",
-              "nom": "Orange",
-              "prix": "1500"
+              "numero": "248",
+              "nom": "Jus mixte",
+              "prix": "2000"
             },
             {
-              "numero": "239",
+              "numero": "249",
               "nom": "Pastèque",
               "prix": "2000"
             },
             {
-              "numero": "240",
+              "numero": "250",
               "nom": "Banane",
-              "prix": "2000"
+              "prix": "2500"
             },
             {
-              "numero": "241",
+              "numero": "251",
               "nom": "Gingembre",
-              "prix": "2000"
+              "prix": "2500"
             },
             {
-              "numero": "242",
+              "numero": "252",
               "nom": "Pomme",
-              "prix": "2000"
+              "prix": "2500"
             },
             {
-              "numero": "243",
+              "numero": "253",
               "nom": "Papaye",
               "prix": "2000"
             }
@@ -1307,38 +1591,74 @@
           "label": "Jus mixte",
           "items": [
             {
-              "numero": "244",
+              "numero": "254",
               "nom": "Assiette de fruits",
               "prix": "5000"
             },
             {
-              "numero": "245",
+              "numero": "255",
               "nom": "Assiette de raisin",
               "prix": "3000"
             },
             {
-              "numero": "246",
+              "numero": "256",
               "nom": "Jus d'avocat",
-              "prix": "2500"
+              "prix": "3000"
             },
             {
-              "numero": "247",
+              "numero": "257",
               "nom": "Jus de bissap",
+              "prix": "2000"
+            },
+            {
+              "numero": "258",
+              "nom": "Limonade",
               "prix": "1500"
             },
             {
-              "numero": "248",
-              "nom": "Limonade",
-              "prix": "1000"
-            },
-            {
-              "numero": "249",
+              "numero": "259",
               "nom": "Eau gazeuse (petite)",
               "prix": "1000"
             },
             {
-              "numero": "250",
+              "numero": "260",
               "nom": "Eau gazeuse (grande)",
+              "prix": "1500"
+            }
+          ]
+        },
+        {
+          "id": "boissons-chaudes",
+          "label": "Boissons chaudes",
+          "items": [
+            {
+              "numero": "261",
+              "nom": "Café libanais",
+              "prix": "1000"
+            },
+            {
+              "numero": "262",
+              "nom": "Thé infusion menthe Lipton",
+              "prix": "1500"
+            },
+            {
+              "numero": "263",
+              "nom": "Thé mojito",
+              "prix": "2500"
+            },
+            {
+              "numero": "264",
+              "nom": "Lait chaud",
+              "prix": "1500"
+            },
+            {
+              "numero": "265",
+              "nom": "Chocolat chaud",
+              "prix": "2000"
+            },
+            {
+              "numero": "266",
+              "nom": "Citronnelle",
               "prix": "1500"
             }
           ]
@@ -1348,196 +1668,82 @@
           "label": "Boissons",
           "items": [
             {
-              "numero": "251",
-              "nom": "Coca-Cola",
+              "numero": "267",
+              "nom": "Boisson",
+              "description": "Coca-Cola, Fanta, Sprite, Pepsi",
               "prix": "1000"
             },
             {
-              "numero": "252",
-              "nom": "Coca bouteille en verre (petite)",
+              "numero": "268",
+              "nom": "Coca ou Pepsi Light / Zéro",
               "prix": "1500"
             },
             {
-              "numero": "253",
-              "nom": "Coca bouteille en verre (grande)",
-              "prix": "2000"
-            },
-            {
-              "numero": "254",
-              "nom": "Coca Light / Zero",
-              "prix": "1500"
-            },
-            {
-              "numero": "255",
+              "numero": "269",
               "nom": "Youki",
               "description": "cocktail, pamplemousse",
               "prix": "1000"
             },
             {
-              "numero": "256",
-              "nom": "Pepsi",
-              "prix": "1000"
-            },
-            {
-              "numero": "257",
-              "nom": "Pepsi Light",
-              "prix": "2000"
-            },
-            {
-              "numero": "258",
+              "numero": "270",
               "nom": "Perrier",
               "prix": "1500"
             },
             {
-              "numero": "259",
+              "numero": "271",
               "nom": "Bière sans alcool",
               "prix": "1500"
             },
             {
-              "numero": "260",
-              "nom": "Fanta",
-              "description": "orange, citron",
-              "prix": "1000"
-            },
-            {
-              "numero": "261-262",
-              "nom": "Sprite",
-              "description": "petite / grande",
-              "prix": "1000 / 1500"
-            },
-            {
-              "numero": "263",
+              "numero": "272",
               "nom": "Malta",
               "prix": "1000"
             },
             {
-              "numero": "264",
+              "numero": "273",
               "nom": "XXL",
               "prix": "1000"
             },
             {
-              "numero": "265",
-              "nom": "Flash Énergie",
-              "prix": "1000"
-            },
-            {
-              "numero": "266",
-              "nom": "Jus Extra",
-              "prix": "1000"
-            },
-            {
-              "numero": "267-268",
-              "nom": "Frisco",
-              "description": "petite / grande",
-              "prix": "500 / 1000"
-            },
-            {
-              "numero": "269",
-              "nom": "Eau (0,5 L)",
-              "prix": "500"
-            },
-            {
-              "numero": "270",
-              "nom": "Eau (1,5 L)",
-              "prix": "1000"
-            },
-            {
-              "numero": "271",
-              "nom": "Yaourt maison (petit)",
-              "prix": "1000"
-            },
-            {
-              "numero": "272",
-              "nom": "Yaourt maison (grand)",
-              "prix": "1500"
-            },
-            {
-              "numero": "273",
-              "nom": "Yaourt maison (1,5 L)",
-              "prix": "3500"
-            }
-          ]
-        },
-        {
-          "id": "glaces",
-          "label": "Glaces",
-          "items": [
-            {
               "numero": "274",
-              "nom": "Boule de glace (bol)",
+              "nom": "Extra",
               "prix": "1000"
             },
             {
               "numero": "275",
-              "nom": "Boule de glace (cornet)",
-              "prix": "1200"
+              "nom": "Eau (0,5 L)",
+              "prix": "500"
             },
             {
               "numero": "276",
-              "nom": "Milkshake",
-              "description": "parfum au choix",
-              "prix": "3500"
-            },
-            {
-              "numero": "277",
-              "nom": "Dame Blanche",
-              "prix": "4000"
-            },
-            {
-              "numero": "278",
-              "nom": "Dame Noire",
-              "prix": "4000"
-            },
-            {
-              "numero": "279",
-              "nom": "Chocolat frappé",
-              "prix": "2000"
-            },
-            {
-              "numero": "280",
-              "nom": "Boules de glace (6)",
-              "prix": "5000"
-            },
-            {
-              "numero": "281",
-              "nom": "Boules de glace (10)",
-              "prix": "8000"
-            }
-          ]
-        },
-        {
-          "id": "boissons-chaudes",
-          "label": "Boissons chaudes",
-          "items": [
-            {
-              "numero": "282",
-              "nom": "Café libanais",
+              "nom": "Eau (1,5 L)",
               "prix": "1000"
             },
             {
-              "numero": "283",
-              "nom": "Thé infusion menthe Lipton",
+              "numero": "277",
+              "nom": "Énergie",
+              "prix": "1000"
+            },
+            {
+              "numero": "278",
+              "nom": "Yaourt maison (petit)",
+              "prix": "1000"
+            },
+            {
+              "numero": "279",
+              "nom": "Yaourt maison (grand)",
               "prix": "1500"
             },
             {
-              "numero": "284",
-              "nom": "Lait chaud",
-              "prix": "1500"
+              "numero": "280",
+              "nom": "Yaourt maison (1 L)",
+              "prix": "3500"
             },
             {
-              "numero": "285",
-              "nom": "Chocolat chaud",
-              "prix": "2000"
-            },
-            {
-              "numero": "286",
-              "nom": "Citronnelle",
-              "prix": "1500"
-            },
-            {
-              "numero": "287",
-              "nom": "Thé Mojito",
-              "prix": "2500"
+              "numero": "281",
+              "nom": "Salade de fruits",
+              "description": "grande / petite",
+              "prix": "2500 / 2000"
             }
           ]
         },
@@ -1546,20 +1752,20 @@
           "label": "Chicha",
           "items": [
             {
-              "numero": "288",
+              "numero": "282",
               "nom": "Chicha",
               "description": "menthe, pomme, menthe-citron, love",
-              "prix": "4000"
+              "prix": "3000"
             },
             {
-              "numero": "289",
+              "numero": "283",
               "nom": "Chicha spécial",
-              "prix": "6000"
+              "prix": "4500"
             },
             {
-              "numero": "290",
+              "numero": "284",
               "nom": "Changement de tête",
-              "prix": "2500"
+              "prix": "2000"
             }
           ]
         }
