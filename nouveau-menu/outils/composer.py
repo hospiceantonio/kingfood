@@ -198,13 +198,21 @@ def rendu_section(r, debut=0, fin=None):
             f'<div class="plats">{plats}</div></section>')
 
 
+def semis(classe, couleur, rayon=4.2, pas=22, rond=True):
+    """Un semis de points en SVG : des cercles vectoriels, nets à l'impression (un dégradé CSS répété serait converti en image)."""
+    n = round(100 / pas)
+    points = "".join(f'<circle cx="{pas / 2 + pas * i:g}" cy="{pas / 2 + pas * j:g}" r="{rayon}"/>' for j in range(n) for i in range(n)
+                     if not rond or (pas / 2 + pas * i - 50) ** 2 + (pas / 2 + pas * j - 50) ** 2 <= (50 - rayon) ** 2)
+    return f'<svg class="{classe}" viewBox="0 0 100 100"><g fill="{couleur}">{points}</g></svg>'
+
+
 def rendu_deco(icone, variante):
-    return (f'<div class="deco deco-{variante}"><div class="scene">{ARCS}{FLECHE}{ZIGZAG}<span class="pois"></span><span class="trois"><i></i><i></i><i></i></span>'
+    return (f'<div class="deco deco-{variante}"><div class="scene">{ARCS}{FLECHE}{ZIGZAG}{semis("pois", N)}<span class="trois"><i></i><i></i><i></i></span>'
             f'<div class="disque"><svg viewBox="0 0 100 100"><g fill="none" stroke="{N}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'
             f'{ICONES[icone]}</g></svg></div></div></div>')
 
 
-TETE = ('<div class="tete"><img src="../qr/logo-hd.png" alt=""><div class="tete-kicker">Le menu</div>'
+TETE = ('<div class="tete"><img src="logo-kingfood.svg" alt=""><div class="tete-kicker">Le menu</div>'
         '<div class="tete-nom">King Food</div><div class="tete-devise">Vous êtes entre de bonnes mains</div></div>')
 
 CSS = """
@@ -291,7 +299,7 @@ body{font-family:'KF Texte',Arial,sans-serif;color:var(--noir);-webkit-print-col
 .fleche{position:absolute;width:26%;z-index:-1}
 .zig{position:absolute;height:44%}
 .arcs{position:absolute;height:74%;z-index:-2}
-.pois{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background-image:radial-gradient(var(--noir) 26%,transparent 30%);background-size:22% 22%;z-index:-1}
+.pois{position:absolute;width:24%;aspect-ratio:1;z-index:-1}
 .trois{position:absolute;display:flex;gap:1.6mm}
 .trois i{width:2.6mm;height:2.6mm;border-radius:50%;background:var(--jaune)}
 .deco-a .fleche{right:1%;top:2%;transform:rotate(18deg)} .deco-a .pois{left:3%;bottom:4%;transform:rotate(18deg)} .deco-a .zig{left:9%;top:2%} .deco-a .arcs{right:6%;bottom:-8%} .deco-a .trois{left:20%;bottom:0}

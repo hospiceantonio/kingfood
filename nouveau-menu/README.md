@@ -43,6 +43,8 @@ Retouches faites en le reprenant :
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
+| `logo-kingfood.svg` | Le logo en tracé vectoriel, utilisé par les deux mises en page : il reste net à toutes les tailles. |
+| `outils/vectoriser-logo.py` | Refait `logo-kingfood.svg` à partir de `qr/logo-hd.png` (600 px) et contrôle que le tracé est fidèle à l'original. À relancer seulement si le logo change. |
 
 ## Le livret A4
 
@@ -63,6 +65,20 @@ python3 outils/livre.py
 node outils/rendre.js livre.html KING-FOOD-menu-livret-A4.pdf champs.json apercus-livre
 python3 outils/livre.py --mesure && node outils/mesurer.js livre.html   # pour répartir les colonnes
 ```
+
+### Qualité d'impression
+
+Les deux PDF sont entièrement vectoriels : textes, logo, code QR, illustrations et semis de
+points sont des tracés, sans aucune image en pixels. Ils restent nets quelle que soit la
+résolution de la presse ou la taille du tirage. Les polices sont incorporées au fichier.
+
+- Le logo vient de `logo-kingfood.svg`, et non du PNG de 600 px : sur la couverture
+  (84 mm de large), le PNG ne faisait que 182 points par pouce.
+- Les semis de points sont des cercles SVG (`semis()` dans `composer.py`) : un dégradé CSS
+  répété serait converti en image par Chromium.
+- Le code QR du dos est `qr/qr-carte-simple.svg`.
+- Les couleurs sont en RVB. L'imprimeur fait la conversion en CMJN avec le profil de sa
+  machine ; s'il exige un fichier CMJN ou PDF/X, le convertir avec le profil qu'il indique.
 
 À faire confirmer : le message aux clients (une proposition) et l'attribution des numéros
 de téléphone à chaque adresse (reprise du courrier à en-tête). Le code QR du dos conduit au

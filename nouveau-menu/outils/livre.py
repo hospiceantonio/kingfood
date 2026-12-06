@@ -108,17 +108,18 @@ CSS = """
 .couv-arcs{position:absolute;width:120mm;height:120mm;opacity:.55}
 .couv-arcs.a{right:-60mm;top:-60mm}
 .couv-arcs.b{width:96mm;height:96mm;left:-48mm;bottom:-48mm}
-.couv-pois{position:absolute;width:34mm;height:34mm;background-image:radial-gradient(var(--jaune) 24%,transparent 28%);background-size:20% 20%;opacity:.75}
+.couv-pois{position:absolute;width:34mm;height:34mm;opacity:.75}
 .couv-pois.a{left:6mm;top:8mm}
 .couv-pois.b{right:6mm;bottom:8mm}
 .couv-kicker{position:relative;font-family:'KF Marque',sans-serif;font-weight:800;font-size:15pt;letter-spacing:.42em;text-transform:uppercase;color:var(--jaune);margin-bottom:8mm;padding-left:.42em}
 .couv-haut img{position:relative;width:84mm;height:84mm;object-fit:contain}
 .couv-nom{position:relative;font-family:'KF Marque',sans-serif;font-weight:800;font-size:54pt;line-height:1;letter-spacing:.06em;text-transform:uppercase;margin-top:8mm}
 .couv-devise{position:relative;font-family:'KF Script',cursive;font-size:25pt;line-height:1.1;color:var(--jaune);margin-top:3mm}
-.couv-bandeau{flex:0 0 auto;height:27mm;background:var(--jaune);display:flex;align-items:center;justify-content:center;gap:9mm}
+.couv-bandeau{position:relative;flex:0 0 auto;height:27.3mm;margin-top:-.3mm;background:var(--jaune);display:flex;align-items:center;justify-content:center;gap:9mm}
 .couv-bandeau span{font-family:'KF Titre',sans-serif;font-weight:700;font-size:66pt;line-height:1;letter-spacing:.09em;text-transform:uppercase;color:var(--noir);-webkit-text-stroke:.5mm var(--noir)}
 .couv-bandeau i{flex:0 0 22mm;height:1.1mm;background:var(--noir)}
-.couv-bas{flex:0 0 auto;background:#fff;padding:7mm 9mm 0;text-align:center}
+.couv-blanc{position:relative;flex:0 0 auto;margin-top:-.3mm;padding-top:.3mm;background:#fff}
+.couv-bas{padding:7mm 9mm 0;text-align:center}
 .couv-ville{font-family:'KF Marque',sans-serif;font-weight:800;font-size:11pt;letter-spacing:.32em;text-transform:uppercase;color:var(--rouge);padding-left:.32em}
 .couv-adresses{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm}
 .couv-adresse{padding:0 5mm}
@@ -126,7 +127,7 @@ CSS = """
 .couv-adresse h3{margin:0;font-family:'KF Marque',sans-serif;font-weight:800;font-size:17pt;letter-spacing:.05em;text-transform:uppercase}
 .couv-adresse p{margin:1.2mm 0 0;font-size:12.5pt;line-height:1.3}
 .couv-adresse .tel{margin-top:2.6mm;font-weight:700;font-size:13pt;line-height:1.4}
-.couv-pied{flex:0 0 auto;background:#fff;padding:6mm 8mm 6.5mm;text-align:center;font-size:10.6pt;line-height:1.5;color:#333}
+.couv-pied{padding:6mm 8mm 6.5mm;text-align:center;font-size:10.6pt;line-height:1.5;color:#333}
 .couv-pied b{color:var(--noir)}
 .couv-pied .pastilles{display:flex;justify-content:center;gap:4mm;margin-bottom:3mm}
 .couv-pied .pastilles span{padding:1.5mm 4.5mm;border-radius:99mm;background:var(--noir);color:var(--jaune);font-weight:700;font-size:10.4pt;letter-spacing:.02em}
@@ -181,13 +182,13 @@ def couverture():
         f'<div class="couv-adresse"><h3>{e(quartier)}</h3><p>{e(lieu)}</p><p class="tel">' + "<br>".join(e(t) for t in tels) + '</p></div>'
         for quartier, lieu, tels in ADRESSES)
     return (f'<div class="page recto couverture"><div class="couv">'
-            f'<div class="couv-haut">{arcs_couv("a")}{arcs_couv("b")}<span class="couv-pois a"></span><span class="couv-pois b"></span>'
-            f'<div class="couv-kicker">Restaurant</div><img src="../qr/logo-hd.png" alt="">'
+            f'<div class="couv-haut">{arcs_couv("a")}{arcs_couv("b")}{C.semis("couv-pois a", "#FDC40F", rayon=3.7, pas=20, rond=False)}{C.semis("couv-pois b", "#FDC40F", rayon=3.7, pas=20, rond=False)}'
+            f'<div class="couv-kicker">Restaurant</div><img src="logo-kingfood.svg" alt="">'
             f'<div class="couv-nom">King Food</div><div class="couv-devise">{e(DEVISE)}</div></div>'
             f'<div class="couv-bandeau"><i></i><span>Le menu</span><i></i></div>'
-            f'<div class="couv-bas"><div class="couv-ville">{e(VILLE)}</div><div class="couv-adresses">{adresses}</div></div>'
+            f'<div class="couv-blanc"><div class="couv-bas"><div class="couv-ville">{e(VILLE)}</div><div class="couv-adresses">{adresses}</div></div>'
             f'<div class="couv-pied"><div class="pastilles"><span>{e(HORAIRES)}</span><span>{e(LIVRAISON)}</span></div>'
-            f'{e(RESEAUX)}</div></div></div>')
+            f'{e(RESEAUX)}</div></div></div></div>')
 
 
 def sommaire(plan, rubriques):
@@ -202,7 +203,7 @@ def sommaire(plan, rubriques):
     droite = "".join(famille(*f) for f in FAMILLES[SOMMAIRE_GAUCHE:])
     familles = f'<div class="som-col">{gauche}</div><div class="som-col">{droite}{C.rendu_deco("toque", "a")}</div>'
     nb = sum(len(r["plats"]) for r in rubriques.values())
-    pied = (f'<div class="som-pied"><img src="../qr/logo-hd.png" alt=""><div><b>Les prix sont en francs CFA.</b> Les plats sont numérotés '
+    pied = (f'<div class="som-pied"><img src="logo-kingfood.svg" alt=""><div><b>Les prix sont en francs CFA.</b> Les plats sont numérotés '
             f'de 1 à {nb}&nbsp;: pour commander, donnez simplement le numéro.<br>{e(HORAIRES)} · {e(LIVRAISON)}.</div></div>')
     return (f'<div class="sommaire"><h2 class="titre"><span>Sommaire</span></h2><div class="som-corps">{familles}</div>{pied}</div>')
 
@@ -212,10 +213,10 @@ def dos():
     contacts = '<div class="dos-adresses">' + "".join(
         f'<div><b>{e(quartier)}</b> · {e(lieu)}<br>' + "<br>".join(e(t) for t in tels) + '</div>' for quartier, lieu, tels in ADRESSES) + '</div>'
     return (f'<div class="dos"><h2 class="titre"><span>Un mot pour vous</span></h2>'
-            f'<div class="dos-corps"><img src="../qr/logo-hd.png" alt=""><div class="dos-salut">Chers clients,</div>{paragraphes}'
+            f'<div class="dos-corps"><img src="logo-kingfood.svg" alt=""><div class="dos-salut">Chers clients,</div>{paragraphes}'
             f'<div class="dos-fin">À très bientôt&nbsp;!</div><div class="dos-signature">L\'équipe King Food</div>'
             f'<div class="dos-devise">{e(DEVISE)}</div></div>'
-            f'<div class="dos-pied"><div class="dos-qr"><img src="../qr/qr-carte-simple.png" alt=""></div>'
+            f'<div class="dos-pied"><div class="dos-qr"><img src="../qr/qr-carte-simple.svg" alt=""></div>'
             f'<div class="dos-contact"><div class="accroche">Le menu sur votre téléphone</div>'
             f'Scannez ce code avec l\'appareil photo de votre téléphone.{contacts}{e(RESEAUX)}</div></div></div>')
 
