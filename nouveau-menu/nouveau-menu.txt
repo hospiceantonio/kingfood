@@ -1,14 +1,13 @@
-// KING FOOD — nouveau menu (version 4).
-// Source principale : le document Word de la version 2, rempli par le restaurant et reçu le 29/11/2026.
-//   Il fait foi pour les rubriques, les plats, les descriptions et les prix. Le restaurant y a aussi ajouté,
-//   renommé et retiré des plats, et répondu à une partie des questions.
-// Autres sources : deux feuilles manuscrites « Nos plats africains » et « Nos accompagnements » (29/11/2026),
-//   et le message « portion tous les accompagnements : 2000 ».
+// KING FOOD — nouveau menu (version 5).
+// Source : le document Word du restaurant, corrigé et reçu le 6/12/2026. Il fait foi pour les rubriques,
+//   les plats, les descriptions et les prix, plats africains et accompagnements compris.
+// Retouches faites en le reprenant : orthographe, description placée sous le nom du plat, lignes
+//   « complet / demi » et « 300 g / 500 g » réunies, et les réponses du restaurant aux questions
+//   (pizza « Chef » renommée « Milano », mozzarella sur la pizza Fruits de mer, poulet strogonof).
 //
 // Une rubrique :  ## Titre | note éventuelle | @Format 1 / Format 2
 //   - « @… » sur la rubrique → deux colonnes de prix pour tous ses plats (prix écrits « 2000 / 2500 »)
 // Un plat :       Nom | Description | Prix
-//   - prix vide → case vide sur le PDF : le restaurant ne l'a pas encore donné
 //   - « @Complet / Demi » à la place du prix → deux prix pour ce seul plat (prix en 4e champ)
 // Les numéros des plats sont attribués automatiquement, dans l'ordre du fichier.
 
@@ -48,11 +47,11 @@ Crevettes sautées aux nouilles | crevettes, champignons chinois, nouilles, caro
 Salade langue de bœuf | laitue, tomate fraîche, oignon, amandes grillées, langue de bœuf | 6500
 
 ## Sandwichs
-Panini chicken avocat | | 4000
+Panini chicken avocat | poulet, avocat | 4000
 Panini caprese | tomates, mozzarella | 3000
 Panini Vénito | poulet, fromage, tomates | 4000
 Panini rôti de bœuf | rôti de bœuf, légumes, sauce maison | 4500
-Bol de frites | | 5000
+Bol de frites | sauce, viande hachée, saucisse, mozzarella, frites | 5000
 Crispy poulet | crispy, choux, crème d'ail, ketchup | 3500
 Steak sub | émincé de bœuf, oignon, champignon, mayonnaise | 3500
 Chicken sub | poulet, oignon, champignon, crème d'ail | 4000
@@ -62,7 +61,6 @@ Sandwich fajita | | 3500
 Sandwich aux crevettes | | 4000
 Sandwich au thon | | 2500
 
-// Noms et compositions : captures d'écran du menu noir et or (26/11), revus par le restaurant dans le document Word.
 ## Chawarmas | Cornichon au choix. Chawarmas au poulet : ketchup ou sauce cocktail au choix.
 Chawarma végétarien | laitue, tomate, oignon, frites, sauce cocktail | 2000
 Chawarma frites | choux, frites, piment, ketchup | 2000
@@ -82,12 +80,12 @@ Chawarma double kafta poulet | choux, frites, crème d'ail, piment, double kafta
 Chawarma kafta poulet + fromage | choux, frites, crème d'ail, piment, kafta poulet, mozzarella | 3000
 Double kafta poulet + fromage | choux, frites, crème d'ail, piment, double kafta poulet, mozzarella | 4000
 Chawarma poulet machine | | 3000
-Chawarma XXL | | 4000
-Arayes kafta | | 2500
+Chawarma XXL (King Food) | | 4000
+Arayes kafta viande | | 2500
 Arayes kafta au fromage | | 3500
 Chawarma suggestion du chef (King Food) | laitue, persil, oignon, tomate, frites, poulet, kafta viande, viande steak, sauce cocktail, vinaigrette, cornichon | 4000
 
-// Six burgers n'ont pas de composition : la capture d'écran reçue était coupée, et le restaurant ne l'a pas complétée.
+// Six burgers n'ont pas de composition : le restaurant ne l'a pas donnée.
 ## Burgers | @Sandwich / Assiette
 Burger végétarien | laitue, tomate, choux, frites, sauce cocktail, champignon, oignon | 2500 / 3500
 Hamburger viande | viande burger, choux, laitue, tomate, frites, sauce cocktail | 3500 / 4500
@@ -106,8 +104,8 @@ Crispy burger | | 3500 / 4000
 American burger BBQ | | 5000 / 6000
 Zinger burger | | 3500 / 4500
 
-// « Chef » devient « Milano » et « Fruits de mer » reçoit de la mozzarella (réponses du restaurant).
-// Pêcheur, Italienne et 4 Saisons : pizzas de l'ancien menu que le restaurant garde. Composition de l'ancien menu, prix à recevoir.
+// « Chef » devient « Milano » et « Fruits de mer » reçoit de la mozzarella (réponses du restaurant aux questions).
+// Pêcheur, Italienne et 4 Saisons : pizzas de l'ancien menu, gardées par le restaurant.
 ## Pizzas | @Petite / Grande
 Californienne | crème fraîche, mozzarella, jambon, champignon, olive | 8000 / 9000
 Crazy Bun's | sauce tomate, jambon, mozzarella, cheddar, jaune d'œuf, champignon | 8000 / 8500
@@ -141,9 +139,9 @@ DG | crème fraîche, poulet, crevette, thon, poivron, oignon, champignon, olive
 Reine | sauce tomate, mozzarella, jambon, champignon | 7500 / 8000
 Crevette | sauce tomate, crevette, olive noire, mozzarella | 7500 / 8000
 Du Roi | sauce tomate, piment, poulet, jambon, mozzarella | 8000 / 8500
-Pêcheur | fromages, tomate, thon, olive, crevette |
-Italienne | tomates, œuf, oignon, origan, basilic, poivron, fromage, tomates fraîches |
-4 Saisons | tomates, jambon, fromage, champignon, artichaut, olive |
+Pêcheur | fromage, tomate, thon, olive, crevette | 7500 / 8000
+Italienne | tomate, œuf, oignon, origan, basilic, poivron, fromage, tomates fraîches | 7000 / 7500
+4 Saisons | tomates, jambon, fromage, champignon, artichaut, olives | 7500 / 8000
 
 ## Nos pâtes
 Tagliatelles aux fruits de mer | tagliatelles, crevettes, poisson, champignon | 6000
@@ -152,30 +150,32 @@ Pennes aux fruits de mer | crevettes, calamar, crème fraîche, tomate, champign
 Farfalle King Food | brochette de bœuf aux fromages, sauce tomate, farfalle | 6000
 Spaghetti bolognaise | | 6500
 Spaghetti arrabiata | | 5500
-Spaghetti sautés au bœuf | légumes | 6000
+Spaghetti sautés au bœuf | légumes, viande, pâtes | 6000
 
 ## Fruits de mer
 Poisson strogonof à la crème | | 6000
 Filet de poisson grillé | | 6500
 Brochette de poisson grillée | carpe rouge ou dorade | 6500
 Filet de poisson sauce Marcelino | sauce provençale, champignon, ail | 6500
-Crevettes à l'indienne | | 6500
+Crevettes à l'indienne | crème, légumes, curry, crevettes | 6500
 Gambas à la crème | | 12000
 Brochette de gambas | | 12000
 
+// « Aria bulles » : nom repris tel quel du document, à faire confirmer.
 ## Menu enfants
 Nuggets de poulet | 7 nuggets, sauce cocktail, frites, 1 Coca | 4000
 Quart de poulet grillé + frites | | 4000
 Chawarma poulet sur planche | coupé en 4 | 3000
+Aria bulles | lait, maïzena, œuf, chapelure | 3000
 
 ## Viandes rouges
 Filet de bœuf sauce chasseur | | 6500
 Filet de bœuf grillé à l'ancienne | | 6500
 Escalope de bœuf panée | | 6500
-Langue de bœuf grillée sauce champignon | cordon bleu | 7000
+Langue de bœuf grillée sauce champignon | | 7000
 Émincé de langue sauce crème | | 7000
+Cordon bleu | viande, fromage, jambon, persil | 7000
 
-// Poulets : le document Word donne une ligne « complet » et une ligne « demi » par poulet, regroupées ici.
 ## Brochettes & grillades
 Brochette de viande | | 6000
 Brochette taouk poisson | | 6500
@@ -190,14 +190,14 @@ Poulet braisé à l'ail | | @Complet / Demi | 8500 / 5500
 Poulet chair braisé au charbon | | @Complet / Demi | 8500 / 5500
 Poulet bicyclette | | @Complet / Demi | 8500 / 5500
 
-// « Riz frit au poulet » : le document Word écrit « Riz _ frittes au poulet », à faire confirmer.
 ## Viandes blanches
 Escalope de poulet panée | | 6000
 Escalope de poulet aux fromages à la provençale | | 7000
-Fricassée de poulet aux légumes | poulet strogonof à la sauce tomate | 6000
-Riz frit au poulet | | 6000
+Fricassée de poulet aux légumes | poulet à la sauce tomate, champignon | 6000
+Riz frit au poulet | cubes de poulet, légumes, riz | 6000
 
-// Poulet strogonof : description donnée en réponse à la question 2 du document Word.
+// Poulet strogonof : description donnée en réponse à la question 2 du document. Le tableau du document dit encore
+// « poulet, champignon, sauce aux poivres verts » : à faire confirmer.
 ## Nouveautés du chef
 Filet de poisson forestière | filet de poisson, sauce crème, champignon | 6500
 Émincé de bœuf à l'ancienne | émincé de bœuf, sauce crème, moutarde à l'ancienne | 6500
@@ -206,10 +206,7 @@ Steak aux poivres verts | filet de bœuf, sauce aux poivres verts | 6500
 Steak aux poivres concassés | steak, poivre concassé | 6000
 Poulet strogonof | poulet en cubes, maïs doux, champignon, crème fraîche | 6500
 
-// Feuilles manuscrites du 29/11. Orthographe des noms : celle de l'ancien menu imprimé (kédjénou, égoussi, gboma…).
-// « peau » est écrit « peau de bœuf », comme sur l'ancien menu.
-// Poulet yassa, kédjénou pintade et kédjénou poisson : la feuille donne deux prix sans libellé ;
-// « Demi / Entier » reprend les libellés écrits pour le kédjénou poulet (5500 / 8500, les mêmes prix que le yassa). À confirmer.
+// Orthographe des noms : celle de l'ancien menu imprimé (kédjénou, égoussi, gboma…).
 ## Nos plats africains
 Mouton sauté aux légumes | | 6500
 Bomiwo au poulet | | 6500
@@ -222,7 +219,7 @@ Sauce égoussi | | 6000
 Sauce d'arachide | | 6000
 Sauce mouton aux fromages | | 6000
 Sauce aux poissons frais (500 g) | | 8000
-Friture de mouton | huile rouge | 7000
+Friture de mouton | huile rouge, crincrin à côté | 7000
 Œuf brouillé + igname bouillie | | 5000
 Ragoût d'igname au bœuf | | 6000
 Mangnignan do kamin | | 6000
@@ -242,7 +239,6 @@ Kédjénou pintade | | @Demi / Entier | 6500 / 9500
 Kédjénou poisson | | @Demi / Entier | 6000 / 9000
 Tchiep djen | | 5500
 
-// Liste de la feuille manuscrite ; prix donné par message : « portion tous les accompagnements : 2000 ».
 ## Nos accompagnements | Riz, couscous, spaghetti, pomme sautée, légumes sautés, pomme vapeur, purée de pomme, riz cantonnais, pâte noire, pâte blanche, akassa, aloco, frites, agbéli, attiéké.
 La portion | tous les accompagnements | 2000
 
@@ -299,7 +295,7 @@ Malgache | bissap, ananas, citron, sirop de menthe | 3500
 Chantaco | jus d'orange, citron, sirop de fraise, pamplemousse | 3000
 Smooth Bananas | ananas, banane, miel, lait, vanille | 3000
 Passion Aimant | passion, ananas, orange, miel | 3500
-Pina Hoolala | ananas, banane, lait, citron vert | 3500
+Pina colada | ananas, banane, lait, citron vert | 3500
 Citron vert | citron, gingembre, miel | 2500
 Milkshake banane | vanille, banane | 3000
 Healthy Drink | jus de carotte, jus d'ananas, jus d'orange, jus de gingembre | 4500
@@ -310,9 +306,10 @@ Healthy Apple Cérélac Smoothie | pomme, Cérélac, lait entier, miel ou carame
 Red Tropical Kiss | pastèque macérée au citron, sirop de bissap, jus de citron | 4500
 Cocktail de fruits | pastèque, pomme, ananas, mangue, papaye | 4500
 
+// « Jus mixte » est ici un jus à 2000 F ; la rubrique suivante porte le même nom.
 ## Jus nature
-Ananas | | 1500
-Orange | | 1500
+Ananas ou orange | | 1500
+Jus mixte | | 2000
 Pastèque | | 2000
 Banane | | 2500
 Gingembre | | 2500
@@ -337,15 +334,11 @@ Chocolat chaud | | 2000
 Citronnelle | | 1500
 
 ## Boissons
-Coca-Cola | | 1000
-Coca Light / Zéro | | 1500
+Boisson | Coca-Cola, Fanta, Sprite, Pepsi | 1000
+Coca ou Pepsi Light / Zéro | | 1500
 Youki | cocktail, pamplemousse | 1000
-Pepsi | | 1000
-Pepsi Light | | 1500
 Perrier | | 1500
 Bière sans alcool | | 1500
-Fanta | orange, citron | 1000
-Sprite | | 1000
 Malta | | 1000
 XXL | | 1000
 Extra | | 1000

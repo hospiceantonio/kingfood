@@ -1,6 +1,6 @@
 // Mesure la hauteur de chaque rubrique (et le cumul plat par plat) dans une colonne du menu,
 // pour répartir les rubriques entre les colonnes dans PLAN (composer.py).
-// Usage : python3 outils/composer.py --mesure && node outils/mesurer.js menu-a-completer.html
+// Usage : python3 outils/composer.py --mesure && node outils/mesurer.js menu.html
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {

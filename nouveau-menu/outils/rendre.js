@@ -1,5 +1,5 @@
-// Rend menu-a-completer.html en PDF A3 paysage, contrôle le remplissage de chaque colonne
-// et relève la position des cases à remplir (prix, réponses, cases à cocher) pour en faire des champs de saisie.
+// Rend menu.html en PDF A3 paysage et contrôle le remplissage de chaque colonne.
+// Relève aussi la position des cases vides (prix manquants) dans <champs.json> : la liste est vide quand tous les prix sont connus.
 // Usage : node outils/rendre.js <entrée.html> <sortie.pdf> <champs.json> [dossier-aperçus]
 const { chromium } = require('playwright');
 const fs = require('fs');
