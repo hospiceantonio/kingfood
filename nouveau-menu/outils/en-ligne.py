@@ -14,8 +14,9 @@ Un plat à plusieurs formats a un numéro par format :
     ses prix « 2500 / 3500 », dans le même ordre ;
   - pour une rubrique à deux colonnes (burgers, pizzas), la note de la catégorie donne cet ordre :
     « Numéros et prix dans l'ordre : sandwich / assiette. » ;
-  - pour un plat qui a ses propres formats (poulets, dakouin…), sa description le dit pour chaque
-    numéro : « n° 197 complet · n° 198 demi ».
+  - pour un plat qui a ses propres formats (poulets, dakouin…), sa description les donne dans le
+    même ordre : « complet / demi ». Les numéros n'y sont pas répétés : la recherche du site lit
+    aussi les descriptions, et « 98 » y trouverait « 198 ».
 
 Publier : menu.json doit arriver sur la branche main ; la publication GitHub Pages part toute seule."""
 import datetime
@@ -38,7 +39,7 @@ def carte(rubriques):
         for p in r["plats"]:
             description = [p["desc"]] if p["desc"] else []
             if p["formats"]:
-                description.append(" · ".join(f"n° {n} {f if f[0].isdigit() else f.lower()}" for n, f in zip(p["nums"], p["formats"])))
+                description.append(" / ".join(f if f[0].isdigit() else f.lower() for f in p["formats"]))
             article = {"numero": "-".join(str(n) for n in p["nums"]), "nom": p["nom"]}
             if description:
                 article["description"] = " · ".join(description)
