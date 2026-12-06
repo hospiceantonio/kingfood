@@ -198,9 +198,15 @@ Contenu, vérifié sur la version 5 et inchangé depuis :
 ## Menu en ligne
 
 Le menu en ligne (`menu.json`, ouvert par le code QR) a été mis à jour le 6 décembre 2026 avec
-le contenu de la version 5 : mêmes 284 plats, mêmes prix, numérotés de 1 à 284. Il n'a pas
-encore la numérotation par format de la version 6, et il mentionne encore Akpakpa : à
-republier avec la commande ci-dessous, après accord.
+le contenu de la version 6 : mêmes 284 plats, mêmes prix, mêmes 348 numéros que le menu
+imprimé.
+
+- Un plat à plusieurs formats y porte ses numéros sous la forme « 65-66 », et ses prix sous
+  la forme « 2500 F / 3500 F », dans le même ordre. La note de la rubrique (burgers, pizzas)
+  ou la description du plat (« complet / demi ») donne cet ordre.
+- La recherche trouve le plat par l'un ou l'autre de ses numéros.
+- Le pied de page, la description de la page et l'outil d'import ne mentionnent plus
+  Akpakpa. L'affiche du code QR (`qr/qr-affiche-a4.pdf`) non plus.
 
 ```
 python3 outils/en-ligne.py --date 2026-12-06    # écrit ../menu.json
