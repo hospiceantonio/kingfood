@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compose le nouveau menu KING FOOD en HTML (A3 paysage, 4 colonnes par page),
 dans la présentation de l'ancien menu imprimé : cartouches jaunes, plats numérotés,
-descriptions en rouge, points de conduite jusqu'au prix.
+descriptions en rouge, points de conduite jusqu'au prix. Un plat à plusieurs formats (sandwich et
+assiette, petite et grande, complet et demi…) a un numéro par format, en pastille sous chaque prix.
 
     python3 outils/composer.py            → menu.html (le menu, 4 pages)
     python3 outils/composer.py --mesure   → une rubrique par colonne, pour mesurer.js
@@ -19,7 +20,7 @@ import unicodedata
 ICI = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ICI / "nouveau-menu.txt"
 SORTIE = ICI / "menu.html"
-MENTION = "KING FOOD · Nouveau menu · Version 5 · 6 décembre 2026 · Épreuve à valider avant impression"
+MENTION = "KING FOOD · Nouveau menu · Version 6 · 6 décembre 2026 · Épreuve à valider avant impression"
 
 # Répartition : 4 colonnes par page. ("section", titre) place une rubrique entière ;
 # ("section", titre, début, fin) n'en place qu'une tranche de plats (la suite porte « (suite) »).
@@ -30,20 +31,20 @@ PLAN = [
     [("section", "Nos entrées froides", 5, None), ("section", "Entrées chaudes")],
     [("section", "Sandwichs"), ("section", "Chawarmas", 0, 7)],
     [("section", "Chawarmas", 7, None), ("deco", "frites", "a")],
-    # page 2 — burgers, pizzas, pâtes, fruits de mer, menu enfants
+    # page 2 — burgers, pizzas, pâtes, fruits de mer
     [("section", "Burgers"), ("deco", "burger", "b")],
-    [("section", "Pizzas", 0, 17)],
-    [("section", "Pizzas", 17, None)],
-    [("section", "Nos pâtes"), ("section", "Fruits de mer"), ("section", "Menu enfants")],
-    # page 3 — viandes, plats africains, accompagnements, desserts
-    [("section", "Viandes rouges"), ("section", "Brochettes & grillades"), ("deco", "brochette", "c")],
-    [("section", "Viandes blanches"), ("section", "Nouveautés du chef"), ("section", "Nos plats africains", 0, 10)],
-    [("section", "Nos plats africains", 10, None), ("section", "Nos accompagnements")],
-    [("section", "Crêpes"), ("section", "Gaufres"), ("section", "Gâteaux"), ("section", "Glaces"), ("deco", "gateau", "b")],
-    # page 4 — cocktails, jus, boissons chaudes, boissons, chicha
-    [("section", "Cocktails", 0, 19)],
-    [("section", "Cocktails", 19, None), ("deco", "verre", "c")],
-    [("section", "Jus nature"), ("section", "Jus mixte"), ("section", "Boissons chaudes"), ("deco", "tasse", "a")],
+    [("section", "Pizzas", 0, 16)],
+    [("section", "Pizzas", 16, 31)],
+    [("section", "Pizzas", 31, None), ("section", "Nos pâtes"), ("section", "Fruits de mer")],
+    # page 3 — menu enfants, viandes, plats africains, accompagnements, crêpes
+    [("section", "Menu enfants"), ("section", "Viandes rouges"), ("section", "Brochettes & grillades", 0, 8)],
+    [("section", "Brochettes & grillades", 8, None), ("section", "Viandes blanches"), ("section", "Nouveautés du chef")],
+    [("section", "Nos plats africains", 0, 24)],
+    [("section", "Nos plats africains", 24, None), ("section", "Nos accompagnements"), ("section", "Crêpes"), ("deco", "gateau", "b")],
+    # page 4 — desserts, cocktails, jus, boissons chaudes, boissons, chicha
+    [("section", "Gaufres"), ("section", "Gâteaux"), ("section", "Glaces"), ("section", "Cocktails", 0, 7)],
+    [("section", "Cocktails", 7, 27)],
+    [("section", "Cocktails", 27, None), ("section", "Jus nature"), ("section", "Jus mixte"), ("section", "Boissons chaudes")],
     [("section", "Boissons"), ("section", "Chicha"), ("deco", "bouteille", "b")],
 ]
 
@@ -110,7 +111,8 @@ def slug(texte):
 
 
 def lire(source):
-    """nouveau-menu.txt → liste de rubriques ; les plats sont numérotés dans l'ordre du fichier."""
+    """nouveau-menu.txt → liste de rubriques. Les numéros se suivent dans l'ordre du fichier : un par plat,
+    et un par format quand le plat en a plusieurs (sandwich et assiette, petite et grande, complet et demi…)."""
     rubriques, numero, cles = [], 0, set()
     for n, brut in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
         ligne = brut.strip()
@@ -129,14 +131,18 @@ def lire(source):
         if not rubriques or not champs[0]:
             raise SystemExit(f"nouveau-menu.txt, ligne {n} : plat sans rubrique ou sans nom")
         champs += [""] * (4 - len(champs))
-        numero += 1
         r = rubriques[-1]
         # « cle » identifie le plat indépendamment de son numéro : elle nomme les champs du PDF
-        plat = {"num": numero, "nom": champs[0], "desc": champs[1], "formats": [], "prix": champs[2],
+        plat = {"nom": champs[0], "desc": champs[1], "formats": [], "prix": champs[2],
                 "cle": f'{slug(r["titre"])}__{slug(champs[0])}'}
         if champs[2].startswith("@"):
             plat["formats"] = [f.strip() for f in champs[2][1:].split("/")]
             plat["prix"] = champs[3]
+        # « nums » : un numéro par format, dans l'ordre des formats ; « num » est le premier
+        nb = len(r["formats"] or plat["formats"]) or 1
+        plat["nums"] = list(range(numero + 1, numero + nb + 1))
+        plat["num"] = plat["nums"][0]
+        numero += nb
         if plat["cle"] in cles:
             raise SystemExit(f"nouveau-menu.txt, ligne {n} : « {champs[0]} » figure deux fois dans « {r['titre']} »")
         cles.add(plat["cle"])
@@ -160,25 +166,35 @@ def prix_par_format(plat, formats):
     return prix + [""] * (len(formats) - len(prix))
 
 
+def code(numero):
+    """Le numéro d'un format, en pastille sous son prix."""
+    return f'<span class="code">n°&nbsp;{numero}</span>'
+
+
 def rendu_plat(p, formats_rubrique=()):
+    """Un plat. Avec un seul prix : « 12 - Nom ..... prix ». Avec plusieurs formats, le nom ne porte pas de numéro :
+    chaque format a le sien, en pastille sous son prix."""
     e = html.escape
-    nom = f'<span class="nom"><span class="num">{p["num"]}&nbsp;-</span> {e(p["nom"])}</span>'
     if formats_rubrique:                      # deux colonnes de prix, alignées sous les en-têtes de la rubrique
         prix = prix_par_format(p, formats_rubrique)
         cellules = "".join(f'<span class="cellule">{case_prix(p, f, prix[i])}</span>' for i, f in enumerate(formats_rubrique))
-        corps = f'<div class="ligne">{nom}<span class="suite double"><span class="points"></span>{cellules}</span></div>'
+        codes = "".join(f'<span class="cellule">{code(n)}</span>' for n in p["nums"])
+        # la rangée de pastilles est flottante : la description commence à sa gauche, sans perdre de ligne
+        corps = (f'<div class="ligne"><span class="nom">{e(p["nom"])}</span><span class="suite double"><span class="points"></span>{cellules}</span></div>'
+                 f'<div class="codes">{codes}</div>')
     elif p["formats"]:                        # deux prix pour ce seul plat, sur une ligne à part
         prix = prix_par_format(p, p["formats"])
         formats = "".join(
-            f'<span class="fmt"><span class="fmt-nom{" poids" if f[:1].isdigit() else ""}">{e(f)}</span><span class="points"></span>'
-            f'{case_prix(p, f, prix[i])}</span>'
+            f'<span class="fmt"><span class="fmt-ligne"><span class="fmt-nom{" poids" if f[:1].isdigit() else ""}">{e(f)}</span>'
+            f'<span class="points"></span>{case_prix(p, f, prix[i])}</span>{code(p["nums"][i])}</span>'
             for i, f in enumerate(p["formats"]))
-        corps = f'<div class="ligne">{nom}</div><div class="formats">{formats}</div>'
+        corps = f'<div class="ligne"><span class="nom">{e(p["nom"])}</span></div><div class="formats">{formats}</div>'
     else:
+        nom = f'<span class="nom"><span class="num">{p["num"]}&nbsp;-</span> {e(p["nom"])}</span>'
         corps = f'<div class="ligne">{nom}<span class="suite"><span class="points"></span>{case_prix(p, None, p["prix"])}</span></div>'
     if p["desc"]:
         corps += f'<div class="desc">({e(p["desc"])})</div>'
-    return f'<div class="plat">{corps}</div>'
+    return f'<div class="plat{" multi" if len(p["nums"]) > 1 else ""}">{corps}</div>'
 
 
 def rendu_section(r, debut=0, fin=None):
@@ -250,7 +266,7 @@ body{font-family:'KF Texte',Arial,sans-serif;color:var(--noir);-webkit-print-col
 .pastille .gribouillis{position:absolute;inset:-2.2mm;width:auto;height:auto}
 
 /* Plats : « 12 - Nom ........ prix F », description en rouge entre parenthèses */
-.plat{padding:.58mm 0;break-inside:avoid}
+.plat{display:flow-root;padding:.58mm 0;break-inside:avoid}
 .ligne{display:flex;flex-wrap:wrap;align-items:flex-end;font-size:var(--plat);font-weight:700;line-height:1.22}
 .nom{flex:0 1 auto;min-width:0;max-width:100%}
 .num{white-space:nowrap}
@@ -261,11 +277,19 @@ body{font-family:'KF Texte',Arial,sans-serif;color:var(--noir);-webkit-print-col
 .prix{flex:0 0 auto;white-space:nowrap;font-weight:700;display:inline-flex;align-items:flex-end}
 .blanc{display:inline-block;width:13.5mm;height:5.4mm;margin-right:1mm;border-bottom:.25mm solid #9a9a9a}
 .desc{margin:.15mm 0 0 8.5mm;font-size:var(--desc);line-height:1.2;color:var(--rouge);font-weight:400}
-.formats{display:flex;gap:4mm;margin:.6mm 0 .4mm 7mm;font-size:calc(var(--plat) - 1.2pt);font-weight:700}
-.fmt{flex:1;display:flex;align-items:flex-end;min-width:0}
+.formats{display:flex;gap:3mm;margin:.6mm 0 .4mm 6mm;font-size:calc(var(--plat) - 1.2pt);font-weight:700}
+.fmt{flex:1;display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.fmt-ligne{display:flex;align-items:flex-end;width:100%}
+.fmt .code{margin-top:.5mm}
 .fmt-nom{font-family:'KF Script',cursive;font-weight:400;font-size:18pt;line-height:.9;transform:translateY(.7mm)}
 .fmt-nom.poids{font-family:inherit;font-weight:700;font-size:inherit;line-height:inherit;transform:none}   /* « 300 g » : un poids se lit mieux en chiffres droits */
 .fmt .points{flex-basis:3mm;min-width:3mm}
+
+/* Un plat à plusieurs formats : chaque format a son numéro, en pastille jaune sous son prix */
+.code{display:inline-block;padding:.5mm 1.7mm .45mm;border-radius:99mm;background:var(--jaune);color:var(--noir);
+  font-size:7.8pt;font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.codes{float:right;display:flex;margin:.35mm 0 .15mm 2mm}
+.multi .desc{margin-left:3mm}
 .fmt .blanc{width:11.5mm}
 
 /* Note sous le titre d'une rubrique */
@@ -280,6 +304,8 @@ body{font-family:'KF Texte',Arial,sans-serif;color:var(--noir);-webkit-print-col
 .cellule{flex:0 0 var(--cell);display:inline-flex;justify-content:flex-end;align-items:flex-end}
 .cellule + .cellule{margin-left:var(--ecart)}
 .cellule .blanc{width:11.6mm}
+.codes .cellule{justify-content:flex-end}
+.codes .cellule:first-child{flex-basis:auto}      /* pas plus large que sa pastille : la description garde la place à sa gauche */
 
 /* En-tête de la première colonne */
 .tete{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7mm 0 6.5mm}
@@ -379,13 +405,14 @@ def composer(mesure=False):
                     blocs.append(rendu_section(r, *tranche(b, r)))
             cols.append(f'<div class="col">{"".join(blocs)}</div>')
         pages.append(enveloppe("".join(cols), p + 1))
-    doc = ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<title>KING FOOD — nouveau menu (version 5)</title>\n'
+    doc = ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<title>KING FOOD — nouveau menu (version 6)</title>\n'
            '<link rel="stylesheet" href="polices-menu.css">\n<style>' + CSS + '</style>\n</head>\n<body>\n'
            + "\n".join(pages) + '\n<script>' + SCRIPT + '</script>\n</body>\n</html>\n')
     SORTIE.write_text(doc, encoding="utf-8")
     nb = sum(len(r["plats"]) for r in liste)
     cases = [x for r in liste for p in r["plats"] for x in prix_par_format(p, r["formats"] or p["formats"] or [None])]
-    print(f"{SORTIE.name} : {len(liste)} rubriques, {nb} plats, {nb_menu} pages · "
+    numeros = sum(len(p["nums"]) for r in liste for p in r["plats"])
+    print(f"{SORTIE.name} : {len(liste)} rubriques, {nb} plats, {numeros} numéros, {nb_menu} pages · "
           f"{sum(1 for x in cases if x)} prix imprimés, {sum(1 for x in cases if not x)} à recevoir")
 
 

@@ -1,4 +1,4 @@
-# Nouveau menu KING FOOD (version 5)
+# Nouveau menu KING FOOD (version 6)
 
 Le nouveau menu du restaurant, dans la présentation de l'ancien menu imprimé : cartouches
 jaunes, plats numérotés, descriptions en rouge. Deux mises en page du même contenu :
@@ -9,6 +9,32 @@ jaunes, plats numérotés, descriptions en rouge. Deux mises en page du même co
 
 État au 6 décembre 2026 : 26 rubriques, 284 plats, 348 prix, tous inscrits. Il ne reste
 aucune case vide.
+
+## Numéros
+
+Chaque prix a son numéro : 348 numéros pour 284 plats.
+
+- Un plat à un seul prix porte son numéro devant son nom : « 12 - Nom ..... prix ».
+- Un plat vendu en plusieurs formats a **un numéro par format**, en pastille jaune sous
+  chaque prix ; son nom ne porte alors pas de numéro. 64 plats sont dans ce cas :
+  - les 16 burgers (sandwich, assiette) ;
+  - les 35 pizzas (petite, grande) ;
+  - les 6 poulets des grillades (complet, demi) ;
+  - Dakouin et Monyo aux poissons (300 g, 500 g) ;
+  - Poulet yassa et les trois kédjénous (demi, entier) ;
+  - Salade de fruits (grande, petite).
+- Les numéros se suivent dans l'ordre de lecture, et dans l'ordre des formats pour un même
+  plat : Burger végétarien, 65 en sandwich et 66 en assiette.
+
+Les plats que le restaurant a déjà inscrits sur deux lignes (part de gâteau petite ou grande,
+boule de glace en bol ou en cornet, yaourt, eau…) avaient déjà un numéro par ligne.
+
+## Adresse
+
+Le menu ne mentionne plus que le restaurant d'Aïbatin (carrefour BOA) et ses deux numéros de
+téléphone. L'adresse d'Akpakpa et ses numéros ont été retirés de la couverture, du message
+aux clients et du dos, à la demande du restaurant. `ADRESSES`, en tête de `outils/livre.py`,
+accepte une ou plusieurs adresses : la couverture et le dos s'adaptent.
 
 ## Source
 
@@ -35,11 +61,11 @@ Retouches faites en le reprenant :
 | Fichier | Rôle |
 |---|---|
 | `KING-FOOD-menu-livret-A4.pdf` | **Le menu livre**, 12 pages A4 portrait, dans l'ordre de lecture. |
-| `KING-FOOD-nouveau-menu-v5.pdf` | Le menu en 4 pages A3, avec la mention « épreuve à valider avant impression » en pied de page. |
+| `KING-FOOD-nouveau-menu-v6.pdf` | Le menu en 4 pages A3, avec la mention « épreuve à valider avant impression » en pied de page. |
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou un prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`, la mention de pied de page dans `MENTION`. |
 | `outils/livre.py` | Compose le livret A4 : couverture, sommaire, menu sur deux colonnes par page (son propre `PLAN`), dos. Reprend la lecture et la mise en forme des plats de `composer.py`. Les coordonnées du restaurant et le message aux clients sont en tête du fichier. |
-| `outils/en-ligne.py` | Écrit `menu.json` (à la racine du dépôt), le menu en ligne ouvert par le code QR, à partir de `nouveau-menu.txt` : une catégorie par rubrique, un article par plat, avec le même numéro que sur le menu imprimé. |
+| `outils/en-ligne.py` | Écrit `menu.json` (à la racine du dépôt), le menu en ligne ouvert par le code QR, à partir de `nouveau-menu.txt` : une catégorie par rubrique, un article par plat, avec les mêmes numéros que sur le menu imprimé (« 65-66 » pour un plat à deux formats). |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
@@ -50,8 +76,8 @@ Retouches faites en le reprenant :
 
 | Page | Contenu |
 |---|---|
-| 1 | Couverture : logo, nom, devise, « Le menu », les deux adresses et leurs téléphones, horaires, livraison, réseaux. |
-| 2 | Sommaire : les 26 rubriques par familles, avec leur page ; rappel des prix en francs CFA et de la commande par numéro. |
+| 1 | Couverture : logo, nom, devise, « Le menu », l'adresse et ses téléphones, horaires, livraison, réseaux. |
+| 2 | Sommaire : les 26 rubriques par familles, avec leur page ; rappel des prix en francs CFA, de la commande par numéro et du numéro par format. |
 | 3 à 11 | Le menu, deux colonnes par page : mêmes plats, mêmes numéros et mêmes prix que la version A3. |
 | 12 | Dos : « Un mot pour vous », un message aux clients ; en pied, le code QR du menu en ligne et les coordonnées. |
 
@@ -80,15 +106,15 @@ résolution de la presse ou la taille du tirage. Les polices sont incorporées a
 - Les couleurs sont en RVB. L'imprimeur fait la conversion en CMJN avec le profil de sa
   machine ; s'il exige un fichier CMJN ou PDF/X, le convertir avec le profil qu'il indique.
 
-À faire confirmer : le message aux clients (une proposition) et l'attribution des numéros
-de téléphone à chaque adresse (reprise du courrier à en-tête). Le code QR du dos conduit au
-menu en ligne, mis à jour avec le même contenu.
+À faire confirmer : le message aux clients (une proposition) et les deux numéros de téléphone
+gardés pour Aïbatin (attribution reprise du courrier à en-tête). Le code QR du dos conduit au
+menu en ligne.
 
 ## Régénérer le PDF A3
 
 ```
 python3 outils/composer.py     # Playwright (Chromium) doit être installé pour l'étape suivante
-node outils/rendre.js menu.html KING-FOOD-nouveau-menu-v5.pdf champs.json apercus
+node outils/rendre.js menu.html KING-FOOD-nouveau-menu-v6.pdf champs.json apercus
 ```
 
 `composer.py` annonce le nombre de plats et de prix. `rendre.js` écrit aussi une image de
@@ -117,10 +143,20 @@ Chawarma poulet | choux, frites, crème d'ail | 2500
 Dakouin | | @300 g / 500 g | 6000 / 8500       ← deux prix pour ce seul plat
 ```
 
-Les plats sont numérotés automatiquement dans l'ordre du fichier. Un prix laissé vide
-donnerait une case vide dans le PDF.
+Les numéros sont attribués automatiquement dans l'ordre du fichier : un par plat, et un par
+format pour un plat qui en a plusieurs. Ajouter ou retirer un plat décale donc les numéros
+suivants. Un prix laissé vide donnerait une case vide dans le PDF.
 
-## Vérifications faites sur la version 5
+## Vérifications faites sur la version 6
+
+- Numéros : les pages composées, relues plat par plat, donnent pour chacun des 284 plats le
+  nom, la description, les formats, les prix et les numéros attendus d'après
+  `nouveau-menu.txt`, relu séparément. Les 348 numéros vont de 1 à 348, sans trou ni doublon.
+- Chacune des 128 pastilles est sous son prix : même bord droit, 0,5 mm en dessous.
+- Dans les deux PDF : 128 pastilles et 220 numéros de plat, soit 348 ; aucune mention
+  d'Akpakpa, de son adresse ni de ses deux numéros de téléphone ; aucune image en pixels.
+
+Contenu, vérifié sur la version 5 et inchangé depuis :
 
 - Les 348 cellules de prix du document Word, lues directement dans ses tableaux, sont
   identiques aux 348 prix de `nouveau-menu.txt` (même liste, somme 1 798 200).
@@ -156,11 +192,15 @@ donnerait une case vide dans le PDF.
   confirmer et une version Word. Le restaurant a préféré corriger son propre document.
 - Version 5 (6 décembre) : d'après le document Word corrigé. Les outils des documents à
   remplir (`questions.py`, `champs.py`, `word.py`, `word.js`) sont dans l'historique du dépôt.
+- Version 6 (6 décembre) : un numéro par format, et retrait de l'adresse d'Akpakpa. Même
+  contenu que la version 5 ; les numéros changent à partir des burgers.
 
 ## Menu en ligne
 
 Le menu en ligne (`menu.json`, ouvert par le code QR) a été mis à jour le 6 décembre 2026 avec
-le contenu de la version 5 : mêmes 284 plats, mêmes numéros, mêmes prix.
+le contenu de la version 5 : mêmes 284 plats, mêmes prix, numérotés de 1 à 284. Il n'a pas
+encore la numérotation par format de la version 6, et il mentionne encore Akpakpa : à
+republier avec la commande ci-dessous, après accord.
 
 ```
 python3 outils/en-ligne.py --date 2026-12-06    # écrit ../menu.json

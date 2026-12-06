@@ -4,7 +4,7 @@
     python3 outils/livre.py            → livre.html (12 pages A4)
     python3 outils/livre.py --mesure   → une rubrique par colonne, pour mesurer.js
 
-Page 1 : la couverture (nom, logo, adresses, téléphones). Page 2 : le sommaire.
+Page 1 : la couverture (nom, logo, adresse, téléphones). Page 2 : le sommaire.
 Pages 3 à 11 : le menu, deux colonnes par page. Page 12 : le dos, avec un message aux clients.
 
 Le contenu vient de nouveau-menu.txt, lu et mis en forme par composer.py (mêmes plats, mêmes
@@ -19,9 +19,9 @@ import composer as C
 SORTIE = C.ICI / "livre.html"
 e = html.escape
 
-# Coordonnées du restaurant (ancien menu imprimé et courrier à en-tête)
+# Coordonnées du restaurant (ancien menu imprimé et courrier à en-tête) : une ligne par adresse.
+# La mise en page s'adapte au nombre d'adresses.
 ADRESSES = [
-    ("Akpakpa", "Rond-point Ciné Concorde", ["+229 01 59 88 99 88", "+229 01 40 95 95 19"]),
     ("Aïbatin", "Carrefour BOA", ["+229 01 96 96 96 93", "+229 01 51 54 54 15"]),
 ]
 VILLE = "Cotonou · Bénin"
@@ -34,7 +34,7 @@ DEVISE = "Vous êtes entre de bonnes mains"
 MESSAGE = [
     "Merci d'avoir choisi KING FOOD.",
     "Depuis une dizaine d'années, nous cuisinons pour vous les saveurs du Bénin et celles d'ailleurs : plats africains, grillades, "
-    "pizzas, chawarmas, burgers… Notre équipe met tout son cœur à vous servir, à Akpakpa comme à Aïbatin.",
+    "pizzas, chawarmas, burgers… Notre équipe met tout son cœur à vous servir.",
     "Votre avis nous aide à faire mieux. Une remarque, une envie, une allergie à signaler ? Parlez-en à notre équipe : "
     "nous sommes là pour vous.",
     "Envie de KING FOOD à la maison ou au bureau ? Nous livrons : appelez-nous.",
@@ -60,9 +60,9 @@ PLAN = [
     [("section", "Menu enfants"), ("section", "Viandes rouges"), ("deco", "steak", "a")],
     # page 8
     [("section", "Brochettes & grillades"), ("section", "Viandes blanches"), ("deco", "brochette", "b")],
-    [("section", "Nouveautés du chef"), ("section", "Nos plats africains", 0, 12)],
+    [("section", "Nouveautés du chef"), ("section", "Nos plats africains", 0, 13)],
     # page 9
-    [("section", "Nos plats africains", 12, None), ("section", "Nos accompagnements")],
+    [("section", "Nos plats africains", 13, None), ("section", "Nos accompagnements")],
     [("section", "Crêpes"), ("section", "Gaufres"), ("section", "Gâteaux"), ("section", "Glaces"), ("deco", "gateau", "c")],
     # page 10
     [("section", "Cocktails", 0, 19)],
@@ -121,12 +121,16 @@ CSS = """
 .couv-blanc{position:relative;flex:0 0 auto;margin-top:-.3mm;padding-top:.3mm;background:#fff}
 .couv-bas{padding:7mm 9mm 0;text-align:center}
 .couv-ville{font-family:'KF Marque',sans-serif;font-weight:800;font-size:11pt;letter-spacing:.32em;text-transform:uppercase;color:var(--rouge);padding-left:.32em}
-.couv-adresses{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm}
+.couv-adresses{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:5mm}
 .couv-adresse{padding:0 5mm}
 .couv-adresse + .couv-adresse{border-left:.5mm solid var(--jaune)}
 .couv-adresse h3{margin:0;font-family:'KF Marque',sans-serif;font-weight:800;font-size:17pt;letter-spacing:.05em;text-transform:uppercase}
 .couv-adresse p{margin:1.2mm 0 0;font-size:12.5pt;line-height:1.3}
 .couv-adresse .tel{margin-top:2.6mm;font-weight:700;font-size:13pt;line-height:1.4}
+.couv-adresses.seule .couv-adresse h3{font-size:20pt}
+.couv-adresses.seule .couv-adresse p{font-size:13.5pt}
+.couv-adresses.seule .couv-adresse .tel{font-size:15pt;margin-top:3.2mm}
+.couv-adresses.seule .tel span + span::before{content:"·";margin:0 3.2mm;color:var(--rouge)}
 .couv-pied{padding:6mm 8mm 6.5mm;text-align:center;font-size:10.6pt;line-height:1.5;color:#333}
 .couv-pied b{color:var(--noir)}
 .couv-pied .pastilles{display:flex;justify-content:center;gap:4mm;margin-bottom:3mm}
@@ -162,7 +166,7 @@ CSS = """
 .dos-qr{flex:0 0 34mm;width:34mm;height:34mm;padding:1.6mm;background:#fff;border-radius:1.5mm}
 .dos-qr img{display:block;width:100%;height:100%}
 .dos-contact{flex:1 1 auto;font-size:10.6pt;line-height:1.45}
-.dos-adresses{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:2.2mm 0 1.8mm}
+.dos-adresses{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0 6mm;margin:2.2mm 0 1.8mm}
 .dos-adresses div{white-space:nowrap}
 .dos-contact .accroche{font-family:'KF Titre',sans-serif;font-weight:700;font-size:27pt;line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--jaune);margin-bottom:2mm}
 .dos-contact b{color:var(--jaune);font-weight:700}
@@ -178,15 +182,17 @@ def page_de(plan, titre):
 
 
 def couverture():
+    seule = len(ADRESSES) == 1                 # une seule adresse : centrée, ses téléphones sur une ligne
     adresses = "".join(
-        f'<div class="couv-adresse"><h3>{e(quartier)}</h3><p>{e(lieu)}</p><p class="tel">' + "<br>".join(e(t) for t in tels) + '</p></div>'
+        f'<div class="couv-adresse"><h3>{e(quartier)}</h3><p>{e(lieu)}</p><p class="tel">'
+        + ("" if seule else "<br>").join(f"<span>{e(t)}</span>" for t in tels) + '</p></div>'
         for quartier, lieu, tels in ADRESSES)
     return (f'<div class="page recto couverture"><div class="couv">'
             f'<div class="couv-haut">{arcs_couv("a")}{arcs_couv("b")}{C.semis("couv-pois a", "#FDC40F", rayon=3.7, pas=20, rond=False)}{C.semis("couv-pois b", "#FDC40F", rayon=3.7, pas=20, rond=False)}'
             f'<div class="couv-kicker">Restaurant</div><img src="logo-kingfood.svg" alt="">'
             f'<div class="couv-nom">King Food</div><div class="couv-devise">{e(DEVISE)}</div></div>'
             f'<div class="couv-bandeau"><i></i><span>Le menu</span><i></i></div>'
-            f'<div class="couv-blanc"><div class="couv-bas"><div class="couv-ville">{e(VILLE)}</div><div class="couv-adresses">{adresses}</div></div>'
+            f'<div class="couv-blanc"><div class="couv-bas"><div class="couv-ville">{e(VILLE)}</div><div class="couv-adresses{" seule" if seule else ""}">{adresses}</div></div>'
             f'<div class="couv-pied"><div class="pastilles"><span>{e(HORAIRES)}</span><span>{e(LIVRAISON)}</span></div>'
             f'{e(RESEAUX)}</div></div></div></div>')
 
@@ -202,16 +208,19 @@ def sommaire(plan, rubriques):
     gauche = "".join(famille(*f) for f in FAMILLES[:SOMMAIRE_GAUCHE])
     droite = "".join(famille(*f) for f in FAMILLES[SOMMAIRE_GAUCHE:])
     familles = f'<div class="som-col">{gauche}</div><div class="som-col">{droite}{C.rendu_deco("toque", "a")}</div>'
-    nb = sum(len(r["plats"]) for r in rubriques.values())
-    pied = (f'<div class="som-pied"><img src="logo-kingfood.svg" alt=""><div><b>Les prix sont en francs CFA.</b> Les plats sont numérotés '
-            f'de 1 à {nb}&nbsp;: pour commander, donnez simplement le numéro.<br>{e(HORAIRES)} · {e(LIVRAISON)}.</div></div>')
+    dernier = max(n for r in rubriques.values() for p in r["plats"] for n in p["nums"])
+    pied = (f'<div class="som-pied"><img src="logo-kingfood.svg" alt=""><div><b>Les prix sont en francs CFA.</b> Les numéros vont '
+            f'de 1 à {dernier}&nbsp;: pour commander, donnez simplement le numéro. Quand un plat existe en deux formats '
+            f'(sandwich ou assiette, petite ou grande, complet ou demi…), chaque format a son numéro, inscrit sous son prix.'
+            f'<br>{e(HORAIRES)} · {e(LIVRAISON)}.</div></div>')
     return (f'<div class="sommaire"><h2 class="titre"><span>Sommaire</span></h2><div class="som-corps">{familles}</div>{pied}</div>')
 
 
 def dos():
     paragraphes = "".join(('<p class="fort">' if i == 0 else '<p>') + e(t) + '</p>' for i, t in enumerate(MESSAGE))
+    entre = " · " if len(ADRESSES) == 1 else "<br>"       # une seule adresse : ses téléphones sur une ligne
     contacts = '<div class="dos-adresses">' + "".join(
-        f'<div><b>{e(quartier)}</b> · {e(lieu)}<br>' + "<br>".join(e(t) for t in tels) + '</div>' for quartier, lieu, tels in ADRESSES) + '</div>'
+        f'<div><b>{e(quartier)}</b> · {e(lieu)}<br>' + entre.join(e(t) for t in tels) + '</div>' for quartier, lieu, tels in ADRESSES) + '</div>'
     return (f'<div class="dos"><h2 class="titre"><span>Un mot pour vous</span></h2>'
             f'<div class="dos-corps"><img src="logo-kingfood.svg" alt=""><div class="dos-salut">Chers clients,</div>{paragraphes}'
             f'<div class="dos-fin">À très bientôt&nbsp;!</div><div class="dos-signature">L\'équipe King Food</div>'
@@ -256,7 +265,8 @@ def composer_livre(mesure=False):
            + "\n".join(pages) + '\n<script>' + C.SCRIPT + '</script>\n</body>\n</html>\n')
     SORTIE.write_text(doc, encoding="utf-8")
     nb = sum(len(r["plats"]) for r in liste)
-    print(f"{SORTIE.name} : {len(pages)} pages A4 · {len(liste)} rubriques, {nb} plats sur {nb_menu} pages de menu")
+    numeros = sum(len(p["nums"]) for r in liste for p in r["plats"])
+    print(f"{SORTIE.name} : {len(pages)} pages A4 · {len(liste)} rubriques, {nb} plats, {numeros} numéros sur {nb_menu} pages de menu")
     if not mesure and len(pages) % 4:
         print(f"attention : {len(pages)} pages, ce n'est pas un multiple de 4 (livret agrafé impossible, spirale possible)")
 
