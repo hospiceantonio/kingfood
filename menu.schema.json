@@ -56,7 +56,7 @@
         },
         "telephones": {
           "type": "string",
-          "description": "Tous les numéros affichés en pied de page, texte libre (ex. « Fidjrossè : … — Akpakpa : … »). « telephone » reste le numéro du bouton Appeler."
+          "description": "Tous les numéros affichés en pied de page, texte libre (ex. « +229 … · +229 … »). « telephone » reste le numéro du bouton Appeler."
         },
         "reseaux": {
           "type": "string",
