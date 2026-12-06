@@ -39,6 +39,7 @@ Retouches faites en le reprenant :
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou un prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`, la mention de pied de page dans `MENTION`. |
 | `outils/livre.py` | Compose le livret A4 : couverture, sommaire, menu sur deux colonnes par page (son propre `PLAN`), dos. Reprend la lecture et la mise en forme des plats de `composer.py`. Les coordonnées du restaurant et le message aux clients sont en tête du fichier. |
+| `outils/en-ligne.py` | Écrit `menu.json` (à la racine du dépôt), le menu en ligne ouvert par le code QR, à partir de `nouveau-menu.txt` : une catégorie par rubrique, un article par plat, avec le même numéro que sur le menu imprimé. |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
@@ -63,9 +64,9 @@ node outils/rendre.js livre.html KING-FOOD-menu-livret-A4.pdf champs.json apercu
 python3 outils/livre.py --mesure && node outils/mesurer.js livre.html   # pour répartir les colonnes
 ```
 
-À faire confirmer : le message aux clients (une proposition), l'attribution des numéros de
-téléphone à chaque adresse (reprise du courrier à en-tête), et la mise à jour du menu en
-ligne avant l'impression, puisque le code QR du dos y conduit.
+À faire confirmer : le message aux clients (une proposition) et l'attribution des numéros
+de téléphone à chaque adresse (reprise du courrier à en-tête). Le code QR du dos conduit au
+menu en ligne, mis à jour avec le même contenu.
 
 ## Régénérer le PDF A3
 
@@ -140,6 +141,14 @@ donnerait une case vide dans le PDF.
 - Version 5 (6 décembre) : d'après le document Word corrigé. Les outils des documents à
   remplir (`questions.py`, `champs.py`, `word.py`, `word.js`) sont dans l'historique du dépôt.
 
-Ce dossier est un document de travail : il n'est pas publié sur le site du menu. Une fois
-le menu validé, le contenu sera repris dans `menu.json` (le menu en ligne ouvert par le
-code QR).
+## Menu en ligne
+
+Le menu en ligne (`menu.json`, ouvert par le code QR) a été mis à jour le 6 décembre 2026 avec
+le contenu de la version 5 : mêmes 284 plats, mêmes numéros, mêmes prix.
+
+```
+python3 outils/en-ligne.py --date 2026-12-06    # écrit ../menu.json
+```
+
+Le site se publie depuis la branche `main` : c'est là que `menu.json` doit arriver. Ce dossier
+`nouveau-menu/` est un document de travail, exclu de la publication.
