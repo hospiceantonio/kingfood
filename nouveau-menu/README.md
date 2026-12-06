@@ -1,7 +1,11 @@
-# Nouveau menu KING FOOD (version 5, épreuve à valider)
+# Nouveau menu KING FOOD (version 5)
 
-Le nouveau menu du restaurant, mis en page comme l'ancien menu imprimé : A3 paysage,
-quatre pages de quatre colonnes, cartouches jaunes, plats numérotés, descriptions en rouge.
+Le nouveau menu du restaurant, dans la présentation de l'ancien menu imprimé : cartouches
+jaunes, plats numérotés, descriptions en rouge. Deux mises en page du même contenu :
+
+- **un livret A4 de 12 pages**, le « menu livre » : couverture, sommaire, neuf pages de menu,
+  et un message aux clients au dos. C'est la proposition retenue pour l'impression ;
+- une version A3 paysage de 4 pages, comme l'ancien menu.
 
 État au 6 décembre 2026 : 26 rubriques, 284 plats, 348 prix, tous inscrits. Il ne reste
 aucune case vide.
@@ -30,14 +34,40 @@ Retouches faites en le reprenant :
 
 | Fichier | Rôle |
 |---|---|
-| `KING-FOOD-nouveau-menu-v5.pdf` | **Le menu**, 4 pages A3, avec la mention « épreuve à valider avant impression » en pied de page. |
+| `KING-FOOD-menu-livret-A4.pdf` | **Le menu livre**, 12 pages A4 portrait, dans l'ordre de lecture. |
+| `KING-FOOD-nouveau-menu-v5.pdf` | Le menu en 4 pages A3, avec la mention « épreuve à valider avant impression » en pied de page. |
 | `nouveau-menu.txt` | Le contenu : une ligne par plat, `Nom \| Description \| Prix`. C'est ici qu'on corrige un plat ou un prix. Les rubriques y sont dans l'ordre de lecture du menu. |
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`, la mention de pied de page dans `MENTION`. |
+| `outils/livre.py` | Compose le livret A4 : couverture, sommaire, menu sur deux colonnes par page (son propre `PLAN`), dos. Reprend la lecture et la mise en forme des plats de `composer.py`. Les coordonnées du restaurant et le message aux clients sont en tête du fichier. |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
 
-## Régénérer le PDF
+## Le livret A4
+
+| Page | Contenu |
+|---|---|
+| 1 | Couverture : logo, nom, devise, « Le menu », les deux adresses et leurs téléphones, horaires, livraison, réseaux. |
+| 2 | Sommaire : les 26 rubriques par familles, avec leur page ; rappel des prix en francs CFA et de la commande par numéro. |
+| 3 à 11 | Le menu, deux colonnes par page : mêmes plats, mêmes numéros et mêmes prix que la version A3. |
+| 12 | Dos : « Un mot pour vous », un message aux clients ; en pied, le code QR du menu en ligne et les coordonnées. |
+
+Douze pages, un multiple de quatre : le livret peut être **agrafé au pli** (trois feuilles A3
+pliées, imposition faite par l'imprimeur) ou **relié en spirale** (six feuilles A4 recto verso).
+La marge côté reliure fait 15 mm pour laisser la place à la spirale. Aucun fond ne va
+jusqu'au bord de la page : il n'y a pas besoin de fonds perdus.
+
+```
+python3 outils/livre.py
+node outils/rendre.js livre.html KING-FOOD-menu-livret-A4.pdf champs.json apercus-livre
+python3 outils/livre.py --mesure && node outils/mesurer.js livre.html   # pour répartir les colonnes
+```
+
+À faire confirmer : le message aux clients (une proposition), l'attribution des numéros de
+téléphone à chaque adresse (reprise du courrier à en-tête), et la mise à jour du menu en
+ligne avant l'impression, puisque le code QR du dos y conduit.
+
+## Régénérer le PDF A3
 
 ```
 python3 outils/composer.py     # Playwright (Chromium) doit être installé pour l'étape suivante
