@@ -66,6 +66,8 @@ Retouches faites en le reprenant :
 | `outils/composer.py` | Met en page `nouveau-menu.txt` ; la répartition des rubriques par colonne est dans `PLAN`, la mention de pied de page dans `MENTION`. |
 | `outils/livre.py` | Compose le livret A4 : couverture, sommaire, menu sur deux colonnes par page (son propre `PLAN`), dos. Reprend la lecture et la mise en forme des plats de `composer.py`. Les coordonnées du restaurant et le message aux clients sont en tête du fichier. |
 | `outils/en-ligne.py` | Écrit `menu.json` (à la racine du dépôt), le menu en ligne ouvert par le code QR, à partir de `nouveau-menu.txt` : une catégorie par rubrique, un article par plat, avec les mêmes numéros que sur le menu imprimé (« 65-66 » pour un plat à deux formats). |
+| `KING-FOOD-articles-L-ADDITION.xlsx` | La liste des articles à importer dans le logiciel de caisse « L'ADDITION » : un article par numéro du menu. |
+| `outils/articles-addition.py` | Écrit ce fichier Excel à partir de `nouveau-menu.txt`. Les désignations qui s'écartent du nom imprimé sont en tête du fichier (`PREFIXE`, `DESIGNATION`). |
 | `outils/mesurer.js` | Mesure la hauteur de chaque rubrique, pour répartir les colonnes dans `PLAN`. |
 | `outils/rendre.js` | Rend la page en PDF et refuse une colonne qui déborde. |
 | `polices-menu.css` | Polices embarquées (Amatic SC, Cabin, Sacramento, Montserrat — licence OFL). |
@@ -214,3 +216,41 @@ python3 outils/en-ligne.py --date 2026-12-06    # écrit ../menu.json
 
 Le site se publie depuis la branche `main` : c'est là que `menu.json` doit arriver. Ce dossier
 `nouveau-menu/` est un document de travail, exclu de la publication.
+
+## Articles pour le logiciel L'ADDITION
+
+`KING-FOOD-articles-L-ADDITION.xlsx` prépare l'installation du logiciel de caisse
+« L'ADDITION » au restaurant. Il reprend la version 6 du menu : 348 articles dans 26 familles.
+
+- Feuille **Articles**, celle qu'on importe : `Code`, `Désignation`, `Famille`,
+  `Prix de vente`, `Description`. Une ligne d'en-tête, puis une ligne par article. Aucune
+  cellule fusionnée, aucune formule, aucune ligne de total ; codes et prix sont des nombres
+  entiers.
+- Le **code** est le numéro imprimé sur le menu. Un plat à plusieurs formats donne donc un
+  article par format : « Burger végétarien (sandwich) » est le 65, « Burger végétarien
+  (assiette) » le 66.
+- La **famille** est le titre de la rubrique ; la **description** est la composition écrite sur
+  le menu (colonne facultative).
+- Feuille **Familles** : les 26 familles dans l'ordre du menu, avec leur nombre d'articles et
+  leurs codes. Feuille **Notes** : la source et les désignations qui s'écartent du menu.
+
+Une désignation se lit seule sur un ticket, sans le titre de sa rubrique. Dix noms et une
+famille sont donc complétés :
+
+- les 70 pizzas sont précédées de « Pizza » : « Pizza Californienne (petite) » ;
+- les six jus de « Jus nature » : « Pastèque » devient « Jus de pastèque » ;
+- « La portion » devient « Accompagnement (la portion) » ;
+- « Boisson » devient « Boisson (Coca-Cola, Fanta, Sprite, Pepsi) » ;
+- « Crevettes sautées à l'ail », présent dans deux rubriques à deux prix, devient
+  « … (entrée) » pour le 22 et « … (grillade) » pour le 195.
+
+Le modèle d'import exact du logiciel n'était pas disponible quand ce fichier a été préparé :
+l'ordre et le nom des colonnes sont à ajuster à ce modèle. Le groupe de taxation e-MECeF, la
+TVA, l'imprimante de préparation et le stock ne sont pas renseignés.
+
+```
+python3 outils/articles-addition.py    # écrit KING-FOOD-articles-L-ADDITION.xlsx
+```
+
+Les feuilles Familles et Notes contiennent quelques formules de comptage : Excel les calcule
+à l'ouverture.
